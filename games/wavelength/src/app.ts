@@ -3,6 +3,8 @@ import "p5/lib/addons/p5.dom";
 import {
     ARCH_MAP,
     ARCH_WIDTH,
+    ARROW_BASE_WIDTH,
+    ARROW_HEIGHT,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
     LABEL_INSET,
@@ -26,7 +28,7 @@ const drawArches = (p5: P5) => {
         p5.rotate(90);
         p5.fill("black");
         p5.textAlign(p5.CENTER, p5.CENTER);
-        p5.text(`${i + 1}`, 0, 0);
+        p5.text(`${2 + Math.min(i, 4 - i)}`, 0, 0);
         p5.pop();
 
         p5.rotate(ARCH_WIDTH);
@@ -35,16 +37,41 @@ const drawArches = (p5: P5) => {
     p5.fill("white");
 };
 
+const drawArrow = (p5: P5) => {
+    p5.push();
+    p5.translate(cx, CANVAS_HEIGHT);
+
+    p5.fill(200, 0, 0);
+    p5.noStroke();
+
+    p5.triangle(
+        -ARROW_BASE_WIDTH / 2,
+        0,
+        ARROW_BASE_WIDTH / 2,
+        0,
+        0,
+        -ARROW_HEIGHT
+    );
+
+    p5.fill(50, 50, 50);
+    p5.circle(0, 0, ARROW_BASE_WIDTH * 1.5);
+
+    p5.pop();
+};
+
 const sketch = (p5: P5) => {
     let cumulativeRotation = 0;
+    let hideLabels = false;
 
     p5.setup = () => {
         const canvas = p5.createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
         p5.angleMode(p5.DEGREES);
 
-        canvas.parent("app");
+        const checkbox = p5.createCheckbox("Hide Labels", hideLabels);
+        checkbox.position(CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
+        checkbox.mouseClicked(() => (hideLabels = !hideLabels));
 
-        p5.background("gray");
+        canvas.parent("app");
     };
 
     p5.draw = () => {
@@ -58,6 +85,14 @@ const sketch = (p5: P5) => {
             cumulativeRotation += delta;
         }
 
+        // Draw the wheel base
+        p5.push();
+        p5.translate(cx, CANVAS_HEIGHT);
+        p5.fill("black");
+        p5.circle(0, 0, WHEEL_DIAMETER * 1.05);
+        p5.pop();
+
+        // Draw the rotating wheel
         p5.push();
         p5.circle(cx, CANVAS_HEIGHT, 600);
         p5.translate(cx, CANVAS_HEIGHT);
@@ -66,6 +101,16 @@ const sketch = (p5: P5) => {
         p5.rotate(180);
         drawArches(p5);
         p5.pop();
+
+        if (hideLabels) {
+            p5.push();
+            p5.translate(cx, CANVAS_HEIGHT);
+            p5.fill("black");
+            p5.circle(0, 0, WHEEL_DIAMETER * 1.05);
+            p5.pop();
+        }
+
+        drawArrow(p5);
     };
 };
 
