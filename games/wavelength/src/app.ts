@@ -73,6 +73,14 @@ const drawArrow = (p5: P5, rotation: number) => {
     p5.pop();
 };
 
+const drawCover = (p5: P5) => {
+    p5.push();
+    p5.translate(cx, CANVAS_HEIGHT);
+    p5.fill("black");
+    p5.circle(0, 0, WHEEL_DIAMETER * 1.05);
+    p5.pop();
+};
+
 const drawCoverPaddles = (p5: P5) => {
     p5.push();
     p5.translate(cx, CANVAS_HEIGHT);
@@ -83,9 +91,11 @@ const drawCoverPaddles = (p5: P5) => {
 };
 
 const sketch = (p5: P5) => {
+    // State variables
     let wheelCumulativeRotation = 0;
     let needleRotation = 90;
     let coverLabels = false;
+    let isNeedleDragging = false;
 
     p5.setup = () => {
         const canvas = p5.createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
@@ -98,6 +108,21 @@ const sketch = (p5: P5) => {
         canvas.parent("app");
     };
 
+    p5.mousePressed = () => {
+        const mouseInGrabArea =
+            p5.dist(p5.mouseX, p5.mouseY, cx, CANVAS_HEIGHT) < GRAB_RADIUS;
+
+        if (p5.mouseButton === p5.LEFT && mouseInGrabArea) {
+            isNeedleDragging = true;
+        }
+    };
+
+    p5.mouseReleased = () => {
+        if (p5.mouseButton === p5.LEFT) {
+            isNeedleDragging = false;
+        }
+    };
+
     p5.draw = () => {
         p5.background("gray");
         p5.resetMatrix();
@@ -108,7 +133,7 @@ const sketch = (p5: P5) => {
         if (
             p5.mouseIsPressed &&
             p5.mouseButton === p5.LEFT &&
-            !mouseInGrabArea
+            !isNeedleDragging
         ) {
             const prevAngle = p5.atan2(p5.pmouseY - cy, p5.pmouseX - cx);
             const currAngle = p5.atan2(p5.mouseY - cy, p5.mouseX - cx);
@@ -135,18 +160,14 @@ const sketch = (p5: P5) => {
 
         // Draw the cover
         if (coverLabels) {
-            p5.push();
-            p5.translate(cx, CANVAS_HEIGHT);
-            p5.fill("black");
-            p5.circle(0, 0, WHEEL_DIAMETER * 1.05);
-            p5.pop();
+            drawCover(p5);
         }
 
         // Logic to the needle rotation
         if (
             p5.mouseIsPressed &&
             p5.mouseButton === p5.LEFT &&
-            mouseInGrabArea
+            isNeedleDragging
         ) {
             const targetAngle = p5.atan2(
                 p5.mouseY - CANVAS_HEIGHT,
