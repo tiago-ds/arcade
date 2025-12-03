@@ -15,6 +15,7 @@ export const ARCH_MAP = {
 
 export const ARROW_HEIGHT = 150;
 export const ARROW_BASE_WIDTH = 20;
+export const GRAB_RADIUS = WHEEL_DIAMETER / 4;
 
 export const cx = CANVAS_WIDTH / 2;
 export const cy = CANVAS_HEIGHT / 2;

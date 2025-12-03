@@ -7,6 +7,7 @@ import {
     ARROW_HEIGHT,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
+    GRAB_RADIUS,
     LABEL_INSET,
     WHEEL_DIAMETER,
     cx,
@@ -15,6 +16,17 @@ import {
 
 // @ts-ignore
 import "./styles.scss";
+import p5 from "p5";
+
+const setCursorType = (p5: P5, mouseInGrabArea: boolean) => {
+    if (p5.mouseIsPressed && p5.mouseButton === p5.LEFT && mouseInGrabArea) {
+        p5.cursor("grabbing");
+    } else if (mouseInGrabArea) {
+        p5.cursor("grab");
+    } else {
+        p5.cursor(p5.ARROW);
+    }
+};
 
 const drawArches = (p5: P5) => {
     p5.push();
@@ -37,9 +49,11 @@ const drawArches = (p5: P5) => {
     p5.fill("white");
 };
 
-const drawArrow = (p5: P5) => {
+const drawArrow = (p5: P5, rotation: number) => {
     p5.push();
     p5.translate(cx, CANVAS_HEIGHT);
+
+    p5.rotate(rotation - 90);
 
     p5.fill(200, 0, 0);
     p5.noStroke();
@@ -59,17 +73,27 @@ const drawArrow = (p5: P5) => {
     p5.pop();
 };
 
+const drawCoverPaddles = (p5: P5) => {
+    p5.push();
+    p5.translate(cx, CANVAS_HEIGHT);
+    p5.fill("black");
+    p5.arc(0, 0, WHEEL_DIAMETER * 1.05, WHEEL_DIAMETER * 1.05, 180, 190);
+    p5.arc(0, 0, WHEEL_DIAMETER * 1.05, WHEEL_DIAMETER * 1.05, 350, 360);
+    p5.pop();
+};
+
 const sketch = (p5: P5) => {
-    let cumulativeRotation = 0;
-    let hideLabels = false;
+    let wheelCumulativeRotation = 0;
+    let needleRotation = 90;
+    let coverLabels = false;
 
     p5.setup = () => {
         const canvas = p5.createCanvas(CANVAS_WIDTH, CANVAS_HEIGHT);
         p5.angleMode(p5.DEGREES);
 
-        const checkbox = p5.createCheckbox("Hide Labels", hideLabels);
+        const checkbox = p5.createCheckbox("Hide Labels", coverLabels);
         checkbox.position(CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-        checkbox.mouseClicked(() => (hideLabels = !hideLabels));
+        checkbox.mouseClicked(() => (coverLabels = !coverLabels));
 
         canvas.parent("app");
     };
@@ -78,11 +102,18 @@ const sketch = (p5: P5) => {
         p5.background("gray");
         p5.resetMatrix();
 
-        if (p5.mouseIsPressed && p5.mouseButton === p5.LEFT) {
+        const mouseInGrabArea =
+            p5.dist(p5.mouseX, p5.mouseY, cx, CANVAS_HEIGHT) < GRAB_RADIUS;
+
+        if (
+            p5.mouseIsPressed &&
+            p5.mouseButton === p5.LEFT &&
+            !mouseInGrabArea
+        ) {
             const prevAngle = p5.atan2(p5.pmouseY - cy, p5.pmouseX - cx);
             const currAngle = p5.atan2(p5.mouseY - cy, p5.mouseX - cx);
             const delta = currAngle - prevAngle;
-            cumulativeRotation += delta;
+            wheelCumulativeRotation += delta;
         }
 
         // Draw the wheel base
@@ -94,15 +125,16 @@ const sketch = (p5: P5) => {
 
         // Draw the rotating wheel
         p5.push();
-        p5.circle(cx, CANVAS_HEIGHT, 600);
+        p5.circle(cx, CANVAS_HEIGHT, WHEEL_DIAMETER);
         p5.translate(cx, CANVAS_HEIGHT);
-        p5.rotate(cumulativeRotation);
+        p5.rotate(wheelCumulativeRotation);
         drawArches(p5);
         p5.rotate(180);
         drawArches(p5);
         p5.pop();
 
-        if (hideLabels) {
+        // Draw the cover
+        if (coverLabels) {
             p5.push();
             p5.translate(cx, CANVAS_HEIGHT);
             p5.fill("black");
@@ -110,7 +142,30 @@ const sketch = (p5: P5) => {
             p5.pop();
         }
 
-        drawArrow(p5);
+        // Logic to the needle rotation
+        if (
+            p5.mouseIsPressed &&
+            p5.mouseButton === p5.LEFT &&
+            mouseInGrabArea
+        ) {
+            const targetAngle = p5.atan2(
+                p5.mouseY - CANVAS_HEIGHT,
+                p5.mouseX - cx
+            );
+
+            if (p5.mouseY < CANVAS_HEIGHT) {
+                let newAngle = 180 + targetAngle;
+
+                if (newAngle >= 0 && newAngle <= 180) {
+                    const constrainedAngle = p5.constrain(newAngle, 10, 170);
+                    needleRotation = constrainedAngle;
+                }
+            }
+        }
+        setCursorType(p5, mouseInGrabArea);
+
+        drawArrow(p5, needleRotation);
+        drawCoverPaddles(p5);
     };
 };
 
