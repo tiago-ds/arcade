@@ -11,6 +11,7 @@ import {
     HUB_RATIO,
     LABEL_INSET_RATIO,
     LABEL_SIZE_RATIO,
+    MAIN_SITE_URL,
     RIM_SCALE,
     SPIN_MAX,
     SPIN_MIN,
@@ -330,5 +331,14 @@ const setupScoreboard = () => {
     render();
 };
 
+const setupBackLink = () => {
+    const backLink = document.getElementById("back-link");
+
+    if (backLink instanceof HTMLAnchorElement) {
+        backLink.href = MAIN_SITE_URL;
+    }
+};
+
+setupBackLink();
 setupScoreboard();
 new P5(sketch);

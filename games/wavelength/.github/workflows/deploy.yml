@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets you re-deploy from the Actions tab without pushing a commit.
+  workflow_dispatch:
+
+# GITHUB_TOKEN needs these to publish a Pages artifact.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead of cancelling a live one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # --public-url ./ keeps asset paths relative; absolute ones 404 here.
+      - run: npm run build
+
+      - name: Check the build output looks right
+        run: |
+          test -f dist/index.html || { echo "no dist/index.html"; exit 1; }
+          if grep -qE '(src|href)="/' dist/index.html; then
+            echo "dist/index.html has absolute asset paths; they will 404 under /web-wavelength/"
+            grep -oE '(src|href)="[^"]*"' dist/index.html
+            exit 1
+          fi
+          echo "asset paths are relative:"
+          grep -oE '(src|href)="[^"]*"' dist/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

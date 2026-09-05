@@ -45,6 +45,27 @@ canvas {
     height: 100%;
 }
 
+// ------------------------------------------------------------- back link ---
+
+.board__back {
+    align-self: flex-start;
+    padding: clamp(6px, 1.2vh, 12px) clamp(16px, 3vw, 48px);
+
+    color: $ink-soft;
+    font-family: $serif;
+    font-size: clamp(10px, 1.1vw, 12px);
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: color 0.15s ease;
+
+    &:hover {
+        color: $ink;
+        text-decoration: underline;
+    }
+}
+
 // ---------------------------------------------------------------- header ---
 
 .board__header {
