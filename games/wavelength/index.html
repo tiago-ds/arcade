@@ -1,12 +1,73 @@
-<html>
+<html lang="en">
     <head>
-        <title>Web Wavelength</title>
+        <title>Wavelength</title>
         <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     </head>
 
     <body>
-        <div class="container">
-            <div id="app"></div>
+        <div class="board">
+            <header class="board__header">
+                <div class="team">
+                    <span class="team__name">Team A</span>
+                    <div class="team__counter">
+                        <button
+                            class="step"
+                            data-score="a:-1"
+                            aria-label="Remove a point from Team A"
+                        >
+                            &minus;
+                        </button>
+                        <span class="team__score" id="score-a">0</span>
+                        <button
+                            class="step"
+                            data-score="a:1"
+                            aria-label="Add a point to Team A"
+                        >
+                            +
+                        </button>
+                    </div>
+                </div>
+
+                <div class="round">
+                    <span class="round__label">Round</span>
+                    <span class="round__value" id="round">1</span>
+                </div>
+
+                <div class="team">
+                    <span class="team__name">Team B</span>
+                    <div class="team__counter">
+                        <button
+                            class="step"
+                            data-score="b:-1"
+                            aria-label="Remove a point from Team B"
+                        >
+                            &minus;
+                        </button>
+                        <span class="team__score" id="score-b">0</span>
+                        <button
+                            class="step"
+                            data-score="b:1"
+                            aria-label="Add a point to Team B"
+                        >
+                            +
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="board__dial" id="app"></main>
+
+            <footer class="board__controls">
+                <label class="switch">
+                    <input type="checkbox" id="toggle-screen" checked />
+                    <span>Hide target</span>
+                </label>
+                <button class="btn" id="btn-spin">Spin</button>
+                <button class="btn btn--primary" id="btn-next">
+                    Next round
+                </button>
+            </footer>
         </div>
         <script src="src/app.ts"></script>
     </body>
