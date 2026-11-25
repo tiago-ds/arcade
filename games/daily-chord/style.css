@@ -301,3 +301,57 @@
 	--lang-ink: var(--ink);
 	--lang-on: var(--bg);
 }
+
+/* Column names over the board, so "same place" can be seen. */
+.board-head {
+	min-height: 0;
+}
+
+.board-head .head {
+	width: 46px;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	opacity: 0.7;
+}
+
+/* The two picker steps. */
+.step {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.8;
+}
+
+/* Each result also carries the share text's symbol, so it never relies on
+   colour alone: ● right place, ◐ in the chord, ○ not in it. */
+.tile.hit,
+.tile.near,
+.tile.miss {
+	position: relative;
+}
+
+.tile.hit::after,
+.tile.near::after,
+.tile.miss::after {
+	position: absolute;
+	top: 2px;
+	right: 5px;
+	font-size: 9px;
+	line-height: 1;
+}
+
+.tile.hit::after {
+	content: "●";
+}
+
+.tile.near::after {
+	content: "◐";
+}
+
+.tile.miss::after {
+	content: "○";
+}

@@ -164,9 +164,10 @@ function renderKeyboard() {
 		if (black) {
 			btn.style.left = `calc(${((afterWhite + 1) / 7) * 100}% - var(--black-w) / 2)`;
 		}
+		// Silent on purpose: hearing notes before guessing would let you
+		// match the chord by ear without committing to a guess.
 		btn.addEventListener("click", () => {
 			pick.root = pc;
-			synth.play(frequencies({ root: pc, quality: "maj" }).slice(0, 1));
 			renderPicker();
 		});
 		return btn;
@@ -198,12 +199,24 @@ function renderPicker() {
 	renderQualities();
 	const chord = picked();
 	const selection = $("selection");
-	selection.textContent = chord ? chordName(chord) : t("pickPrompt");
+	selection.textContent = prompt();
 	selection.classList.toggle("empty", !chord);
 	const repeat = chord && game.guesses.some((g) => sameChord(g, chord));
-	$<HTMLButtonElement>("hear-guess").disabled = !chord;
 	$<HTMLButtonElement>("submit").disabled = !chord || !!repeat;
 	$("submit").textContent = repeat ? t("alreadyTried") : t("guess");
+}
+
+/** What the line next to Guess says, following the picks: "G · now pick a
+ * type", then "G minor · sad". */
+function prompt(): string {
+	const type = (id: string) =>
+		id === "maj" ? t("labelMaj") : id === "min" ? t("labelMin") : QUALITIES.find((q) => q.id === id)!.label;
+	if (pick.root !== null && pick.quality !== null) {
+		return `${t("spoken")(NOTE_NAMES[pick.root], pick.quality)} · ${t("hint")(pick.quality)}`;
+	}
+	if (pick.root !== null) return t("rootPicked")(NOTE_NAMES[pick.root]);
+	if (pick.quality !== null) return t("typePicked")(type(pick.quality));
+	return t("pickPrompt");
 }
 
 function shareText(): string {
@@ -284,10 +297,6 @@ $("play").addEventListener("click", () => synth.play(frequencies(answer)));
 $("arpeggio").addEventListener("click", () =>
 	synth.play(frequencies(answer), ARPEGGIO_GAP),
 );
-$("hear-guess").addEventListener("click", () => {
-	const chord = picked();
-	if (chord) synth.play(frequencies(chord));
-});
 $("submit").addEventListener("click", submit);
 $("hear-answer").addEventListener("click", () => synth.play(frequencies(answer)));
 
