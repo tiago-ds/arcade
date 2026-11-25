@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Hear a chord, name it in six guesses. A new one every day." />
+		<meta property="og:title" content="Daily Chord" />
+		<meta property="og:description" content="Hear a chord, name it in six guesses. A new one every day." />
+		<title>Daily Chord</title>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+	</head>
+	<body>
+		<header class="top">
+			<a class="icon-btn" href="../../" aria-label="Back to the arcade">←</a>
+			<h1>Daily Chord <span id="puzzle" class="muted"></span></h1>
+			<button id="help-open" class="icon-btn" type="button" aria-label="How to play">?</button>
+		</header>
+
+		<main>
+			<section class="listen" aria-label="Today's chord">
+				<button id="play" class="big" type="button">▶ Play the chord</button>
+				<button id="arpeggio" class="ghost" type="button">Note by note</button>
+			</section>
+
+			<ol id="board" class="board" aria-label="Your guesses"></ol>
+
+			<section id="picker" class="picker" aria-label="Make a guess">
+				<div id="keyboard" class="keyboard"></div>
+				<div id="qualities" class="chips"></div>
+				<div class="actions">
+					<output id="selection" class="selection"></output>
+					<button id="hear-guess" class="ghost" type="button">🔊 Hear it</button>
+					<button id="submit" class="primary" type="button">Guess</button>
+				</div>
+			</section>
+
+			<section id="result" class="result" hidden aria-live="polite">
+				<h2 id="result-title"></h2>
+				<p>
+					It was <strong id="answer"></strong>
+					<button id="hear-answer" class="icon-btn" type="button" aria-label="Hear the answer">🔊</button>
+				</p>
+				<button id="share" class="primary" type="button">Share result</button>
+				<p id="share-status" class="muted" role="status"></p>
+				<pre id="share-fallback"></pre>
+
+				<dl class="stats">
+					<div><dt>Played</dt><dd id="stat-played"></dd></div>
+					<div><dt>Win %</dt><dd id="stat-win"></dd></div>
+					<div><dt>Streak</dt><dd id="stat-streak"></dd></div>
+					<div><dt>Best</dt><dd id="stat-max"></dd></div>
+				</dl>
+				<ol id="distribution" class="distribution" aria-label="Guess distribution"></ol>
+				<p class="muted">Next chord in <span id="next"></span></p>
+			</section>
+		</main>
+
+		<dialog id="help">
+			<h2>How to play</h2>
+			<p>Listen to today's chord and name it in six guesses. Play it as often as you like.</p>
+			<p>Pick a root note on the keyboard and a chord type, then guess. Each note of your guess gets a colour:</p>
+			<ul class="legend">
+				<li><span class="tile hit">E</span> in the chord, in the same place (root, 3rd, 5th or 7th)</li>
+				<li><span class="tile near">G</span> in the chord, in another place</li>
+				<li><span class="tile miss">B♭</span> not in the chord</li>
+			</ul>
+			<p class="muted">Use 🔊 to hear your guess next to the real thing. A new chord comes out every day at midnight.</p>
+			<button id="help-close" class="primary" type="button">Play</button>
+		</dialog>
+
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

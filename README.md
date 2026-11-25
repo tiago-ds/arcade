@@ -1,0 +1,33 @@
+# Arcade
+
+Small browser games, built to be played in under a minute and shared.
+
+| Game | What it is |
+|---|---|
+| [Daily Chord](games/daily-chord/) | Hear a chord and name it in six guesses. Each note of a guess is marked green (same note, same place), yellow (in the chord, other place) or grey. A new chord every day, the same one for everybody. |
+
+Ideas for the next ones are in [IDEAS.md](IDEAS.md).
+
+## Running
+
+```sh
+npm install
+npm run dev        # lobby at /, each game at /games/<name>/
+npm run build      # static site in dist/
+```
+
+## Layout
+
+- `index.html`: the lobby that lists the games.
+- `games/<name>/`: one folder per game, each with its own `index.html`. The build picks up every folder in `games/` automatically.
+- `shared/`: code more than one game can use (the synth from hand-piano, daily seeding, safe localStorage).
+
+## Adding a game
+
+1. Create `games/<name>/index.html` and its script.
+2. Add a card for it in the root `index.html` and a row in the table above.
+
+## Deploying
+
+Pushing to `main` builds the site and publishes it to GitHub Pages at
+https://tiago-ds.github.io/arcade/ (see `.github/workflows/deploy.yml`).
