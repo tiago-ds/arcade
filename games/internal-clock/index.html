@@ -29,9 +29,12 @@
 				</div>
 
 				<div id="play" class="play">
-					<button id="hold" class="hold" type="button" aria-pressed="false" aria-describedby="rules">
-						<span id="hold-label">Hold</span>
-					</button>
+					<div class="stage">
+						<button id="hold" class="hold" type="button" aria-pressed="false" aria-describedby="rules">
+							<span id="hold-label">Hold</span>
+						</button>
+						<canvas id="drift" aria-hidden="true"></canvas>
+					</div>
 					<p id="notice" class="notice" role="status"></p>
 					<p id="rules" class="muted rules">One try a day. No timer on screen. Let go when it feels right.</p>
 				</div>

@@ -11,6 +11,7 @@ import {
 	formatSeconds,
 	formatTarget,
 } from "./clock";
+import { Drift } from "./drift";
 
 const LAUNCH = "2026-11-25";
 const SALT = 0x7c10c;
@@ -33,6 +34,7 @@ const $ = <T extends HTMLElement>(id: string) =>
 	document.getElementById(id) as T;
 
 const hold = $<HTMLButtonElement>("hold");
+const drift = new Drift($<HTMLCanvasElement>("drift"), hold);
 
 // ---------- timing ----------
 //
@@ -50,6 +52,7 @@ function start(timeStamp: number) {
 	hold.setAttribute("aria-pressed", "true");
 	$("hold-label").textContent = "Holding";
 	$("notice").textContent = "";
+	drift.start(timeStamp);
 }
 
 function finish(timeStamp: number) {
@@ -72,6 +75,7 @@ function abandon(reason: string) {
 
 function reset() {
 	pressedAt = null;
+	drift.stop();
 	hold.classList.remove("holding");
 	hold.setAttribute("aria-pressed", "false");
 	$("hold-label").textContent = "Hold";
