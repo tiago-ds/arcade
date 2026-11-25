@@ -1,0 +1,226 @@
+// Retro scoreboard: cream ground, warm near-black plates, brass rules.
+// Single visual world on purpose — this page is a shared table display, so it
+// commits to one look instead of tracking the viewer's theme.
+$cream: #efe2cd;
+$cream-light: #f7efe0;
+$ink: #2b2723;
+$ink-soft: #6b5d4d;
+$brass: #8b6f47;
+$brass-dark: #6f5836;
+
+$serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+$mono: "Courier New", "Roboto Mono", ui-monospace, monospace;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: $cream;
+    color: $ink;
+    font-family: $serif;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+}
+
+:focus-visible {
+    outline: 3px solid $brass;
+    outline-offset: 2px;
+}
+
+.board {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+// ------------------------------------------------------------- back link ---
+
+.board__back {
+    align-self: flex-start;
+    padding: clamp(6px, 1.2vh, 12px) clamp(16px, 3vw, 48px);
+
+    color: $ink-soft;
+    font-family: $serif;
+    font-size: clamp(10px, 1.1vw, 12px);
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: color 0.15s ease;
+
+    &:hover {
+        color: $ink;
+        text-decoration: underline;
+    }
+}
+
+// ---------------------------------------------------------------- header ---
+
+.board__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(16px, 4vw, 64px);
+    padding: clamp(12px, 2.2vh, 28px) clamp(16px, 3vw, 48px);
+    border-bottom: 6px double $brass;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.team__name {
+    font-size: clamp(11px, 1.3vw, 15px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $ink-soft;
+}
+
+.team__counter {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1vw, 14px);
+}
+
+.team__score {
+    min-width: 2.2ch;
+    padding: 0.08em 0.3em 0.14em;
+    background: $ink;
+    color: $cream-light;
+    font-family: $mono;
+    font-size: clamp(40px, 7vh, 76px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.round {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.round__label {
+    font-size: clamp(10px, 1.1vw, 13px);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: $ink-soft;
+}
+
+.round__value {
+    font-family: $mono;
+    font-size: clamp(22px, 3.4vh, 34px);
+    font-variant-numeric: tabular-nums;
+    color: $brass-dark;
+}
+
+// ------------------------------------------------------------------ dial ---
+
+// No padding here: the sketch pivots the wheel on the bottom edge of the
+// canvas, so the canvas has to sit flush against the control rail.
+.board__dial {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+// -------------------------------------------------------------- controls ---
+
+.board__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 28px);
+    padding: clamp(12px, 2.2vh, 24px) clamp(16px, 3vw, 48px);
+    border-top: 6px double $brass;
+}
+
+.btn,
+.step {
+    background: transparent;
+    border: 2px solid $ink;
+    color: $ink;
+    cursor: pointer;
+    font-family: $serif;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+        background: $ink;
+        color: $cream-light;
+    }
+}
+
+.btn {
+    padding: 0.7em 1.8em;
+    font-size: clamp(11px, 1.3vw, 14px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.btn--primary {
+    background: $ink;
+    color: $cream-light;
+
+    &:hover {
+        background: $brass-dark;
+        border-color: $brass-dark;
+    }
+}
+
+.step {
+    width: clamp(30px, 3.4vw, 40px);
+    height: clamp(30px, 3.4vw, 40px);
+    border-color: $brass;
+    color: $brass-dark;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1;
+
+    &:hover {
+        background: $brass;
+        color: $cream-light;
+    }
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: clamp(11px, 1.3vw, 14px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $ink-soft;
+
+    input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: $brass;
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .step {
+        transition: none;
+    }
+}
