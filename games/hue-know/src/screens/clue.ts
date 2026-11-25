@@ -2,7 +2,8 @@ import { css } from "../colour";
 import { h } from "../../../../shared/dom";
 import { checkClue, cluesGiven, cueGiver, currentRound, giveClue } from "../game";
 import { renderWall } from "../wall";
-import { type Screen, holdToPeek, roundLabel, stage } from "./layout";
+import { t } from "../strings";
+import { type Screen, holdToPeek, playerName, roundLabel, stage } from "./layout";
 
 export const clueScreen: Screen = (state, act) => {
     const round = currentRound(state);
@@ -17,9 +18,9 @@ export const clueScreen: Screen = (state, act) => {
 
     const submit = (event: SubmitEvent) => {
         event.preventDefault();
-        const problem = checkClue(state, input.value);
-        if (problem) {
-            error.textContent = problem;
+        const needed = checkClue(state, input.value);
+        if (needed !== null) {
+            error.textContent = needed === 1 ? t("oneWordOnly") : t("exactlyWords")(needed);
             input.setAttribute("aria-invalid", "true");
             input.setAttribute("aria-describedby", "clue-error");
             input.focus();
@@ -34,24 +35,24 @@ export const clueScreen: Screen = (state, act) => {
         h(
             "h2",
             { class: "heading" },
-            second ? `${cueGiver(state)}, now two words.` : `${cueGiver(state)}, one word.`
+            second ? t("twoWords")(playerName(state, cueGiver(state))) : t("oneWord")(playerName(state, cueGiver(state)))
         ),
         h(
             "p",
             { class: "lead" },
             second
-                ? `The ring shows the first pick. Steer it closer.`
-                : "Type a clue for your colour. Keep it to yourself until you press Give clue."
+                ? t("secondClueLead")
+                : t("firstClueLead")
         ),
         h(
             "form",
             { class: "clue-form", on: { submit } },
-            h("label", { class: "label", attrs: { for: "clue" } }, second ? "Two-word clue" : "One-word clue", input),
+            h("label", { class: "label", attrs: { for: "clue" } }, second ? t("twoWordLabel") : t("oneWordLabel"), input),
             error,
-            h("button", { class: "btn", attrs: { type: "submit" } }, "Give clue")
+            h("button", { class: "btn", attrs: { type: "submit" } }, t("giveClue"))
         ),
         h("div", { class: "swatch swatch--small", style: { background: css(round.secret.colour) }, attrs: { "aria-hidden": "true" } }),
-        holdToPeek(() => root, "Hold to see your colour again", true)
+        holdToPeek(() => root, t("holdAgain"), true)
     );
 
     return root;

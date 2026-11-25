@@ -56,6 +56,23 @@
 				height: 72px;
 			}
 
+			.lobby-header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+			}
+
+			.lobby-header h1 {
+				font-size: 36px;
+				line-height: 1;
+			}
+
+			.lobby-header .lang-switch {
+				--lang-ink: var(--ink);
+				--lang-on: var(--bg);
+			}
+
 			.game strong {
 				display: block;
 				font-size: 19px;
@@ -64,7 +81,7 @@
 	</head>
 	<body>
 		<main class="page">
-			<header class="game-header">
+			<header class="lobby-header" id="lobby-header">
 				<h1>Arcade</h1>
 			</header>
 
@@ -86,7 +103,7 @@
 						</svg>
 						<span>
 							<strong class="title">Daily Chord</strong>
-							Hear a chord, name it in six tries.
+							<span data-i18n="dailyChord">Hear a chord, name it in six tries.</span>
 						</span>
 					</a>
 				</li>
@@ -100,7 +117,7 @@
 						</svg>
 						<span>
 							<strong class="title">Internal Clock</strong>
-							Hold for the exact time. No timer, one try a day.
+							<span data-i18n="internalClock">Hold for the exact time. No timer, one try a day.</span>
 						</span>
 					</a>
 				</li>
@@ -115,7 +132,7 @@
 						</svg>
 						<span>
 							<strong class="title">Tune In</strong>
-							Write a theme, give a clue, and find the spot on the dial. Two teams, or one.
+							<span data-i18n="tuneIn">Write a theme, give a clue, and find the spot on the dial. Two teams, or one.</span>
 						</span>
 					</a>
 				</li>
@@ -129,7 +146,7 @@
 						</svg>
 						<span>
 							<strong class="title">Hue Know</strong>
-							Clue a paint chip in one word, then two. A colour game for two.
+							<span data-i18n="hueKnow">Clue a paint chip in one word, then two. A colour game for two.</span>
 						</span>
 					</a>
 				</li>
@@ -142,11 +159,12 @@
 						</svg>
 						<span>
 							<strong class="title">Blink</strong>
-							A reaction duel for two: press when it turns blue, not before.
+							<span data-i18n="blink">A reaction duel for two: press when it turns blue, not before.</span>
 						</span>
 					</a>
 				</li>
 			</ul>
 		</main>
+		<script type="module" src="./shared/lobby.ts"></script>
 	</body>
 </html>

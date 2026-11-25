@@ -290,3 +290,14 @@
 		width: 42px;
 	}
 }
+
+/* The language switch sits above the header, on the right. */
+.lang-row {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.lang-row .lang-switch {
+	--lang-ink: var(--ink);
+	--lang-on: var(--bg);
+}

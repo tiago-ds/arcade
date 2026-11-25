@@ -2,7 +2,9 @@ import "../../shared/styles/site.css";
 import "./style.css";
 
 import { dailyPick, msUntilTomorrow, puzzleNumber } from "../../shared/daily";
+import { langSwitch, onLangChange, translatePage } from "../../shared/i18n";
 import { load, save } from "../../shared/storage";
+import "../../shared/styles/lang.css";
 import { Synth } from "../../shared/synth";
 import {
 	ALL_CHORDS,
@@ -14,10 +16,10 @@ import {
 	sameChord,
 	score,
 	spelledNotes,
-	spokenName,
 	type Chord,
 	type Mark,
 } from "./chords";
+import { t } from "./strings";
 
 const LAUNCH = "2026-11-25";
 const MAX_GUESSES = 6;
@@ -111,7 +113,7 @@ function renderBoard(animateLast = false) {
 				tile.className = `tile ${marks[i]}`;
 				tile.textContent = note;
 				tile.title = `${note}: ${
-					{ hit: "right note, right place", near: "in the chord, other place", miss: "not in the chord" }[marks[i]]
+					{ hit: t("markHit"), near: t("markNear"), miss: t("markMiss") }[marks[i]]
 				}`;
 				if (animateLast && row === game.guesses.length - 1) {
 					tile.classList.add("flip");
@@ -133,7 +135,7 @@ function renderBoard(animateLast = false) {
 			hear.className = "icon-btn";
 			hear.type = "button";
 			hear.innerHTML = '<svg class="icon"><use href="#i-sound" /></svg>';
-			hear.setAttribute("aria-label", `Hear ${chordName(guess)}`);
+			hear.setAttribute("aria-label", t("hear")(chordName(guess)));
 			hear.addEventListener("click", () => synth.play(frequencies(guess)));
 			li.append(hear);
 		}
@@ -158,7 +160,7 @@ function renderKeyboard() {
 		btn.className = `key ${black ? "black" : "white"} ${known.get(pc) ?? ""}`;
 		btn.textContent = NOTE_NAMES[pc];
 		btn.setAttribute("aria-pressed", String(pick.root === pc));
-		btn.setAttribute("aria-label", `Root ${NOTE_NAMES[pc]}`);
+		btn.setAttribute("aria-label", t("root")(NOTE_NAMES[pc]));
 		if (black) {
 			btn.style.left = `calc(${((afterWhite + 1) / 7) * 100}% - var(--black-w) / 2)`;
 		}
@@ -181,7 +183,7 @@ function renderQualities() {
 		const btn = document.createElement("button");
 		btn.type = "button";
 		btn.className = "chip";
-		btn.textContent = q.label;
+		btn.textContent = q.id === "maj" ? t("labelMaj") : q.id === "min" ? t("labelMin") : q.label;
 		btn.setAttribute("aria-pressed", String(pick.quality === q.id));
 		btn.addEventListener("click", () => {
 			pick.quality = q.id;
@@ -196,12 +198,12 @@ function renderPicker() {
 	renderQualities();
 	const chord = picked();
 	const selection = $("selection");
-	selection.textContent = chord ? chordName(chord) : "Pick a root and a type";
+	selection.textContent = chord ? chordName(chord) : t("pickPrompt");
 	selection.classList.toggle("empty", !chord);
 	const repeat = chord && game.guesses.some((g) => sameChord(g, chord));
 	$<HTMLButtonElement>("hear-guess").disabled = !chord;
 	$<HTMLButtonElement>("submit").disabled = !chord || !!repeat;
-	$("submit").textContent = repeat ? "Already tried" : "Guess";
+	$("submit").textContent = repeat ? t("alreadyTried") : t("guess");
 }
 
 function shareText(): string {
@@ -210,12 +212,10 @@ function shareText(): string {
 		score(g, answer).map((m) => SYMBOL[m]).join(""),
 	);
 	const url = location.origin + location.pathname;
-	return [`Daily Chord No. ${n} · ${tries}/${MAX_GUESSES}`, ...rows, url].join("\n");
+	return [t("shareTitle")(n, String(tries), MAX_GUESSES), ...rows, url].join("\n");
 }
 
 let countdown: number | undefined;
-
-const COUNT = ["one", "two", "three", "four", "five", "six"];
 
 function renderResult() {
 	$("picker").hidden = over();
@@ -223,17 +223,17 @@ function renderResult() {
 	if (!over()) return;
 
 	$("result-line").textContent = won()
-		? `Solved in ${COUNT[game.guesses.length - 1]}.`
-		: "Not this time.";
-	$("answer").textContent = `It was ${spokenName(answer)}.`;
+		? t("solvedIn")(game.guesses.length)
+		: t("notThisTime");
+	$("answer").textContent = t("itWas")(t("spoken")(NOTE_NAMES[answer.root], answer.quality));
 
 	clearInterval(countdown);
 	const tick = () => {
 		const s = Math.floor(msUntilTomorrow() / 1000);
 		const h = Math.floor(s / 3600);
 		const m = String(Math.floor(s / 60) % 60).padStart(2, "0");
-		const streak = stats.streak > 1 ? `${stats.streak} days in a row · ` : "";
-		$("footer-line").textContent = `No. ${n} · ${streak}next chord in ${h}:${m}`;
+		const streak = stats.streak > 1 ? t("streak")(stats.streak) : "";
+		$("footer-line").textContent = t("footer")(n, streak, `${h}:${m}`);
 		if (s <= 0) location.reload();
 	};
 	tick();
@@ -300,10 +300,10 @@ $("share").addEventListener("click", async () => {
 			return;
 		}
 		await navigator.clipboard.writeText(text);
-		status.textContent = "Copied to clipboard";
+		status.textContent = t("copied");
 	} catch (error) {
 		if ((error as DOMException).name !== "AbortError") {
-			status.textContent = "Couldn't share. Copy it from here:";
+			status.textContent = t("couldNotShare");
 			$("share-fallback").textContent = text;
 		}
 	}
@@ -314,4 +314,13 @@ $("help-open").addEventListener("click", () => help.showModal());
 $("help-close").addEventListener("click", () => help.close());
 if (!saved) help.showModal();
 
+const translate = () => translatePage((key) => t(key as Parameters<typeof t>[0]));
+
+$("lang-row").append(langSwitch());
+onLangChange(() => {
+	translate();
+	render();
+});
+
+translate();
 render();

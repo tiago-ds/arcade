@@ -25,26 +25,27 @@
 		</svg>
 
 		<div class="page">
+			<div class="lang-row" id="lang-row"></div>
 			<header class="game-header">
-				<a class="icon-btn" href="../../" aria-label="Back to the arcade"><svg class="icon"><use href="#i-back" /></svg></a>
+				<a class="icon-btn" href="../../" aria-label="Back to the arcade" data-i18n-attr="aria-label:back"><svg class="icon"><use href="#i-back" /></svg></a>
 				<h1>Daily Chord</h1>
-				<button id="help-open" class="icon-btn" type="button" aria-label="How to play"><svg class="icon"><use href="#i-help" /></svg></button>
+				<button id="help-open" class="icon-btn" type="button" aria-label="How to play" data-i18n-attr="aria-label:howToPlay"><svg class="icon"><use href="#i-help" /></svg></button>
 			</header>
 
-			<section class="card stack" aria-label="Today's chord">
+			<section class="card stack" aria-label="Today's chord" data-i18n-attr="aria-label:todaysChord">
 				<div class="listen">
-					<button id="play" class="btn big" type="button"><svg class="icon"><use href="#i-play" /></svg>Listen</button>
-					<button id="arpeggio" class="link-btn" type="button">one note at a time</button>
+					<button id="play" class="btn big" type="button"><svg class="icon"><use href="#i-play" /></svg><span data-i18n="listen">Listen</span></button>
+					<button id="arpeggio" class="link-btn" type="button" data-i18n="oneNote">one note at a time</button>
 				</div>
-				<ol id="board" class="board" aria-label="Your guesses"></ol>
+				<ol id="board" class="board" aria-label="Your guesses" data-i18n-attr="aria-label:yourGuesses"></ol>
 			</section>
 
-			<section id="picker" class="card stack" aria-label="Make a guess">
+			<section id="picker" class="card stack" aria-label="Make a guess" data-i18n-attr="aria-label:makeGuess">
 				<div id="keyboard" class="keyboard"></div>
 				<div id="qualities" class="chips"></div>
 				<div class="actions">
 					<output id="selection" class="selection"></output>
-					<button id="hear-guess" class="icon-btn outline" type="button" aria-label="Hear your guess"><svg class="icon"><use href="#i-sound" /></svg></button>
+					<button id="hear-guess" class="icon-btn outline" type="button" aria-label="Hear your guess" data-i18n-attr="aria-label:hearGuess"><svg class="icon"><use href="#i-sound" /></svg></button>
 					<button id="submit" class="btn" type="button">Guess</button>
 				</div>
 			</section>
@@ -53,9 +54,9 @@
 				<p id="result-line" class="muted"></p>
 				<div class="answer">
 					<h2 id="answer"></h2>
-					<button id="hear-answer" class="icon-btn outline" type="button" aria-label="Hear the answer"><svg class="icon"><use href="#i-sound" /></svg></button>
+					<button id="hear-answer" class="icon-btn outline" type="button" aria-label="Hear the answer" data-i18n-attr="aria-label:hearAnswer"><svg class="icon"><use href="#i-sound" /></svg></button>
 				</div>
-				<button id="share" class="btn" type="button">Share result</button>
+				<button id="share" class="btn" type="button" data-i18n="share">Share result</button>
 				<p id="share-status" class="muted" role="status"></p>
 				<pre id="share-fallback"></pre>
 				<p id="footer-line" class="muted"></p>
@@ -63,16 +64,16 @@
 		</div>
 
 		<dialog id="help">
-			<h2>How to play</h2>
-			<p>Listen to today's chord and name it in six tries. You can play it as many times as you want.</p>
-			<p>Pick a root note and a chord type, then guess. Each note of your guess is marked:</p>
+			<h2 data-i18n="howToPlay">How to play</h2>
+			<p data-i18n="helpListen">Listen to today's chord and name it in six tries. You can play it as many times as you want.</p>
+			<p data-i18n="helpPick">Pick a root note and a chord type, then guess. Each note of your guess is marked:</p>
 			<ul class="legend">
-				<li><span class="tile hit">E</span> in the chord, in the same place (root, 3rd, 5th or 7th)</li>
-				<li><span class="tile near">G</span> in the chord, in another place</li>
-				<li><span class="tile miss">B♭</span> not in the chord</li>
+				<li><span class="tile hit">E</span> <span data-i18n="helpHit">in the chord, in the same place (root, 3rd, 5th or 7th)</span></li>
+				<li><span class="tile near">G</span> <span data-i18n="helpNear">in the chord, in another place</span></li>
+				<li><span class="tile miss">B♭</span> <span data-i18n="helpMiss">not in the chord</span></li>
 			</ul>
-			<p class="muted">A new chord every day at midnight.</p>
-			<button id="help-close" class="btn" type="button">Play</button>
+			<p class="muted" data-i18n="helpDaily">A new chord every day at midnight.</p>
+			<button id="help-close" class="btn" type="button" data-i18n="play">Play</button>
 		</dialog>
 
 		<script type="module" src="./main.ts"></script>

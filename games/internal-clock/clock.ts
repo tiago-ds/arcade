@@ -1,3 +1,6 @@
+import { formatNumber } from "../../shared/i18n";
+import { t } from "./strings";
+
 /** Daily targets in seconds: 5.0 to 20.0 in half-second steps. */
 export const TARGETS: number[] = Array.from({ length: 31 }, (_, i) => 5 + i / 2);
 
@@ -28,20 +31,26 @@ export function timeline(heldMs: number, targetMs: number): string {
 	const line = Array.from({ length: TIMELINE_STEPS * 2 + 1 }, (_, i) =>
 		i === at ? "●" : i === TIMELINE_STEPS ? "|" : "·",
 	).join("");
-	return `early ${line} late`;
+	return `${t("earlyWord")} ${line} ${t("lateWord")}`;
 }
+
+// Seconds with a fixed number of decimals, in the current language:
+// 0.348 in English, 0,348 in Portuguese.
+const seconds = (value: number, digits: number) =>
+	formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 export function formatSeconds(ms: number): string {
-	return `${(ms / 1000).toFixed(3)} s`;
+	return `${seconds(ms / 1000, 3)} s`;
 }
 
-/** "0.348 s early.", "1.204 s late.", "Exactly on time." */
+/** "0.348 s early.", "1.204 s late.", "Exactly on time.", in the current language. */
 export function describeError(heldMs: number, targetMs: number): string {
 	const diff = heldMs - targetMs;
-	if (Math.abs(diff) < 0.5) return "Exactly on time.";
-	return `${(Math.abs(diff) / 1000).toFixed(3)} s ${diff < 0 ? "early" : "late"}.`;
+	if (Math.abs(diff) < 0.5) return t("exactly");
+	const amount = seconds(Math.abs(diff) / 1000, 3);
+	return diff < 0 ? t("early")(amount) : t("late")(amount);
 }
 
-export function formatTarget(seconds: number): string {
-	return `${seconds.toFixed(1)} s`;
+export function formatTarget(target: number): string {
+	return `${seconds(target, 1)} s`;
 }

@@ -64,8 +64,6 @@ export const score = (state: State, team: 0 | 1): number =>
         .filter((round) => round.team === team)
         .reduce((sum, round) => sum + round.points, state.adjust[team]);
 
-export const teamName = (state: State, team: 0 | 1): string => state.setup.names[team];
-
 const nextTeam = (state: State): 0 | 1 =>
     state.setup.mode === "coop" ? 0 : ((state.rounds.length % 2) as 0 | 1);
 
@@ -137,10 +135,11 @@ export const toSetup = (state: State): State => ({ ...state, phase: "setup" });
 
 export const coopMax = (state: State): number => state.setup.goal * MAX_POINTS;
 
-export const coopRating = (points: number, max: number): string => {
+// A rating key for the co-op end screen; the words live in strings.ts.
+export const coopRating = (points: number, max: number): "perfect" | "clear" | "static" | "lost" => {
     const share = points / max;
-    if (share >= 0.8) return "Perfectly tuned.";
-    if (share >= 0.6) return "A clear signal.";
-    if (share >= 0.4) return "Some static.";
-    return "Lost the station.";
+    if (share >= 0.8) return "perfect";
+    if (share >= 0.6) return "clear";
+    if (share >= 0.4) return "static";
+    return "lost";
 };

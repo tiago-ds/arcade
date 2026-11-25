@@ -2,7 +2,9 @@ import "../../shared/styles/site.css";
 import "./style.css";
 
 import { dailyPick, msUntilTomorrow, puzzleNumber } from "../../shared/daily";
+import { langSwitch, onLangChange, translatePage } from "../../shared/i18n";
 import { load, save } from "../../shared/storage";
+import "../../shared/styles/lang.css";
 import {
 	MIN_HOLD_MS,
 	TARGETS,
@@ -12,6 +14,7 @@ import {
 	timeline,
 } from "./clock";
 import { Drift } from "./drift";
+import { t } from "./strings";
 
 const LAUNCH = "2026-11-25";
 const SALT = 0x7c10c;
@@ -50,7 +53,7 @@ function start(timeStamp: number) {
 	pressedAt = timeStamp;
 	hold.classList.add("holding");
 	hold.setAttribute("aria-pressed", "true");
-	$("hold-label").textContent = "Holding";
+	$("hold-label").textContent = t("holding");
 	$("notice").textContent = "";
 	drift.start(timeStamp);
 }
@@ -60,7 +63,7 @@ function finish(timeStamp: number) {
 	const heldMs = timeStamp - pressedAt;
 	reset();
 	if (heldMs < MIN_HOLD_MS) {
-		$("notice").textContent = "Too short to count. Hold it, don't tap.";
+		$("notice").textContent = t("tooShort");
 		return;
 	}
 	record(heldMs);
@@ -70,7 +73,7 @@ function finish(timeStamp: number) {
 function abandon(reason: string) {
 	if (pressedAt === null) return;
 	reset();
-	$("notice").textContent = `${reason} That one didn't count, try again.`;
+	$("notice").textContent = t("didNotCount")(reason);
 }
 
 function reset() {
@@ -78,7 +81,7 @@ function reset() {
 	drift.stop();
 	hold.classList.remove("holding");
 	hold.setAttribute("aria-pressed", "false");
-	$("hold-label").textContent = "Hold";
+	$("hold-label").textContent = t("hold");
 }
 
 hold.addEventListener("pointerdown", (e) => {
@@ -92,7 +95,7 @@ hold.addEventListener("pointerdown", (e) => {
 	start(e.timeStamp);
 });
 hold.addEventListener("pointerup", (e) => finish(e.timeStamp));
-hold.addEventListener("pointercancel", () => abandon("The touch was interrupted."));
+hold.addEventListener("pointercancel", () => abandon(t("touchInterrupted")));
 hold.addEventListener("contextmenu", (e) => e.preventDefault());
 
 hold.addEventListener("keydown", (e) => {
@@ -107,11 +110,11 @@ hold.addEventListener("keyup", (e) => {
 		finish(e.timeStamp);
 	}
 });
-hold.addEventListener("blur", () => abandon("The button lost focus."));
+hold.addEventListener("blur", () => abandon(t("lostFocus")));
 document.addEventListener("visibilitychange", () => {
-	if (document.hidden) abandon("You left the page.");
+	if (document.hidden) abandon(t("leftPage"));
 });
-window.addEventListener("blur", () => abandon("You left the page."));
+window.addEventListener("blur", () => abandon(t("leftPage")));
 
 // ---------- result ----------
 
@@ -129,8 +132,8 @@ function record(heldMs: number) {
 function shareText(a: Attempt): string {
 	const url = location.origin + location.pathname;
 	return [
-		`Internal Clock No. ${n}`,
-		`Target ${formatTarget(target)} → ${formatSeconds(a.heldMs)}`,
+		t("shareTitle")(n),
+		t("shareTarget")(formatTarget(target), formatSeconds(a.heldMs)),
 		timeline(a.heldMs, targetMs),
 		describeError(a.heldMs, targetMs).replace(/\.$/, ""),
 		url,
@@ -153,8 +156,8 @@ function render() {
 		const s = Math.floor(msUntilTomorrow() / 1000);
 		const h = Math.floor(s / 3600);
 		const m = String(Math.floor(s / 60) % 60).padStart(2, "0");
-		const days = streak.days > 1 ? `${streak.days} days in a row · ` : "";
-		$("footer-line").textContent = `No. ${n} · ${days}next target in ${h}:${m}`;
+		const days = streak.days > 1 ? t("streak")(streak.days) : "";
+		$("footer-line").textContent = t("footer")(n, days, `${h}:${m}`);
 		if (s <= 0) location.reload();
 	};
 	tick();
@@ -171,10 +174,10 @@ $("share").addEventListener("click", async () => {
 			return;
 		}
 		await navigator.clipboard.writeText(text);
-		status.textContent = "Copied to clipboard.";
+		status.textContent = t("copied");
 	} catch (error) {
 		if ((error as DOMException).name !== "AbortError") {
-			status.textContent = "Couldn't share. Copy it from here:";
+			status.textContent = t("couldNotShare");
 			$("share-fallback").textContent = text;
 		}
 	}
@@ -185,4 +188,13 @@ $("help-open").addEventListener("click", () => help.showModal());
 $("help-close").addEventListener("click", () => help.close());
 if (!saved) help.showModal();
 
+const translate = () => translatePage((key) => t(key as Parameters<typeof t>[0]));
+
+$("lang-row").append(langSwitch());
+onLangChange(() => {
+	translate();
+	render();
+});
+
+translate();
 render();

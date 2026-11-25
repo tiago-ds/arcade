@@ -1,4 +1,5 @@
 import { ROUNDS } from "../constants";
+import { t } from "../strings";
 import { h } from "../../../../shared/dom";
 import type { State } from "../game";
 
@@ -14,8 +15,13 @@ export const stage = (board: HTMLElement, ...side: (Node | false)[]): HTMLElemen
         h("div", { class: "stage__side" }, ...side)
     );
 
+// A name left empty on the title screen shows as "Player one" or "Player
+// two" in the current language.
+export const playerName = (state: State, player: 0 | 1): string =>
+    state.players[player] || (player === 0 ? t("playerOne") : t("playerTwo"));
+
 export const roundLabel = (state: State): HTMLElement =>
-    h("p", { class: "kicker" }, `ROUND ${state.rounds.length} OF ${ROUNDS}`);
+    h("p", { class: "kicker" }, t("round")(state.rounds.length, ROUNDS));
 
 // Press and hold to show the secret; let go to hide it. Works with a mouse,
 // a finger, or Space and Enter.

@@ -1,4 +1,6 @@
+import { onLangChange } from "../../../shared/i18n";
 import { load, save } from "../../../shared/storage";
+import "../../../shared/styles/lang.css";
 import { STORAGE_KEY } from "./constants";
 import { type Phase, type Setup, type State, initialState } from "./game";
 import {
@@ -23,7 +25,8 @@ const SCREENS: Record<Phase, Screen> = {
     end: endScreen,
 };
 
-const DEFAULT_SETUP: Setup = { mode: "versus", names: ["Team A", "Team B"], goal: 10 };
+// Empty names show as "Team A" and "Team B" in the current language.
+const DEFAULT_SETUP: Setup = { mode: "versus", names: ["", ""], goal: 10 };
 
 const root = document.getElementById("app") as HTMLElement;
 let state: State = initialState(load<Setup>(STORAGE_KEY, DEFAULT_SETUP));
@@ -41,5 +44,9 @@ const act = (next: State) => {
     render();
     if (moved) window.scrollTo(0, 0);
 };
+
+// The switch shows on the setup and end screens, so a redraw never moves a
+// needle mid-round.
+onLangChange(render);
 
 render();

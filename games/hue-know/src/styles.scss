@@ -28,6 +28,16 @@ figure {
     margin: 0;
 }
 
+.lang-switch {
+    position: absolute;
+    top: 16px;
+    right: clamp(16px, 4vw, 48px);
+    z-index: 6;
+    --lang-ink: #{$ink};
+    --lang-on: #{$paper};
+    font-family: $display;
+}
+
 .shop {
     min-height: 100vh;
     display: flex;

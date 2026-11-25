@@ -2,6 +2,7 @@
 // controller in app.ts owns timing and input.
 
 import { h } from "../../../shared/dom";
+import { langSwitch } from "../../../shared/i18n";
 import { BEST_OF_OPTIONS, KEY_LABELS } from "./constants";
 import {
     type Match,
@@ -12,6 +13,14 @@ import {
     other,
     wins,
 } from "./match";
+import { t } from "./strings";
+
+// A name left empty at setup shows as "Left" or "Right" in the current
+// language, so it follows the switch.
+const names = (match: Match): Record<Side, string> => ({
+    left: match.names.left || t("leftName"),
+    right: match.names.right || t("rightName"),
+});
 
 export type Phase = "wait" | "signal" | "result";
 
@@ -31,9 +40,9 @@ const hint = (side: Side) =>
     h(
         "p",
         { class: "hint" },
-        `Press ${KEY_LABELS[side]}, or tap`,
+        t("hintPress")(KEY_LABELS[side]),
         h("br"),
-        "anywhere on this half"
+        t("hintAnywhere")
     );
 
 // Words that sit across the middle line and invert with it.
@@ -58,7 +67,7 @@ export const setupView = (
                 type: "text",
                 maxlength: "12",
                 autocomplete: "off",
-                placeholder: side === "left" ? "Left" : "Right",
+                placeholder: side === "left" ? t("leftName") : t("rightName"),
                 value: names[side],
                 ...(side === "left" ? { "data-autofocus": true } : {}),
             },
@@ -66,7 +75,7 @@ export const setupView = (
         return h(
             "div",
             { class: `half half--${side}` },
-            h("label", { class: "name-label", attrs: { for: `name-${side}` } }, side === "left" ? "Left player" : "Right player"),
+            h("label", { class: "name-label", attrs: { for: `name-${side}` } }, side === "left" ? t("leftPlayer") : t("rightPlayer")),
             inputs[side],
             h("div", { class: "half__foot" }, keycap(side), hint(side))
         );
@@ -91,23 +100,24 @@ export const setupView = (
     return h(
         "div",
         { class: "split split--setup" },
+        langSwitch(),
         half("left"),
         half("right"),
         h(
             "div",
             { class: "centre" },
             h("h1", { class: "across across--title" }, "Blink"),
-            across("across--line", "Press when the screen turns blue. Not before."),
+            across("across--line", t("tagline")),
             h(
                 "form",
                 { class: "panel", on: { submit } },
                 h(
                     "fieldset",
                     { class: "choices" },
-                    h("legend", {}, "Best of"),
+                    h("legend", {}, t("bestOf")),
                     ...BEST_OF_OPTIONS.map(option)
                 ),
-                h("button", { class: "panel__go", attrs: { type: "submit" } }, "Start")
+                h("button", { class: "panel__go", attrs: { type: "submit" } }, t("start"))
             )
         )
     );
@@ -122,7 +132,7 @@ const dots = (match: Match) =>
             class: "dots",
             attrs: {
                 role: "img",
-                "aria-label": `Best of ${match.bestOf}: ${match.names.left} ${wins(match, "left")}, ${match.names.right} ${wins(match, "right")}`,
+                "aria-label": t("dotsLabel")(match.bestOf, names(match).left, wins(match, "left"), names(match).right, wins(match, "right")),
             },
         },
         ...Array.from({ length: match.bestOf }, (_, i) => {
@@ -136,15 +146,15 @@ const resultBody = (match: Match, round: Round, side: Side) => {
 
     if (round.reason === "early") {
         return won
-            ? h("div", { class: "result" }, h("p", { class: "result__big result__big--quiet" }, "+1"), h("p", { class: "result__unit" }, "a free round"))
-            : h("div", { class: "result" }, h("p", { class: "result__big result__big--word" }, "Too early"), h("p", { class: "result__unit" }, `the round goes to ${match.names[other(side)]}`));
+            ? h("div", { class: "result" }, h("p", { class: "result__big result__big--quiet" }, "+1"), h("p", { class: "result__unit" }, t("freeRound")))
+            : h("div", { class: "result" }, h("p", { class: "result__big result__big--word" }, t("tooEarly")), h("p", { class: "result__unit" }, t("roundGoesTo")(names(match)[other(side)])));
     }
 
     return h(
         "div",
         { class: `result${won ? "" : " result--lost"}` },
         h("p", { class: "result__big" }, ms(round.times[side])),
-        h("p", { class: "result__unit" }, round.times[side] === null ? "no press" : "milliseconds")
+        h("p", { class: "result__unit" }, round.times[side] === null ? t("noPress") : t("milliseconds"))
     );
 };
 
@@ -172,9 +182,9 @@ export const arenaView = (
             h(
                 "div",
                 { class: "half__head" },
-                h("p", { class: "half__name" }, match.names[side]),
+                h("p", { class: "half__name" }, names(match)[side]),
                 phase === "result" && round?.winner === side
-                    ? h("p", { class: "badge" }, "Wins")
+                    ? h("p", { class: "badge" }, t("wins"))
                     : h("p", { class: "half__score" }, String(wins(match, side)))
             ),
             phase === "result" && round ? resultBody(match, round, side) : h("div"),
@@ -189,10 +199,10 @@ export const arenaView = (
         h(
             "div",
             { class: "centre" },
-            phase === "wait" && across("across--signal", "Wait"),
-            phase === "signal" && h("p", { class: "across across--signal across--now" }, "Now"),
+            phase === "wait" && across("across--signal", t("wait")),
+            phase === "signal" && h("p", { class: "across across--signal across--now" }, t("now")),
             phase !== "result" &&
-                across("across--meta", `ROUND ${number} · BEST OF ${match.bestOf}`),
+                across("across--meta", t("roundMeta")(number, match.bestOf)),
             phase === "result" &&
                 h(
                     "div",
@@ -201,7 +211,7 @@ export const arenaView = (
                     h(
                         "button",
                         { class: "next", attrs: { type: "button", "data-autofocus": true }, on: { click: on.next } },
-                        matchWinner(match) ? "See who won · Space" : "Next round · Space"
+                        matchWinner(match) ? t("seeWhoWon") : t("nextRound")
                     )
                 )
         )
@@ -220,13 +230,13 @@ export const doneView = (match: Match, on: Handlers): HTMLElement => {
             h(
                 "div",
                 { class: "half__head" },
-                h("p", { class: "half__name" }, match.names[side]),
+                h("p", { class: "half__name" }, names(match)[side]),
                 h("p", { class: "half__score" }, String(wins(match, side)))
             ),
             h(
                 "div",
                 { class: `best${side === winner ? "" : " best--lost"}` },
-                h("p", { class: "best__label" }, "Best reaction"),
+                h("p", { class: "best__label" }, t("bestReaction")),
                 h("p", { class: "best__time" }, ms(bestTime(match, side)), h("span", {}, " ms"))
             )
         );
@@ -234,20 +244,21 @@ export const doneView = (match: Match, on: Handlers): HTMLElement => {
     return h(
         "div",
         { class: "split split--done" },
+        langSwitch(),
         half("left"),
         half("right"),
         h(
             "div",
             { class: "centre" },
-            h("h2", { class: "across across--title" }, `${match.names[winner]} wins`),
+            h("h2", { class: "across across--title" }, t("matchWinner")(names(match)[winner])),
             h(
                 "div",
                 { class: "centre__foot" },
                 h(
                     "div",
                     { class: "panel" },
-                    h("button", { class: "panel__go", attrs: { type: "button", "data-autofocus": true }, on: { click: on.rematch } }, "Rematch"),
-                    h("button", { class: "panel__quiet", attrs: { type: "button" }, on: { click: on.setup } }, "Change setup")
+                    h("button", { class: "panel__go", attrs: { type: "button", "data-autofocus": true }, on: { click: on.rematch } }, t("rematch")),
+                    h("button", { class: "panel__quiet", attrs: { type: "button" }, on: { click: on.setup } }, t("changeSetup"))
                 )
             )
         )

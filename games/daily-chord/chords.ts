@@ -6,8 +6,6 @@ export type Quality = {
 	id: string;
 	label: string;
 	suffix: string;
-	/* How the answer reads in a sentence: "C♯ major", "C♯7". */
-	spoken: string;
 	/* Semitones above the root, in role order: root, 3rd, 5th, 7th. */
 	intervals: number[];
 	/* Letter names above the root for each role, for spelling (sus4 = 3). */
@@ -18,13 +16,13 @@ export type Quality = {
 // (sus2/sus4, m7/6) are left out: two different answers would sound and
 // score identically.
 export const QUALITIES: Quality[] = [
-	{ id: "maj", label: "Major", suffix: "", spoken: " major", intervals: [0, 4, 7], steps: [0, 2, 4] },
-	{ id: "min", label: "Minor", suffix: "m", spoken: " minor", intervals: [0, 3, 7], steps: [0, 2, 4] },
-	{ id: "dim", label: "Dim", suffix: "dim", spoken: " diminished", intervals: [0, 3, 6], steps: [0, 2, 4] },
-	{ id: "sus4", label: "Sus4", suffix: "sus4", spoken: "sus4", intervals: [0, 5, 7], steps: [0, 3, 4] },
-	{ id: "7", label: "7", suffix: "7", spoken: "7", intervals: [0, 4, 7, 10], steps: [0, 2, 4, 6] },
-	{ id: "maj7", label: "Maj7", suffix: "maj7", spoken: " major 7", intervals: [0, 4, 7, 11], steps: [0, 2, 4, 6] },
-	{ id: "m7", label: "m7", suffix: "m7", spoken: " minor 7", intervals: [0, 3, 7, 10], steps: [0, 2, 4, 6] },
+	{ id: "maj", label: "Major", suffix: "", intervals: [0, 4, 7], steps: [0, 2, 4] },
+	{ id: "min", label: "Minor", suffix: "m", intervals: [0, 3, 7], steps: [0, 2, 4] },
+	{ id: "dim", label: "Dim", suffix: "dim", intervals: [0, 3, 6], steps: [0, 2, 4] },
+	{ id: "sus4", label: "Sus4", suffix: "sus4", intervals: [0, 5, 7], steps: [0, 3, 4] },
+	{ id: "7", label: "7", suffix: "7", intervals: [0, 4, 7, 10], steps: [0, 2, 4, 6] },
+	{ id: "maj7", label: "Maj7", suffix: "maj7", intervals: [0, 4, 7, 11], steps: [0, 2, 4, 6] },
+	{ id: "m7", label: "m7", suffix: "m7", intervals: [0, 3, 7, 10], steps: [0, 2, 4, 6] },
 ];
 
 export type Chord = { root: number; quality: string };
@@ -41,10 +39,6 @@ export function qualityOf(chord: Chord): Quality {
 
 export function chordName(chord: Chord): string {
 	return NOTE_NAMES[chord.root] + qualityOf(chord).suffix;
-}
-
-export function spokenName(chord: Chord): string {
-	return NOTE_NAMES[chord.root] + qualityOf(chord).spoken;
 }
 
 const LETTERS = "CDEFGAB";

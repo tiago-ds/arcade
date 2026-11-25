@@ -3,6 +3,7 @@
 // team move the needle by dragging, tapping or using the keyboard.
 
 import { SLICES, SLICE_POINTS } from "./constants";
+import { t } from "./strings";
 
 const NS = "http://www.w3.org/2000/svg";
 const CX = 500;
@@ -123,7 +124,7 @@ export const createDial = (options: DialOptions): Dial => {
         handle.setAttribute("cy", String(y));
         if (live) {
             wrap.setAttribute("aria-valuenow", String(Math.round(value)));
-            wrap.setAttribute("aria-valuetext", `${Math.round(value)} of 100`);
+            wrap.setAttribute("aria-valuetext", t("valueText")(Math.round(value)));
         }
     };
 

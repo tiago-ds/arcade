@@ -1,10 +1,10 @@
 // The controller: timers, input and the order of screens. Rules live in
 // match.ts, drawing in view.ts.
 
+import { onLangChange } from "../../../shared/i18n";
 import { load, save } from "../../../shared/storage";
 import {
     DEFAULT_BEST_OF,
-    DEFAULT_NAMES,
     DONE_LOCK,
     GUESS_LIMIT,
     KEYS,
@@ -16,6 +16,7 @@ import {
 } from "./constants";
 import { type Match, type Round, type Side, matchWinner, other } from "./match";
 import { type Handlers, type Phase, arenaView, doneView, setupView } from "./view";
+import "../../../shared/styles/lang.css";
 
 // @ts-ignore
 import "./styles.scss";
@@ -129,8 +130,8 @@ const handlers: Handlers = {
         save(STORAGE_KEY, setup);
         match = {
             names: {
-                left: names.left || DEFAULT_NAMES.left,
-                right: names.right || DEFAULT_NAMES.right,
+                left: names.left,
+                right: names.right,
             },
             bestOf,
             rounds: [],
@@ -174,5 +175,9 @@ document.addEventListener("visibilitychange", () => {
         startRound();
     }
 });
+
+// The switch only shows on the setup and winner screens, so a redraw never
+// interrupts a round.
+onLangChange(draw);
 
 draw();

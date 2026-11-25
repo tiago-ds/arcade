@@ -2,6 +2,7 @@
 // next state to `act`. Rules live in game.ts.
 
 import { h } from "../../../shared/dom";
+import { langSwitch } from "../../../shared/i18n";
 import { COOP_ROUNDS, MAX_CLUE, MAX_END, MAX_NAME, MAX_POINTS, VERSUS_GOALS } from "./constants";
 import { createDial } from "./dial";
 import {
@@ -11,6 +12,7 @@ import {
     adjustScore,
     coopMax,
     coopRating,
+    type State as GameState,
     current,
     isOver,
     lockIn,
@@ -21,10 +23,16 @@ import {
     setClue,
     setTheme,
     start,
-    teamName,
     toSetup,
     winner,
 } from "./game";
+import { t } from "./strings";
+
+// A team name left empty at setup shows in the current language, so it
+// follows the switch.
+const teamName = (state: GameState, team: 0 | 1): string =>
+    state.setup.names[team] ||
+    (state.setup.mode === "coop" ? t("us") : team === 0 ? t("teamA") : t("teamB"));
 
 export type Act = (next: State) => void;
 export type Screen = (state: State, act: Act) => HTMLElement;
@@ -53,8 +61,8 @@ const header = (state: State, act: Act, options: HeaderOptions = {}): HTMLElemen
         h(
             "span",
             { class: "fix" },
-            h("button", { class: "fix__btn", attrs: { type: "button", "aria-label": `Take a point from ${teamName(state, team)}` }, on: { click: () => act(adjustScore(state, team, -1)) } }, "−"),
-            h("button", { class: "fix__btn", attrs: { type: "button", "aria-label": `Give a point to ${teamName(state, team)}` }, on: { click: () => act(adjustScore(state, team, 1)) } }, "+")
+            h("button", { class: "fix__btn", attrs: { type: "button", "aria-label": t("takePoint")(teamName(state, team)) }, on: { click: () => act(adjustScore(state, team, -1)) } }, "−"),
+            h("button", { class: "fix__btn", attrs: { type: "button", "aria-label": t("givePoint")(teamName(state, team)) }, on: { click: () => act(adjustScore(state, team, 1)) } }, "+")
         );
 
     const team = (index: 0 | 1, side: "left" | "right") =>
@@ -72,7 +80,7 @@ const header = (state: State, act: Act, options: HeaderOptions = {}): HTMLElemen
             "header",
             { class: "bar" },
             team(0, "left"),
-            h("p", { class: "bar__meta" }, `ROUND ${round} OF ${goal}`)
+            h("p", { class: "bar__meta" }, t("roundOf")(round, goal))
         );
     }
 
@@ -80,7 +88,7 @@ const header = (state: State, act: Act, options: HeaderOptions = {}): HTMLElemen
         "header",
         { class: "bar" },
         team(0, "left"),
-        h("p", { class: "bar__meta" }, `TO ${goal}`),
+        h("p", { class: "bar__meta" }, t("to")(goal)),
         team(1, "right")
     );
 };
@@ -111,7 +119,7 @@ const input = (root: HTMLElement, id: string) =>
     root.querySelector(`#${id}`) as HTMLInputElement;
 
 const clueGiver = (state: State) =>
-    state.setup.mode === "coop" ? "Clue giver" : `${teamName(state, current(state)?.team ?? 0)}'s clue giver`;
+    state.setup.mode === "coop" ? t("clueGiver") : t("teamsClueGiver")(teamName(state, current(state)?.team ?? 0));
 
 // ---------- Setup ----------
 
@@ -147,32 +155,33 @@ export const setupScreen: Screen = (state, act) => {
     const draw = () => {
         const versus = mode === "versus";
         form.replaceChildren(
-            choices("Mode", "mode", ["versus", "coop"], mode, (v) => {
+            choices(t("mode"), "mode", ["versus", "coop"], mode, (v) => {
                 names = [input(form, "name-a").value, input(form, "name-b")?.value ?? names[1]];
                 mode = v as Mode;
                 goal = goalsFor(mode)[1];
                 draw();
                 (form.querySelector("input[name=mode]:checked") as HTMLElement).focus();
-            }, ["Two teams", "One team"]),
+            }, [t("twoTeams"), t("oneTeam")]),
             h(
                 "div",
                 { class: "setup__names" },
-                field("name-a", versus ? "First team" : "Team name", names[0], MAX_NAME, "field__input--name"),
-                versus && field("name-b", "Second team", names[1], MAX_NAME, "field__input--name")
+                field("name-a", versus ? t("firstTeam") : t("teamName"), names[0], MAX_NAME, "field__input--name"),
+                versus && field("name-b", t("secondTeam"), names[1], MAX_NAME, "field__input--name")
             ),
             h(
                 "div",
                 { class: "setup__go" },
-                choices(versus ? "Play to" : "Rounds", "goal", goalsFor(mode), goal, (v) => (goal = Number(v))),
-                h("button", { class: "btn btn--main", attrs: { type: "submit" } }, "Start")
+                choices(versus ? t("playTo") : t("rounds"), "goal", goalsFor(mode), goal, (v) => (goal = Number(v))),
+                h("button", { class: "btn btn--main", attrs: { type: "submit" } }, t("start"))
             )
         );
     };
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const a = input(form, "name-a").value.trim() || (mode === "coop" ? "Us" : "Team A");
-        const b = input(form, "name-b")?.value.trim() || "Team B";
+        // Empty names stay empty and show in the current language.
+        const a = input(form, "name-a").value.trim();
+        const b = input(form, "name-b")?.value.trim() ?? "";
         const setup: Setup = { mode, names: [a, b], goal };
         act(start(state, setup));
     });
@@ -187,9 +196,10 @@ export const setupScreen: Screen = (state, act) => {
             { class: "setup__title" },
             createDial({ needle: 70, target: 72, label: "" }).element,
             h("h1", { class: "wordmark" }, "Tune In"),
-            h("p", { class: "lead" }, "Give a clue, find the spot on the dial.")
+            h("p", { class: "lead" }, t("tagline"))
         ),
-        form
+        form,
+        langSwitch()
     );
 };
 
@@ -200,9 +210,9 @@ export const themeScreen: Screen = (state, act) => {
     const form = h(
         "form",
         { class: "stack", attrs: { novalidate: true } },
-        field("end-left", "Left end", "", MAX_END),
-        field("end-right", "Right end", "", MAX_END),
-        h("p", { class: "hint" }, "Pick two ends with a real middle, like Cold to Hot, not a yes or no."),
+        field("end-left", t("leftEnd"), "", MAX_END),
+        field("end-right", t("rightEnd"), "", MAX_END),
+        h("p", { class: "hint" }, t("themeHint")),
         state.lastTheme &&
             h(
                 "button",
@@ -216,10 +226,10 @@ export const themeScreen: Screen = (state, act) => {
                         },
                     },
                 },
-                `Use the last one: ${state.lastTheme.left} to ${state.lastTheme.right}`
+                t("useLast")(state.lastTheme.left, state.lastTheme.right)
             ),
         error,
-        h("button", { class: "btn btn--main btn--wide", attrs: { type: "submit" } }, "Next: peek at the target")
+        h("button", { class: "btn btn--main btn--wide", attrs: { type: "submit" } }, t("nextPeek"))
     );
 
     form.addEventListener("submit", (event) => {
@@ -227,7 +237,7 @@ export const themeScreen: Screen = (state, act) => {
         const left = input(form, "end-left").value.trim();
         const right = input(form, "end-right").value.trim();
         if (!left || !right) {
-            error.textContent = "Both ends need a word.";
+            error.textContent = t("bothEnds");
             input(form, left ? "end-right" : "end-left").focus();
             return;
         }
@@ -236,7 +246,7 @@ export const themeScreen: Screen = (state, act) => {
 
     // The round has not started yet, so name the team that plays next.
     const team = state.setup.mode === "coop" ? 0 : ((state.rounds.length % 2) as 0 | 1);
-    const who = state.setup.mode === "coop" ? "Clue giver" : `${teamName(state, team)}'s clue giver`;
+    const who = state.setup.mode === "coop" ? t("clueGiver") : t("teamsClueGiver")(teamName(state, team));
 
     (input(form, "end-left") as HTMLElement).setAttribute("data-autofocus", "");
 
@@ -246,7 +256,7 @@ export const themeScreen: Screen = (state, act) => {
             "main",
             { class: "main main--form" },
             h("p", { class: "kicker" }, who.toUpperCase()),
-            h("h2", { class: "heading" }, "Write the theme: two ends of the dial."),
+            h("h2", { class: "heading" }, t("themeHeading")),
             form
         )
     );
@@ -281,12 +291,12 @@ export const peekScreen: Screen = (state, act) => {
                 blur: () => show(false),
             },
         },
-        h("span", { class: "btn--hold__off" }, "Hold to see the target"),
-        h("span", { class: "btn--hold__on" }, "Target shown")
+        h("span", { class: "btn--hold__off" }, t("holdToSee")),
+        h("span", { class: "btn--hold__on" }, t("targetShown"))
     );
 
     const error = h("p", { class: "error", attrs: { "aria-live": "polite" } });
-    const clue = field("clue", "Your clue", round.clue, MAX_CLUE, "field__input--clue");
+    const clue = field("clue", t("yourClue"), round.clue, MAX_CLUE, "field__input--clue");
     const form = h(
         "form",
         { class: "controls", attrs: { novalidate: true } },
@@ -296,8 +306,8 @@ export const peekScreen: Screen = (state, act) => {
         h(
             "div",
             { class: "controls__pair" },
-            h("button", { class: "btn btn--ghost", attrs: { type: "button" }, on: { click: () => act(newTarget(state)) } }, "New target"),
-            h("button", { class: "btn btn--main", attrs: { type: "submit" } }, "Start guessing")
+            h("button", { class: "btn btn--ghost", attrs: { type: "button" }, on: { click: () => act(newTarget(state)) } }, t("newTarget")),
+            h("button", { class: "btn btn--main", attrs: { type: "submit" } }, t("startGuessing"))
         )
     );
 
@@ -305,7 +315,7 @@ export const peekScreen: Screen = (state, act) => {
         event.preventDefault();
         const text = input(form, "clue").value.trim();
         if (!text) {
-            error.textContent = "Type the clue first, so everyone can see it.";
+            error.textContent = t("clueFirst");
             input(form, "clue").focus();
             return;
         }
@@ -317,7 +327,7 @@ export const peekScreen: Screen = (state, act) => {
         h(
             "main",
             { class: "main" },
-            h("p", { class: "warning" }, `${clueGiver(state)} only. `, h("span", {}, "Everyone else, look away.")),
+            h("p", { class: "warning" }, t("onlyFor")(clueGiver(state)), h("span", {}, t("lookAway"))),
             h("div", { class: "dial-block" }, dial.element, ends(round.theme.left, round.theme.right))
         ),
         form
@@ -333,7 +343,7 @@ export const guessScreen: Screen = (state, act) => {
     const dial = createDial({
         needle: round.needle,
         covered: true,
-        label: `Needle, between ${round.theme.left} and ${round.theme.right}`,
+        label: t("needleLabel")(round.theme.left, round.theme.right),
         onChange: () => {},
     });
     // Arrow keys work straight away with a keyboard; on a touch screen a
@@ -348,7 +358,7 @@ export const guessScreen: Screen = (state, act) => {
         h(
             "main",
             { class: "main" },
-            h("div", { class: "clue" }, h("p", { class: "kicker" }, "THE CLUE"), h("p", { class: "clue__text" }, round.clue)),
+            h("div", { class: "clue" }, h("p", { class: "kicker" }, t("theClue")), h("p", { class: "clue__text" }, round.clue)),
             h("div", { class: "dial-block" }, dial.element, ends(round.theme.left, round.theme.right))
         ),
         h(
@@ -357,37 +367,33 @@ export const guessScreen: Screen = (state, act) => {
             h(
                 "div",
                 { class: "nudges" },
-                nudge(-1, "Nudge left", "‹"),
-                h("p", { class: "hint" }, "Drag or tap the dial. Nudge to fine-tune."),
-                nudge(1, "Nudge right", "›")
+                nudge(-1, t("nudgeLeft"), "‹"),
+                h("p", { class: "hint" }, t("dragHint")),
+                nudge(1, t("nudgeRight"), "›")
             ),
-            h("button", { class: "btn btn--main btn--wide", attrs: { type: "button" }, on: { click: () => act(lockIn(state, dial.value())) } }, "Lock in and reveal")
+            h("button", { class: "btn btn--main btn--wide", attrs: { type: "button" }, on: { click: () => act(lockIn(state, dial.value())) } }, t("lockIn"))
         )
     );
 };
 
 // ---------- Reveal ----------
 
-const verdicts: Record<number, string> = {
-    4: "Right on the frequency.",
-    3: "Close.",
-    2: "On the edge.",
-    0: "Off the dial.",
-};
+const verdict = (points: number): string =>
+    points === 4 ? t("verdict4") : points === 3 ? t("verdict3") : points === 2 ? t("verdict2") : t("verdict0");
 
 export const revealScreen: Screen = (state, act) => {
     const round = current(state);
     const dial = createDial({ needle: round.needle, target: round.target, label: "" });
     const over = isOver(state);
     const coop = state.setup.mode === "coop";
-    const following = coop ? "Next round" : `Next: ${teamName(state, round.team === 0 ? 1 : 0)}'s turn`;
+    const following = coop ? t("nextRound") : t("nextTurn")(teamName(state, round.team === 0 ? 1 : 0));
 
     return screen(
         header(state, act, { fixes: true }),
         h(
             "main",
             { class: "main" },
-            h("div", { class: "clue" }, h("p", { class: "kicker" }, "THE CLUE"), h("p", { class: "clue__text" }, round.clue)),
+            h("div", { class: "clue" }, h("p", { class: "kicker" }, t("theClue")), h("p", { class: "clue__text" }, round.clue)),
             h("div", { class: "dial-block dial-block--reveal" }, dial.element, ends(round.theme.left, round.theme.right))
         ),
         h(
@@ -397,9 +403,9 @@ export const revealScreen: Screen = (state, act) => {
                 "div",
                 { class: "result" },
                 h("p", { class: "result__points" }, round.points ? `+${round.points}` : "0"),
-                h("p", { class: "result__line" }, coop ? verdicts[round.points] : `${verdicts[round.points]} ${teamName(state, round.team)}.`)
+                h("p", { class: "result__line" }, coop ? verdict(round.points) : `${verdict(round.points)} ${teamName(state, round.team)}.`)
             ),
-            h("button", { class: "btn btn--main btn--wide", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(next(state)) } }, over ? "See the results" : following)
+            h("button", { class: "btn btn--main btn--wide", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(next(state)) } }, over ? t("seeResults") : following)
         )
     );
 };
@@ -414,33 +420,33 @@ export const endScreen: Screen = (state, act) => {
         ? h(
               "div",
               { class: "end__head" },
-              h("p", { class: "kicker" }, `${state.rounds.length} ROUNDS`),
-              h("h2", { class: "end__title" }, coopRating(total, coopMax(state))),
-              h("div", { class: "end__score" }, plate(total), h("span", {}, `of ${coopMax(state)}`))
+              h("p", { class: "kicker" }, t("roundsCount")(state.rounds.length)),
+              h("h2", { class: "end__title" }, t(coopRating(total, coopMax(state)))),
+              h("div", { class: "end__score" }, plate(total), h("span", {}, t("of")(coopMax(state))))
           )
         : h(
               "div",
               { class: "end__head" },
-              h("p", { class: "kicker" }, `${state.rounds.length} ROUNDS · PLAYED TO ${state.setup.goal}`),
-              h("h2", { class: "end__title" }, `${teamName(state, winner(state))} tuned in.`),
+              h("p", { class: "kicker" }, `${t("roundsCount")(state.rounds.length)} · ${t("playedTo")(state.setup.goal)}`),
+              h("h2", { class: "end__title" }, t("tunedIn")(teamName(state, winner(state)))),
               h(
                   "div",
                   { class: "end__score" },
                   plate(score(state, winner(state))),
-                  h("span", {}, "to"),
+                  h("span", {}, t("scoreTo")),
                   plate(score(state, winner(state) === 0 ? 1 : 0), true)
               )
           );
 
     const history = h(
         "ol",
-        { class: "history", attrs: { "aria-label": "Every round" } },
+        { class: "history", attrs: { "aria-label": t("everyRound") } },
         ...state.rounds.map((round) =>
             h(
                 "li",
                 { class: "history__row" },
                 !coop && h("span", { class: "history__team" }, teamName(state, round.team)),
-                h("span", { class: "history__theme" }, `${round.theme.left} to ${round.theme.right}`),
+                h("span", { class: "history__theme" }, t("theme")(round.theme.left, round.theme.right)),
                 h("span", { class: "history__clue" }, round.clue),
                 h("span", { class: `history__points${round.points === MAX_POINTS ? " history__points--top" : ""}` }, round.points ? `+${round.points}` : "0")
             )
@@ -454,13 +460,14 @@ export const endScreen: Screen = (state, act) => {
             "div",
             { class: "end" },
             headline,
-            h("div", { class: "end__history" }, h("p", { class: "kicker" }, "THE BROADCAST"), history),
+            h("div", { class: "end__history" }, h("p", { class: "kicker" }, t("broadcast")), history),
             h(
                 "div",
                 { class: "end__actions" },
-                h("button", { class: "btn btn--main", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(rematch(state)) } }, "Rematch"),
-                h("button", { class: "btn btn--ghost", attrs: { type: "button" }, on: { click: () => act(toSetup(state)) } }, "New setup")
+                h("button", { class: "btn btn--main", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(rematch(state)) } }, t("rematch")),
+                h("button", { class: "btn btn--ghost", attrs: { type: "button" }, on: { click: () => act(toSetup(state)) } }, t("newSetup"))
             )
-        )
+        ),
+        langSwitch()
     );
 };

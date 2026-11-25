@@ -2,6 +2,7 @@ import { Chip, Rings, pointsFor, ringOf } from "./board";
 import { css } from "./colour";
 import { BOARD } from "./constants";
 import { h } from "../../../shared/dom";
+import { t } from "./strings";
 
 export type WallView = {
     chips: Chip[];
@@ -14,7 +15,7 @@ export type WallView = {
     onPick?: (chip: Chip) => void;
 };
 
-const label = (chip: Chip) => `Hue ${chip.column + 1}, shade ${chip.row + 1}`;
+const label = (chip: Chip) => t("chip")(chip.column + 1, chip.row + 1);
 
 // Text on a chip switches to white below this lightness.
 const DARK_BELOW = 0.62;
@@ -60,7 +61,7 @@ export const renderWall = (view: WallView): HTMLElement => {
         "div",
         {
             class: `wall${onPick ? " wall--live" : ""}`,
-            attrs: onPick ? { role: "group", "aria-label": "Paint chip wall" } : { "aria-hidden": "true" },
+            attrs: onPick ? { role: "group", "aria-label": t("wall") } : { "aria-hidden": "true" },
             style: { "--columns": String(BOARD.columns), "--rows": String(BOARD.rows) },
         },
         ...chips.map(chipEl)

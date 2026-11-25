@@ -2,13 +2,15 @@ import { MAX_POINTS } from "../constants";
 import { h } from "../../../../shared/dom";
 import { newPlayers, playAgain, total } from "../game";
 import { paintCard } from "../paint";
-import type { Screen } from "./layout";
+import { langSwitch } from "../../../../shared/i18n";
+import { type Rating, t } from "../strings";
+import { type Screen, playerName } from "./layout";
 
-const rating = (points: number): string => {
-    if (points >= 13) return "Spot on.";
-    if (points >= 9) return "A good eye.";
-    if (points >= 5) return "Getting warmer.";
-    return "Back to the paint aisle.";
+const rating = (points: number): Rating => {
+    if (points >= 13) return "spotOn";
+    if (points >= 9) return "goodEye";
+    if (points >= 5) return "warmer";
+    return "aisle";
 };
 
 export const endScreen: Screen = (state, act) => {
@@ -17,13 +19,13 @@ export const endScreen: Screen = (state, act) => {
     return h(
         "div",
         { class: "end" },
-        h("p", { class: "kicker" }, `${state.players[0].toUpperCase()} AND ${state.players[1].toUpperCase()}`),
-        h("h2", { class: "end__heading" }, "Your paint shop"),
+        h("p", { class: "kicker" }, t("players")(playerName(state, 0).toUpperCase(), playerName(state, 1).toUpperCase())),
+        h("h2", { class: "end__heading" }, t("yourShop")),
         h(
             "p",
             { class: "end__score" },
-            h("strong", {}, `${points} of ${MAX_POINTS}`),
-            ` ${rating(points)}`
+            h("strong", {}, t("outOf")(points, MAX_POINTS)),
+            ` ${t(rating(points))}`
         ),
         h(
             "ol",
@@ -33,15 +35,16 @@ export const endScreen: Screen = (state, act) => {
                     "li",
                     { class: "end__chip" },
                     paintCard(round, "small"),
-                    h("p", { class: "end__points" }, `${round.points} ${round.points === 1 ? "point" : "points"}`)
+                    h("p", { class: "end__points" }, t("points")(round.points))
                 )
             )
         ),
         h(
             "div",
             { class: "end__actions" },
-            h("button", { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(playAgain(state)) } }, "Play again"),
-            h("button", { class: "btn btn--quiet", attrs: { type: "button" }, on: { click: () => act(newPlayers(state)) } }, "New players")
-        )
+            h("button", { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(playAgain(state)) } }, t("playAgain")),
+            h("button", { class: "btn btn--quiet", attrs: { type: "button" }, on: { click: () => act(newPlayers(state)) } }, t("newPlayers"))
+        ),
+        langSwitch()
     );
 };

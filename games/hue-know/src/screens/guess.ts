@@ -3,7 +3,8 @@ import { css } from "../colour";
 import { h } from "../../../../shared/dom";
 import { cluesGiven, currentRound, guesser, lockIn } from "../game";
 import { renderWall } from "../wall";
-import { type Screen, roundLabel, stage } from "./layout";
+import { t } from "../strings";
+import { type Screen, playerName, roundLabel, stage } from "./layout";
 
 export const guessScreen: Screen = (state, act) => {
     const round = currentRound(state);
@@ -17,7 +18,7 @@ export const guessScreen: Screen = (state, act) => {
             attrs: { type: "button", disabled: picked === null },
             on: { click: () => picked && act(lockIn(state, picked)) },
         },
-        second && picked === round.first ? "Keep it here" : "Lock it in"
+        second && picked === round.first ? t("keepIt") : t("lockIn")
     );
 
     // A finger covers the chip it taps, so the dock repeats the pick.
@@ -37,7 +38,7 @@ export const guessScreen: Screen = (state, act) => {
         lock.disabled = false;
         swatch.style.background = css(chip.colour);
         swatch.classList.add("dock__pick--set");
-        lock.textContent = second && chip === round.first ? "Keep it here" : "Lock it in";
+        lock.textContent = second && chip === round.first ? t("keepIt") : t("lockIn");
         (board.querySelector("[aria-pressed='true']") as HTMLElement | null)?.focus({ preventScroll: true });
     };
 
@@ -46,7 +47,7 @@ export const guessScreen: Screen = (state, act) => {
     return stage(
         board,
         roundLabel(state),
-        h("h2", { class: "lead" }, `${guesser(state)}, find it. The clue:`),
+        h("h2", { class: "lead" }, t("findIt")(playerName(state, guesser(state)))),
         h(
             "ol",
             { class: "clues" },
@@ -55,7 +56,7 @@ export const guessScreen: Screen = (state, act) => {
         h(
             "p",
             { class: "lead" },
-            second ? "Move your pick, or keep it where it is." : "Pick the chip you think it is."
+            second ? t("moveLead") : t("pickLead")
         ),
         h("div", { class: "dock dock--row" }, swatch, lock)
     );

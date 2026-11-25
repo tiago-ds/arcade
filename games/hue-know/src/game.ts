@@ -40,11 +40,13 @@ export const currentRound = (state: State): Round =>
     state.rounds[state.rounds.length - 1];
 
 // Roles swap every round; player one gives the first clues.
-export const cueGiver = (state: State): string =>
-    state.players[(state.rounds.length - 1) % 2];
+// Which player gives the clues this round, and which guesses: 0 or 1.
+// Names are looked up in the screens, so empty ones can follow the language.
+export const cueGiver = (state: State): 0 | 1 =>
+    ((state.rounds.length - 1) % 2) as 0 | 1;
 
-export const guesser = (state: State): string =>
-    state.players[state.rounds.length % 2];
+export const guesser = (state: State): 0 | 1 =>
+    (state.rounds.length % 2) as 0 | 1;
 
 export const cluesGiven = (state: State): number =>
     currentRound(state).clues.length;
@@ -89,12 +91,11 @@ export const peeked = (state: State): State => ({ ...state, phase: "clue" });
 export const splitWords = (text: string): string[] =>
     text.trim().split(/\s+/).filter(Boolean);
 
-// Returns an error message, or null when the clue has the right word count.
-export const checkClue = (state: State, text: string): string | null => {
-    const count = splitWords(text).length;
+// Returns the number of words the clue needs when it has the wrong count,
+// or null when it is right. The screen turns that into a message.
+export const checkClue = (state: State, text: string): number | null => {
     const needed = wordsNeeded(state);
-    if (count === needed) return null;
-    return needed === 1 ? "One word only." : `Exactly ${needed} words.`;
+    return splitWords(text).length === needed ? null : needed;
 };
 
 export const giveClue = (state: State, text: string): State => ({

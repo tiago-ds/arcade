@@ -1,3 +1,5 @@
+import { onLangChange } from "../../../shared/i18n";
+import "../../../shared/styles/lang.css";
 import { type Phase, type State, initialState } from "./game";
 import { clueScreen } from "./screens/clue";
 import { endScreen } from "./screens/end";
@@ -32,5 +34,8 @@ const act = (next: State) => {
     state = next;
     render();
 };
+
+// The switch shows on the title and end screens; a redraw keeps the game.
+onLangChange(render);
 
 render();

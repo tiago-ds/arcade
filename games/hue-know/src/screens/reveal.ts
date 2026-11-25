@@ -4,14 +4,11 @@ import { h } from "../../../../shared/dom";
 import { currentRound, isLastRound, next, total } from "../game";
 import { paintCard } from "../paint";
 import { renderWall } from "../wall";
+import { t } from "../strings";
 import { type Screen, roundLabel, stage } from "./layout";
 
-export const RING_TEXT = [
-    "Outside the rings · 0 points",
-    "Inner ring · 3 points",
-    "Middle ring · 2 points",
-    "Outer ring · 1 point",
-];
+const ringText = (ring: number): string =>
+    [t("ringNone"), t("ringInner"), t("ringMiddle"), t("ringOuter")][ring];
 
 export const revealScreen: Screen = (state, act) => {
     const round = currentRound(state);
@@ -34,18 +31,18 @@ export const revealScreen: Screen = (state, act) => {
             h(
                 "div",
                 {},
-                h("p", { class: "result__label" }, "Your pick"),
-                h("p", { class: "result__ring" }, RING_TEXT[round.ring])
+                h("p", { class: "result__label" }, t("yourPick")),
+                h("p", { class: "result__ring" }, ringText(round.ring))
             )
         ),
-        h("p", { class: "lead" }, `Team: ${total(state)} of ${MAX_POINTS}`),
+        h("p", { class: "lead" }, t("team")(total(state), MAX_POINTS)),
         h(
             "div",
             { class: "dock" },
             h(
                 "button",
                 { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(next(state)) } },
-                isLastRound(state) ? "See your paint shop" : "Swap seats"
+                isLastRound(state) ? t("seeShop") : t("swapSeats")
             )
         )
     );

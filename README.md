@@ -28,8 +28,25 @@ npm run build      # static site in dist/
 
 ## Adding a game
 
-1. Create `games/<name>/index.html` and its script.
-2. Add a card for it in the root `index.html` and a row in the table above.
+1. Create `games/<name>/index.html` and its script, with its words in a
+   `strings.ts` (see Languages).
+2. Add a card for it in the root `index.html` (its description goes in
+   `shared/lobby.ts`) and a row in the table above.
+
+## Languages
+
+Every game plays in English and Brazilian Portuguese. It starts in the
+browser's language (English if neither matches), and the EN | PT switch
+overrides it for the whole arcade.
+
+- `shared/i18n.ts` picks the language, re-renders on a switch, and has
+  `plural` and `formatNumber` (0.231 or 0,231).
+- Each game keeps its words in a `strings.ts` next to its code, made with
+  `defineStrings({ en, pt })`; a key missing in Portuguese fails the type
+  check. Text that sits in plain HTML is marked `data-i18n="key"` (or
+  `data-i18n-attr="aria-label:key"`) and filled by `translatePage`.
+- Page titles and link previews stay in English.
+- Chord names stay C D E in both languages.
 
 ## Deploying
 

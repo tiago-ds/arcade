@@ -1,0 +1,35 @@
+/* The EN | PT switch. Games place it and set its colour with
+   --lang-ink (text and border) and --lang-on (text on the chosen language). */
+
+.lang-switch {
+	--lang-ink: currentColor;
+	--lang-on: #fff;
+	display: inline-flex;
+	border: 1.5px solid var(--lang-ink);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.lang-switch button {
+	min-width: 44px;
+	min-height: 32px;
+	padding: 0 10px;
+	border: 0;
+	background: transparent;
+	color: var(--lang-ink);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+	background: var(--lang-ink);
+	color: var(--lang-on);
+}
+
+.lang-switch button:focus-visible {
+	outline: 2px solid var(--lang-ink);
+	outline-offset: -4px;
+}

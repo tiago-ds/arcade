@@ -19,6 +19,5 @@ export const DONE_LOCK = 1000;
 
 export const KEYS = { left: "KeyA", right: "KeyL" } as const;
 export const KEY_LABELS = { left: "A", right: "L" } as const;
-export const DEFAULT_NAMES = { left: "Left", right: "Right" } as const;
 
 export const STORAGE_KEY = "blink:setup";
