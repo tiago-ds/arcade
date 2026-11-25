@@ -1,0 +1,111 @@
+.arena {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 28px;
+	min-height: calc(100dvh - 110px);
+	padding: 32px 20px;
+	text-align: center;
+}
+
+.goal {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+}
+
+.goal-label {
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 16px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.goal-value {
+	font-family: var(--font-title);
+	font-weight: 700;
+	font-size: 88px;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.play,
+.result {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+}
+
+/* Nothing here animates or transitions on purpose: any motion while
+   holding would give a rhythm to count along with. */
+.hold {
+	width: 236px;
+	height: 236px;
+	border: 10px solid rgb(61 24 96 / 0.18);
+	border-radius: 50%;
+	background: var(--ink);
+	background-clip: padding-box;
+	color: var(--light);
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 26px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.hold.holding {
+	border-color: var(--ink);
+	background: var(--ink-soft);
+	font-size: 18px;
+}
+
+.notice {
+	min-height: 1.5em;
+	max-width: 280px;
+	font-weight: 500;
+}
+
+.rules {
+	max-width: 260px;
+}
+
+.held {
+	font-family: var(--font-title);
+	font-weight: 700;
+	font-size: 64px;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.error {
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 22px;
+}
+
+.result .btn {
+	align-self: stretch;
+}
+
+#share-status:empty,
+#share-fallback:empty {
+	display: none;
+}
+
+#share-fallback {
+	margin: 0;
+	white-space: pre-wrap;
+	user-select: all;
+	text-align: left;
+	font-size: 14px;
+}

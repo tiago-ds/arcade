@@ -1,0 +1,212 @@
+/* The identity of tiago-ds.github.io, shared by every game. A game imports
+   this first, then its own stylesheet, and may override any token below
+   (a party game can swap the palette and keep the rest). */
+
+@import url("https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap");
+
+:root {
+	--bg: #bb99cd;
+	--card: rgba(158, 244, 230, 0.26);
+	--ink: #3d1860;
+	--ink-soft: #4a1f63;
+	--light: #f6eefb;
+
+	--font-title: "Reem Kufi Fun", sans-serif;
+	--font-body: "Tajawal", sans-serif;
+
+	--radius-card: 32px;
+	--content: 480px;
+
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--bg);
+	color: var(--ink);
+	font: 17px/1.5 var(--font-body);
+	-webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+a {
+	color: var(--ink);
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 2px;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* ---------- layout ---------- */
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-width: var(--content);
+	margin: 0 auto;
+	padding: 16px 16px 32px;
+}
+
+.card {
+	background: var(--card);
+	border-radius: var(--radius-card);
+	padding: 20px;
+}
+
+/* Back link · title · puzzle number */
+.game-header {
+	display: grid;
+	grid-template-columns: 44px 1fr 44px;
+	align-items: center;
+	min-height: 44px;
+}
+
+.game-header h1 {
+	text-align: center;
+}
+
+.game-header .tag {
+	text-align: right;
+	font-weight: 500;
+	color: var(--ink-soft);
+	white-space: nowrap;
+}
+
+/* ---------- type ---------- */
+
+.title {
+	font-family: var(--font-title);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.game-header h1 {
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 24px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.muted {
+	color: var(--ink-soft);
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--light);
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 16px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.btn.outline {
+	border: 2px solid var(--ink);
+	background: transparent;
+	color: var(--ink);
+}
+
+.link-btn {
+	min-height: 44px;
+	padding: 0 4px;
+	border: 0;
+	background: transparent;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ink);
+}
+
+.icon-btn.outline {
+	border: 2px solid var(--ink);
+}
+
+.icon {
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ---------- dialog ---------- */
+
+dialog {
+	max-width: min(420px, calc(100vw - 32px));
+	border: 0;
+	border-radius: 24px;
+	padding: 24px;
+	background: var(--light);
+	color: var(--ink);
+}
+
+dialog::backdrop {
+	background: rgb(61 24 96 / 0.45);
+}
+
+dialog h2 {
+	margin-bottom: 12px;
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 22px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+dialog p {
+	margin-bottom: 12px;
+}

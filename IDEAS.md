@@ -1,8 +1,5 @@
 # Game ideas
 
-## Internal Clock
-Hold a button for what you think is exactly 10 seconds, with no timer on screen, and share how far off you were.
-
 ## Colour call (working title)
 A pass-the-phone party game: one player secretly gets a colour on a big grid of hues and gives one- and two-word clues, and everyone else tries to place a marker on it. Points for getting close.
 

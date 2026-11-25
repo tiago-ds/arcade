@@ -6,21 +6,25 @@ export type Quality = {
 	id: string;
 	label: string;
 	suffix: string;
+	/* How the answer reads in a sentence: "C♯ major", "C♯7". */
+	spoken: string;
 	/* Semitones above the root, in role order: root, 3rd, 5th, 7th. */
 	intervals: number[];
+	/* Letter names above the root for each role, for spelling (sus4 = 3). */
+	steps: number[];
 };
 
 // Symmetric chords (augmented, diminished 7th) and pairs that share notes
 // (sus2/sus4, m7/6) are left out: two different answers would sound and
 // score identically.
 export const QUALITIES: Quality[] = [
-	{ id: "maj", label: "Major", suffix: "", intervals: [0, 4, 7] },
-	{ id: "min", label: "Minor", suffix: "m", intervals: [0, 3, 7] },
-	{ id: "dim", label: "Dim", suffix: "dim", intervals: [0, 3, 6] },
-	{ id: "sus4", label: "Sus4", suffix: "sus4", intervals: [0, 5, 7] },
-	{ id: "7", label: "7", suffix: "7", intervals: [0, 4, 7, 10] },
-	{ id: "maj7", label: "Maj7", suffix: "maj7", intervals: [0, 4, 7, 11] },
-	{ id: "m7", label: "m7", suffix: "m7", intervals: [0, 3, 7, 10] },
+	{ id: "maj", label: "Major", suffix: "", spoken: " major", intervals: [0, 4, 7], steps: [0, 2, 4] },
+	{ id: "min", label: "Minor", suffix: "m", spoken: " minor", intervals: [0, 3, 7], steps: [0, 2, 4] },
+	{ id: "dim", label: "Dim", suffix: "dim", spoken: " diminished", intervals: [0, 3, 6], steps: [0, 2, 4] },
+	{ id: "sus4", label: "Sus4", suffix: "sus4", spoken: "sus4", intervals: [0, 5, 7], steps: [0, 3, 4] },
+	{ id: "7", label: "7", suffix: "7", spoken: "7", intervals: [0, 4, 7, 10], steps: [0, 2, 4, 6] },
+	{ id: "maj7", label: "Maj7", suffix: "maj7", spoken: " major 7", intervals: [0, 4, 7, 11], steps: [0, 2, 4, 6] },
+	{ id: "m7", label: "m7", suffix: "m7", spoken: " minor 7", intervals: [0, 3, 7, 10], steps: [0, 2, 4, 6] },
 ];
 
 export type Chord = { root: number; quality: string };
@@ -37,6 +41,29 @@ export function qualityOf(chord: Chord): Quality {
 
 export function chordName(chord: Chord): string {
 	return NOTE_NAMES[chord.root] + qualityOf(chord).suffix;
+}
+
+export function spokenName(chord: Chord): string {
+	return NOTE_NAMES[chord.root] + qualityOf(chord).spoken;
+}
+
+const LETTERS = "CDEFGAB";
+const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+const ACCIDENTALS: Record<number, string> = { [-2]: "𝄫", [-1]: "♭", 0: "", 1: "♯", 2: "𝄪" };
+
+/**
+ * The chord's notes spelled the way a musician writes them: each role takes
+ * the right letter, so C♯ major is C♯ E♯ G♯, not C♯ F A♭.
+ */
+export function spelledNotes(chord: Chord): string[] {
+	const rootLetter = LETTERS.indexOf(NOTE_NAMES[chord.root][0]);
+	const { intervals, steps } = qualityOf(chord);
+	return intervals.map((interval, role) => {
+		const letter = (rootLetter + steps[role]) % 7;
+		const pc = (chord.root + interval) % 12;
+		const offset = ((pc - LETTER_PC[letter] + 18) % 12) - 6;
+		return LETTERS[letter] + ACCIDENTALS[offset];
+	});
 }
 
 /** Pitch classes (0–11) of the chord, in role order. */

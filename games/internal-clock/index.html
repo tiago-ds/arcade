@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Hold a button for exactly the target time, with no timer. One try a day." />
+		<meta property="og:title" content="Internal Clock" />
+		<meta property="og:description" content="Hold a button for exactly the target time, with no timer. One try a day." />
+		<title>Internal Clock</title>
+		<link rel="icon" type="image/png" href="../../shared/favicon.png" />
+	</head>
+	<body>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+			<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" /><path d="M12 17.2v.1" /></symbol>
+		</svg>
+
+		<div class="page">
+			<header class="game-header">
+				<a class="icon-btn" href="../../" aria-label="Back to the arcade"><svg class="icon"><use href="#i-back" /></svg></a>
+				<h1>Internal Clock</h1>
+				<button id="help-open" class="icon-btn" type="button" aria-label="How to play"><svg class="icon"><use href="#i-help" /></svg></button>
+			</header>
+
+			<section class="card arena">
+				<div class="goal">
+					<span class="goal-label">Hold for</span>
+					<span id="target" class="goal-value"></span>
+				</div>
+
+				<div id="play" class="play">
+					<button id="hold" class="hold" type="button" aria-pressed="false" aria-describedby="rules">
+						<span id="hold-label">Hold</span>
+					</button>
+					<p id="notice" class="notice" role="status"></p>
+					<p id="rules" class="muted rules">One try a day. No timer on screen. Let go when it feels right.</p>
+				</div>
+
+				<div id="result" class="result" hidden aria-live="polite">
+					<p class="muted">You let go at</p>
+					<p id="held" class="held"></p>
+					<p id="error" class="error"></p>
+					<button id="share" class="btn" type="button">Share result</button>
+					<p id="share-status" class="muted" role="status"></p>
+					<pre id="share-fallback"></pre>
+					<p id="footer-line" class="muted"></p>
+				</div>
+			</section>
+		</div>
+
+		<dialog id="help">
+			<h2>How to play</h2>
+			<p>Press and hold the button for exactly the time shown, then let go. There is no timer, so count however you like.</p>
+			<p>You get one try a day, and everyone gets the same target. A quick tap doesn't count, and neither does a hold you leave the page during.</p>
+			<p class="muted">You can also hold the space bar while the button is focused.</p>
+			<button id="help-close" class="btn" type="button">Play</button>
+		</dialog>
+
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

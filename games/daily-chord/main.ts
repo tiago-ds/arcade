@@ -1,3 +1,4 @@
+import "../../shared/styles/site.css";
 import "./style.css";
 
 import { dailyPick, msUntilTomorrow, puzzleNumber } from "../../shared/daily";
@@ -12,6 +13,8 @@ import {
 	pitchClasses,
 	sameChord,
 	score,
+	spelledNotes,
+	spokenName,
 	type Chord,
 	type Mark,
 } from "./chords";
@@ -102,11 +105,11 @@ function renderBoard(animateLast = false) {
 		tiles.className = "tiles";
 		if (guess) {
 			const marks = score(guess, answer);
-			pitchClasses(guess).forEach((pc, i) => {
+			spelledNotes(guess).forEach((note, i) => {
 				const tile = document.createElement("span");
 				tile.className = `tile ${marks[i]}`;
-				tile.textContent = NOTE_NAMES[pc];
-				tile.title = `${NOTE_NAMES[pc]}: ${
+				tile.textContent = note;
+				tile.title = `${note}: ${
 					{ hit: "right note, right place", near: "in the chord, other place", miss: "not in the chord" }[marks[i]]
 				}`;
 				if (animateLast && row === game.guesses.length - 1) {
@@ -128,7 +131,7 @@ function renderBoard(animateLast = false) {
 			const hear = document.createElement("button");
 			hear.className = "icon-btn";
 			hear.type = "button";
-			hear.textContent = "🔊";
+			hear.innerHTML = '<svg class="icon"><use href="#i-sound" /></svg>';
 			hear.setAttribute("aria-label", `Hear ${chordName(guess)}`);
 			hear.addEventListener("click", () => synth.play(frequencies(guess)));
 			li.append(hear);
@@ -191,7 +194,9 @@ function renderPicker() {
 	renderKeyboard();
 	renderQualities();
 	const chord = picked();
-	$("selection").textContent = chord ? chordName(chord) : "Pick a root and a type";
+	const selection = $("selection");
+	selection.textContent = chord ? chordName(chord) : "Pick a root and a type";
+	selection.classList.toggle("empty", !chord);
 	const repeat = chord && game.guesses.some((g) => sameChord(g, chord));
 	$<HTMLButtonElement>("hear-guess").disabled = !chord;
 	$<HTMLButtonElement>("submit").disabled = !chord || !!repeat;
@@ -209,42 +214,25 @@ function shareText(): string {
 
 let countdown: number | undefined;
 
+const COUNT = ["one", "two", "three", "four", "five", "six"];
+
 function renderResult() {
 	$("picker").hidden = over();
 	$("result").hidden = !over();
 	if (!over()) return;
 
-	$("result-title").textContent = won()
-		? ["Perfect pitch?!", "Superb ear", "Nice ear", "Got it", "Phew", "Just in time"][game.guesses.length - 1]
-		: "Not today";
-	$("answer").textContent = chordName(answer);
-
-	$("stat-played").textContent = String(stats.played);
-	$("stat-win").textContent = stats.played
-		? `${Math.round((stats.won / stats.played) * 100)}%`
-		: "0%";
-	$("stat-streak").textContent = String(stats.streak);
-	$("stat-max").textContent = String(stats.maxStreak);
-
-	const dist = $("distribution");
-	dist.replaceChildren();
-	const most = Math.max(1, ...stats.distribution);
-	stats.distribution.forEach((count, i) => {
-		const row = document.createElement("li");
-		const bar = document.createElement("span");
-		bar.className = "bar";
-		if (won() && game.guesses.length === i + 1) bar.classList.add("current");
-		bar.style.width = `${Math.max(8, (count / most) * 100)}%`;
-		bar.textContent = String(count);
-		row.append(`${i + 1}`, bar);
-		dist.append(row);
-	});
+	$("result-line").textContent = won()
+		? `Solved in ${COUNT[game.guesses.length - 1]}.`
+		: "Not this time.";
+	$("answer").textContent = `It was ${spokenName(answer)}.`;
 
 	clearInterval(countdown);
 	const tick = () => {
 		const s = Math.floor(msUntilTomorrow() / 1000);
-		const pad = (v: number) => String(v).padStart(2, "0");
-		$("next").textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+		const h = Math.floor(s / 3600);
+		const m = String(Math.floor(s / 60) % 60).padStart(2, "0");
+		const streak = stats.streak > 1 ? `${stats.streak} days in a row · ` : "";
+		$("footer-line").textContent = `No. ${n} · ${streak}next chord in ${h}:${m}`;
 		if (s <= 0) location.reload();
 	};
 	tick();
@@ -252,7 +240,6 @@ function renderResult() {
 }
 
 function render(animateLast = false) {
-	$("puzzle").textContent = `#${n}`;
 	renderBoard(animateLast);
 	renderPicker();
 	renderResult();

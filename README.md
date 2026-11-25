@@ -5,6 +5,7 @@ Small browser games, built to be played in under a minute and shared.
 | Game | What it is |
 |---|---|
 | [Daily Chord](games/daily-chord/) | Hear a chord and name it in six guesses. Each note of a guess is marked green (same note, same place), yellow (in the chord, other place) or grey. A new chord every day, the same one for everybody. |
+| [Internal Clock](games/internal-clock/) | Hold a button for exactly the target time (5 to 20 s), with no timer on screen. One try a day, and the share shows how far off you were. |
 
 Ideas for the next ones are in [IDEAS.md](IDEAS.md).
 
@@ -20,7 +21,7 @@ npm run build      # static site in dist/
 
 - `index.html`: the lobby that lists the games.
 - `games/<name>/`: one folder per game, each with its own `index.html`. The build picks up every folder in `games/` automatically.
-- `shared/`: code more than one game can use (the synth from hand-piano, daily seeding, safe localStorage).
+- `shared/`: what the games have in common: `styles/site.css` (the look of tiago-ds.github.io, which each game builds on and can override), the synth from hand-piano, daily seeding and safe localStorage.
 
 ## Adding a game
 
