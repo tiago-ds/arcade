@@ -6,10 +6,10 @@ import { load, save } from "../../shared/storage";
 import {
 	MIN_HOLD_MS,
 	TARGETS,
-	accuracyBand,
 	describeError,
 	formatSeconds,
 	formatTarget,
+	timeline,
 } from "./clock";
 import { Drift } from "./drift";
 
@@ -127,13 +127,12 @@ function record(heldMs: number) {
 }
 
 function shareText(a: Attempt): string {
-	const filled = accuracyBand(a.heldMs, targetMs);
-	const squares = "🟩".repeat(filled) + "⬛".repeat(5 - filled);
 	const url = location.origin + location.pathname;
 	return [
 		`Internal Clock No. ${n}`,
 		`Target ${formatTarget(target)} → ${formatSeconds(a.heldMs)}`,
-		`${squares} ${describeError(a.heldMs, targetMs).replace(/\.$/, "")}`,
+		timeline(a.heldMs, targetMs),
+		describeError(a.heldMs, targetMs).replace(/\.$/, ""),
 		url,
 	].join("\n");
 }

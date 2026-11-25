@@ -32,3 +32,16 @@ npm run build      # static site in dist/
 
 Pushing to `main` builds the site and publishes it to GitHub Pages at
 https://tiago-ds.github.io/arcade/ (see `.github/workflows/deploy.yml`).
+
+## Link previews
+
+Each page's Open Graph tags point to an image in `public/og/` (1200×630), which
+chat apps and social sites show when a link is shared. The images are drawn in
+`design/og.html` and rendered with:
+
+```sh
+npm install --no-save puppeteer-core && node design/render-images.mjs
+```
+
+A new game needs a variant in `design/og.html`, its name in the script's
+`VARIANTS`, and the tags in its `index.html`.

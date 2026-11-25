@@ -69,7 +69,8 @@ const picked = (): Chord | null =>
 		? { root: pick.root, quality: pick.quality }
 		: null;
 
-const EMOJI: Record<Mark, string> = { hit: "🟩", near: "🟨", miss: "⬛" };
+/** Share symbols: right place, in the chord elsewhere, not in it. */
+const SYMBOL: Record<Mark, string> = { hit: "●", near: "◐", miss: "○" };
 const RANK: Record<Mark, number> = { miss: 0, near: 1, hit: 2 };
 
 /** Best mark seen so far for each pitch class, to colour the keyboard. */
@@ -206,10 +207,10 @@ function renderPicker() {
 function shareText(): string {
 	const tries = won() ? game.guesses.length : "X";
 	const rows = game.guesses.map((g) =>
-		score(g, answer).map((m) => EMOJI[m]).join(""),
+		score(g, answer).map((m) => SYMBOL[m]).join(""),
 	);
 	const url = location.origin + location.pathname;
-	return [`Daily Chord #${n} ${tries}/${MAX_GUESSES}`, ...rows, url].join("\n");
+	return [`Daily Chord No. ${n} · ${tries}/${MAX_GUESSES}`, ...rows, url].join("\n");
 }
 
 let countdown: number | undefined;

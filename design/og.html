@@ -1,0 +1,303 @@
+<!doctype html>
+<!--
+	Link preview (Open Graph) images, 1200×630: what chat apps and social
+	sites show when someone shares a game. One page, three variants picked
+	by the hash: #arcade, #daily-chord, #internal-clock.
+	Render with design/render-images.mjs (see its header).
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--bg: #bb99cd;
+				--card: rgba(158, 244, 230, 0.26);
+				--ink: #3d1860;
+				--ink-soft: #4a1f63;
+				--light: #f6eefb;
+				--amber: #e9b949;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+			}
+
+			body {
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				background: var(--bg);
+				color: var(--ink);
+				font-family: "Tajawal", sans-serif;
+				padding: 48px;
+			}
+
+			.card {
+				display: flex;
+				align-items: center;
+				gap: 56px;
+				height: 100%;
+				padding: 56px 64px;
+				border-radius: 48px;
+				background: var(--card);
+			}
+
+			.text {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+			}
+
+			h1 {
+				margin: 0;
+				font-family: "Reem Kufi Fun", sans-serif;
+				font-weight: 700;
+				font-size: 96px;
+				line-height: 0.95;
+				letter-spacing: 0.03em;
+				text-transform: uppercase;
+			}
+
+			p {
+				margin: 0;
+				font-size: 38px;
+				font-weight: 500;
+				line-height: 1.3;
+				color: var(--ink-soft);
+			}
+
+			.url {
+				margin-top: 12px;
+				font-size: 28px;
+				font-weight: 700;
+				color: var(--ink);
+			}
+
+			.art {
+				flex: none;
+				position: relative;
+				width: 400px;
+				height: 400px;
+			}
+
+			[data-variant] {
+				display: none;
+			}
+
+			/* ---------- Daily Chord: a keyboard ---------- */
+
+			.keys {
+				position: absolute;
+				inset: 40px 0;
+				display: flex;
+				gap: 8px;
+			}
+
+			.keys .w {
+				flex: 1;
+				border-radius: 0 0 18px 18px;
+				background: var(--light);
+			}
+
+			.keys .w {
+				position: relative;
+			}
+
+			/* The chord's notes: a dot near the bottom of the key. */
+			.keys .w.on::after {
+				content: "";
+				position: absolute;
+				left: 50%;
+				bottom: 28px;
+				width: 30px;
+				height: 30px;
+				margin-left: -15px;
+				border-radius: 50%;
+				background: var(--ink);
+			}
+
+			.keys .b {
+				position: absolute;
+				top: 0;
+				width: 44px;
+				height: 58%;
+				border-radius: 0 0 14px 14px;
+				background: var(--ink);
+			}
+
+			.keys .b.near {
+				background: var(--amber);
+			}
+
+			/* ---------- Internal Clock: the button and its dots ---------- */
+
+			.button {
+				position: absolute;
+				left: 60px;
+				top: 60px;
+				width: 280px;
+				height: 280px;
+				border-radius: 50%;
+				border: 14px solid rgb(61 24 96 / 0.18);
+				background: var(--ink);
+				background-clip: padding-box;
+				display: grid;
+				place-items: center;
+				color: var(--light);
+				font-family: "Reem Kufi Fun", sans-serif;
+				font-weight: 600;
+				font-size: 40px;
+				letter-spacing: 0.1em;
+			}
+
+			.dot {
+				position: absolute;
+				border-radius: 50%;
+			}
+
+			/* ---------- Arcade: the game tiles ---------- */
+
+			.tiles {
+				position: absolute;
+				inset: 0;
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				grid-template-rows: repeat(2, minmax(0, 1fr));
+				gap: 24px;
+			}
+
+			.tile {
+				border-radius: 40px;
+				background: var(--ink);
+				position: relative;
+			}
+
+			.tile.icon {
+				background: none;
+			}
+
+			.tile.icon svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+
+			.tile.soft {
+				background: rgb(61 24 96 / 0.18);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="card">
+			<div class="text">
+				<h1 id="title"></h1>
+				<p id="line"></p>
+				<p class="url" id="url"></p>
+			</div>
+
+			<div class="art" data-variant="daily-chord">
+				<div class="keys">
+					<div class="w on"></div>
+					<div class="w"></div>
+					<div class="w on"></div>
+					<div class="w"></div>
+					<div class="w on"></div>
+					<div class="w"></div>
+					<div class="w"></div>
+					<div class="b" style="left: calc(1 / 7 * 100% - 22px)"></div>
+					<div class="b near" style="left: calc(2 / 7 * 100% - 22px)"></div>
+					<div class="b" style="left: calc(4 / 7 * 100% - 22px)"></div>
+					<div class="b" style="left: calc(5 / 7 * 100% - 22px)"></div>
+					<div class="b" style="left: calc(6 / 7 * 100% - 22px)"></div>
+				</div>
+			</div>
+
+			<div class="art" data-variant="internal-clock" id="clock-art">
+				<div class="button">HOLD</div>
+			</div>
+
+			<div class="art" data-variant="arcade">
+				<div class="tiles">
+					<div class="tile icon"><svg viewBox="0 0 72 72" aria-hidden="true">
+							<rect width="72" height="72" rx="18" fill="#3d1860" />
+							<g fill="#f6eefb">
+								<rect x="12" y="16" width="14" height="40" rx="3" />
+								<rect x="29" y="16" width="14" height="40" rx="3" />
+								<rect x="46" y="16" width="14" height="40" rx="3" />
+							</g>
+							<g fill="#3d1860">
+								<rect x="22" y="16" width="10" height="24" rx="2" />
+								<rect x="40" y="16" width="10" height="24" rx="2" />
+							</g>
+							<rect x="29" y="44" width="14" height="12" rx="3" fill="#e9b949" />
+						</svg></div>
+					<div class="tile icon"><svg viewBox="0 0 72 72" aria-hidden="true">
+							<rect width="72" height="72" rx="18" fill="#3d1860" />
+							<rect x="32" y="9" width="8" height="6" rx="2" fill="#f6eefb" />
+							<circle cx="36" cy="39" r="21" fill="none" stroke="#f6eefb" stroke-width="5" />
+							<circle cx="36" cy="39" r="4" fill="#e9b949" />
+						</svg></div>
+					<div class="tile soft"></div>
+					<div class="tile soft"></div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			const variants = {
+				arcade: {
+					title: "Arcade",
+					line: "Small games, quick to play and share.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				"daily-chord": {
+					title: "Daily Chord",
+					line: "Hear a chord, name it in six tries. A new one every day.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				"internal-clock": {
+					title: "Internal Clock",
+					line: "Hold for the exact time. No timer, one try a day.",
+					url: "tiago-ds.github.io/arcade",
+				},
+			};
+
+			const name = location.hash.slice(1) || "arcade";
+			const v = variants[name];
+			document.getElementById("title").textContent = v.title;
+			document.getElementById("line").textContent = v.line;
+			document.getElementById("url").textContent = v.url;
+			document.querySelector(`[data-variant="${name}"]`).style.display = "block";
+
+			// Dots around the button, placed by a fixed seed so every render
+			// matches.
+			let seed = 7;
+			const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+			const colors = ["#3d1860", "#e9b949", "#f6eefb", "#643579"];
+			const art = document.getElementById("clock-art");
+			for (let i = 0; i < 30; i++) {
+				const size = 10 + random() * 16;
+				const angle = random() * Math.PI * 2;
+				const radius = 150 + random() * 60;
+				const dot = document.createElement("div");
+				dot.className = "dot";
+				dot.style.width = dot.style.height = `${size}px`;
+				dot.style.left = `${200 + Math.cos(angle) * radius - size / 2}px`;
+				dot.style.top = `${200 + Math.sin(angle) * radius - size / 2}px`;
+				dot.style.background = colors[i % colors.length];
+				dot.style.opacity = 0.85;
+				art.append(dot);
+			}
+		</script>
+	</body>
+</html>

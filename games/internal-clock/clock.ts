@@ -7,14 +7,28 @@ export const TARGETS: number[] = Array.from({ length: 31 }, (_, i) => 5 + i / 2)
  */
 export const MIN_HOLD_MS = 500;
 
+/** Each side of the timeline has this many steps. */
+const TIMELINE_STEPS = 7;
+/** The first step's size, in percent of the target; each next step doubles. */
+const FIRST_STEP = 0.5;
+
 /**
- * How many of five squares to fill, by error relative to the target, so a
- * 20 s hold isn't judged by the same milliseconds as a 5 s one.
+ * Where you let go on a short line around the target, for the share text:
+ * `|` is the target and `●` is you. Steps double outwards (0.5%, 1%, 2%, …
+ * 32% of the target), so a close hold still moves visibly and only a wild
+ * miss reaches the end. Relative, so a 20 s hold isn't judged by the same
+ * milliseconds as a 5 s one.
  */
-export function accuracyBand(heldMs: number, targetMs: number): number {
-	const off = Math.abs(heldMs - targetMs) / targetMs;
-	const limits = [0.1, 0.05, 0.025, 0.01, 0.005];
-	return limits.filter((limit) => off < limit).length;
+export function timeline(heldMs: number, targetMs: number): string {
+	const off = ((heldMs - targetMs) / targetMs) * 100;
+	const step = Math.abs(off) < FIRST_STEP / Math.SQRT2
+		? 0
+		: Math.min(TIMELINE_STEPS, Math.max(1, Math.round(Math.log2(Math.abs(off) / FIRST_STEP)) + 1));
+	const at = TIMELINE_STEPS + Math.sign(off) * step;
+	const line = Array.from({ length: TIMELINE_STEPS * 2 + 1 }, (_, i) =>
+		i === at ? "●" : i === TIMELINE_STEPS ? "|" : "·",
+	).join("");
+	return `early ${line} late`;
 }
 
 export function formatSeconds(ms: number): string {
