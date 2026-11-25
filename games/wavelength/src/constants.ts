@@ -1,6 +1,3 @@
-// The only place the portfolio URL is written down.
-export const MAIN_SITE_URL = "https://tiago-ds.github.io/";
-
 // Retro scoreboard palette: cream ground, warm near-black frame, brass rules.
 export const COLORS = {
     background: "#efe2cd",
