@@ -1,6 +1,6 @@
 import { css } from "../colour";
 import { MAX_POINTS, RINGS } from "../constants";
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import { currentRound, isLastRound, next, total } from "../game";
 import { paintCard } from "../paint";
 import { renderWall } from "../wall";

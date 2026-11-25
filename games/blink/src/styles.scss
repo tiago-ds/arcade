@@ -1,0 +1,598 @@
+// Blink: a Swiss split. One half each, black and white, and one signal colour.
+
+$light: #f2f2f2;
+$dark: #111111;
+$signal: #2448ff;
+$quiet-on-light: #4d4d4d;
+$quiet-on-dark: #b3b3b3;
+$font: "Inter Tight", system-ui, sans-serif;
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: $dark;
+    font-family: $font;
+    overflow: hidden;
+    // Taps must never select text, zoom or call up menus mid-round.
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+p,
+h1,
+h2,
+fieldset {
+    margin: 0;
+}
+
+.back {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    z-index: 5;
+    color: $dark;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#app {
+    height: 100%;
+}
+
+
+// ---------- The split ----------
+
+.split {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.half {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(40px, 6vh, 56px) clamp(20px, 4vw, 48px) clamp(24px, 6vh, 48px);
+    min-width: 0;
+
+    &--left {
+        background: $light;
+        color: $dark;
+    }
+
+    &--right {
+        background: $dark;
+        color: $light;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    &__head {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+    }
+
+    &--right &__head {
+        flex-direction: row-reverse;
+    }
+
+    &__name {
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__score {
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 500;
+    }
+
+    &__foot {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 96px;
+    }
+
+    &--right &__foot {
+        flex-direction: row-reverse;
+    }
+}
+
+.keycap {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+    border: 3px solid currentColor;
+    border-radius: 8px;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.hint {
+    font-size: 18px;
+    line-height: 1.4;
+
+    .half--left & {
+        color: $quiet-on-light;
+    }
+
+    .half--right & {
+        color: $quiet-on-dark;
+    }
+}
+
+// ---------- Words across the middle line ----------
+
+.centre {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 16px;
+    pointer-events: none;
+
+    button,
+    input,
+    label,
+    form {
+        pointer-events: auto;
+    }
+}
+
+// White text with a difference blend reads black on the light half and
+// white on the dark one.
+.across {
+    color: #fff;
+    mix-blend-mode: difference;
+    text-align: center;
+
+    &--title {
+        font-size: clamp(96px, 17vw, 220px);
+        line-height: 0.9;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+
+    &--line {
+        font-size: clamp(16px, 1.8vw, 22px);
+        font-weight: 500;
+    }
+
+    &--signal {
+        font-size: clamp(120px, 18vw, 240px);
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+    }
+
+    &--now {
+        mix-blend-mode: normal;
+        font-size: clamp(160px, 30vw, 400px);
+        line-height: 0.8;
+        letter-spacing: -0.06em;
+    }
+
+    &--meta {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+    }
+}
+
+// ---------- The signal ----------
+
+.split--signal {
+    .half {
+        background: $signal;
+        color: #fff;
+    }
+
+    .hint {
+        color: #dfe5ff;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: calc(50% - 1px);
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.35);
+    }
+}
+
+// ---------- Setup ----------
+
+.split--setup .half {
+    justify-content: flex-start;
+}
+
+.split--setup .half__foot {
+    margin-top: auto;
+}
+
+.name-label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    .half--left & {
+        color: $quiet-on-light;
+    }
+
+    .half--right & {
+        color: $quiet-on-dark;
+    }
+}
+
+.name-field {
+    width: min(100%, 320px);
+    height: 60px;
+    padding: 0 16px;
+    border: 3px solid currentColor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    user-select: text;
+    -webkit-user-select: text;
+
+    .half--right & {
+        text-align: right;
+    }
+
+    &::placeholder {
+        color: inherit;
+        opacity: 0.4;
+    }
+
+    &:focus-visible {
+        outline: 3px solid $signal;
+        outline-offset: 3px;
+    }
+}
+
+// The blue pill: the one place the signal colour shows before the signal.
+.panel {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    background: $signal;
+    border-radius: 999px;
+    margin-top: 12px;
+
+    &__go,
+    &__quiet {
+        height: 52px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    &__go {
+        background: #fff;
+        color: $dark;
+    }
+
+    &__quiet {
+        background: transparent;
+        color: #fff;
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+    }
+
+    button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+}
+
+.choices {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 0 6px 0 16px;
+    color: #fff;
+
+    legend {
+        float: left;
+        padding: 0;
+        margin-right: 10px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+}
+
+.choice {
+    position: relative;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    span {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        font-size: 20px;
+        font-weight: 700;
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+    }
+
+    input:checked + span {
+        background: #fff;
+        color: $dark;
+        box-shadow: none;
+    }
+
+    input:focus-visible + span {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+}
+
+// ---------- Results ----------
+
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &__big {
+        font-size: clamp(96px, 15vw, 200px);
+        line-height: 0.85;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+
+        &--word {
+            font-size: clamp(56px, 8vw, 110px);
+            letter-spacing: -0.04em;
+        }
+
+        &--quiet {
+            opacity: 0.5;
+        }
+    }
+
+    &__unit {
+        font-size: clamp(18px, 2vw, 28px);
+        font-weight: 500;
+    }
+
+    &--lost {
+        .half--left & {
+            color: #8a8a8a;
+        }
+
+        .half--right & {
+            color: #7a7a7a;
+        }
+    }
+}
+
+.badge {
+    padding: 6px 14px;
+    background: $signal;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.centre__foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(24px, 6vh, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.dots {
+    display: flex;
+    gap: 12px;
+    padding: 12px 18px;
+    background: $signal;
+    border-radius: 999px;
+}
+
+.dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+
+    &--left {
+        background: $light;
+        box-shadow: none;
+    }
+
+    &--right {
+        background: $dark;
+        box-shadow: none;
+    }
+}
+
+.next {
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: $dark;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px $dark;
+
+    &:focus-visible {
+        outline: 3px solid $signal;
+        outline-offset: 3px;
+    }
+}
+
+// On the blue signal the blend would tint the small words; plain white.
+.split--signal .across--meta {
+    mix-blend-mode: normal;
+}
+
+body:has(#app[data-phase="signal"]) .back {
+    color: #fff;
+}
+
+// Match over: the winner's name across the middle, best times in the corners.
+.split--done .half {
+    justify-content: space-between;
+}
+
+.best {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 96px;
+
+    &__label {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+
+    &__time {
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+
+        span {
+            font-size: 0.4em;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+    }
+
+    &--lost {
+        opacity: 0.55;
+    }
+}
+
+// On narrow portrait screens the halves stack; the keys still split left
+// and right on a keyboard, and the tap zones become top and bottom.
+@media (max-aspect-ratio: 3 / 4) {
+    .split {
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .half--right {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .half--right .half__head,
+    .half--right .half__foot {
+        flex-direction: row;
+    }
+
+    .split--signal::after {
+        left: 0;
+        right: 0;
+        top: calc(50% - 1px);
+        bottom: auto;
+        width: auto;
+        height: 2px;
+    }
+
+    // A tablet held upright is tapped, not typed on: no keycaps, and each
+    // half keeps its content at its outer edge, away from the middle.
+    .keycap {
+        display: none;
+    }
+
+    .half--right {
+        flex-direction: column-reverse;
+    }
+
+    .split--setup .half--right {
+        justify-content: flex-start;
+    }
+
+    .split--setup .half--right .half__foot {
+        margin-top: 0;
+        margin-bottom: auto;
+    }
+
+    .split--setup .half__foot,
+    .half__foot {
+        min-height: 0;
+    }
+
+    .name-field {
+        text-align: left !important;
+    }
+
+    .across--title {
+        font-size: clamp(72px, 12vh, 140px);
+    }
+
+    .best {
+        padding-bottom: 0;
+    }
+
+    .split--setup .half__foot {
+        display: none;
+    }
+
+    // Results and buttons sit on the middle line, clear of both halves.
+    .centre__foot {
+        position: static;
+    }
+}

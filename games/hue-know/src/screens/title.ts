@@ -1,4 +1,4 @@
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import { start } from "../game";
 import type { Screen } from "./layout";
 

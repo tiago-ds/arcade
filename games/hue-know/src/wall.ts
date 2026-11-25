@@ -1,7 +1,7 @@
 import { Chip, Rings, pointsFor, ringOf } from "./board";
 import { css } from "./colour";
 import { BOARD } from "./constants";
-import { h } from "./dom";
+import { h } from "../../../shared/dom";
 
 export type WallView = {
     chips: Chip[];

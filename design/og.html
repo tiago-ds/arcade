@@ -2,15 +2,15 @@
 <!--
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
-	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know.
-	Party games with their own look (Hue Know) restyle the whole card.
+	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
+	#blink. Party games with their own look restyle the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -257,6 +257,57 @@
 				font-size: 14px;
 				color: #5e5a52;
 			}
+
+			/* ---------- Blink: the Swiss split, its own look ---------- */
+
+			body[data-theme="blink"] {
+				background: linear-gradient(90deg, #f2f2f2 50%, #111 50%);
+				font-family: "Inter Tight", sans-serif;
+			}
+
+			[data-theme="blink"] .card {
+				background: none;
+				padding-right: 24px;
+			}
+
+			[data-theme="blink"] h1,
+			[data-theme="blink"] p {
+				color: #fff;
+				mix-blend-mode: difference;
+			}
+
+			[data-theme="blink"] h1 {
+				font-family: "Inter Tight", sans-serif;
+				font-weight: 900;
+				font-size: 250px;
+				line-height: 0.85;
+				letter-spacing: -0.05em;
+				white-space: nowrap;
+				text-transform: none;
+			}
+
+			[data-theme="blink"] p {
+				font-weight: 500;
+				white-space: pre-line;
+			}
+
+			[data-theme="blink"] .url {
+				font-size: 24px;
+			}
+
+			.signal {
+				position: absolute;
+				inset: 30px;
+				border-radius: 50%;
+				background: #2448ff;
+				display: grid;
+				place-items: center;
+				color: #fff;
+				font-family: "Inter Tight", sans-serif;
+				font-weight: 900;
+				font-size: 120px;
+				letter-spacing: -0.06em;
+			}
 		</style>
 	</head>
 	<body>
@@ -330,6 +381,9 @@
 					<div class="code">HK 092</div>
 				</div>
 			</div>
+			<div class="art" data-variant="blink">
+				<div class="signal">Now</div>
+			</div>
 		</div>
 
 		<script>
@@ -347,6 +401,11 @@
 				"internal-clock": {
 					title: "Internal Clock",
 					line: "Hold for the exact time. No timer, one try a day.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				blink: {
+					title: "Blink",
+					line: "A reaction duel for two.\nPress on blue.",
 					url: "tiago-ds.github.io/arcade",
 				},
 				"hue-know": {

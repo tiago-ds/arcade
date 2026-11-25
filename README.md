@@ -8,6 +8,7 @@ Small browser games, built to be played in under a minute and shared.
 | [Internal Clock](games/internal-clock/) | Hold a button for exactly the target time (5 to 20 s), with no timer on screen. One try a day, and the share shows how far off you were. |
 | [Wavelength](games/wavelength/) | A board for the Wavelength party game, for a shared screen: spin a hidden target, give a clue, and let your team drag the needle. Keeps score for two teams. Moved here from `web-wavelength` with its history, and keeps its own look. |
 | [Hue Know](games/hue-know/) | A colour game for two at one screen: one player sees a paint chip and clues it in one word, then two; the other picks it from a wall of 288 chips. Five rounds, swapping roles, and every colour leaves named after its clue. Has its own paint shop look. |
+| [Blink](games/blink/) | A reaction duel for two at one screen: after a random wait the screen turns blue, and the first to press (A or L, or a tap on their half) wins the round. Pressing early, or within 100 ms, is a false start. Best of 1, 3 or 5. Has its own black and white split look. |
 
 Ideas for the next ones are in [IDEAS.md](IDEAS.md).
 

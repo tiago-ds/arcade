@@ -1,5 +1,5 @@
 import { MAX_POINTS } from "../constants";
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import { newPlayers, playAgain, total } from "../game";
 import { paintCard } from "../paint";
 import type { Screen } from "./layout";

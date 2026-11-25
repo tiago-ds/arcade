@@ -1,5 +1,5 @@
 import type { Chip } from "../board";
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import { cluesGiven, currentRound, guesser, lockIn } from "../game";
 import { renderWall } from "../wall";
 import { type Screen, roundLabel, stage } from "./layout";

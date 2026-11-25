@@ -1,5 +1,5 @@
 import { ROUNDS } from "../constants";
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import type { State } from "../game";
 
 export type Act = (next: State) => void;

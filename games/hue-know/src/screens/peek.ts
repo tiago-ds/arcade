@@ -1,5 +1,5 @@
 import { css } from "../colour";
-import { h } from "../dom";
+import { h } from "../../../../shared/dom";
 import { cueGiver, currentRound, guesser, peeked } from "../game";
 import { renderWall } from "../wall";
 import { type Screen, holdToPeek, roundLabel, stage } from "./layout";

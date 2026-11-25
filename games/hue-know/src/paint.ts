@@ -2,7 +2,7 @@
 
 import type { Round } from "./game";
 import { css } from "./colour";
-import { h } from "./dom";
+import { h } from "../../../shared/dom";
 
 export const paintName = (clue: string): string =>
     clue
