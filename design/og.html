@@ -3,14 +3,14 @@
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
 	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
-	#blink. Party games with their own look restyle the whole card.
+	#blink, #tune-in. Party games with their own look restyle the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -308,6 +308,45 @@
 				font-size: 120px;
 				letter-spacing: -0.06em;
 			}
+
+			/* ---------- Tune In: the radio look, its own ---------- */
+
+			body[data-theme="tune-in"] {
+				background: #efe2cd;
+				color: #2b2723;
+				font-family: "DM Sans", sans-serif;
+			}
+
+			[data-theme="tune-in"] .card {
+				background: none;
+				border-radius: 0;
+				border-top: 8px double #8b6f47;
+				border-bottom: 8px double #8b6f47;
+			}
+
+			[data-theme="tune-in"] h1 {
+				font-family: "DM Serif Display", serif;
+				font-weight: 400;
+				font-size: 128px;
+				line-height: 0.9;
+				letter-spacing: 0;
+				text-transform: none;
+			}
+
+			[data-theme="tune-in"] p {
+				color: #6b5d4d;
+			}
+
+			[data-theme="tune-in"] .url {
+				color: #2b2723;
+			}
+
+			.radio {
+				position: absolute;
+				left: 0;
+				top: 100px;
+				width: 400px;
+			}
 		</style>
 	</head>
 	<body>
@@ -381,6 +420,21 @@
 					<div class="code">HK 092</div>
 				</div>
 			</div>
+			<div class="art" data-variant="tune-in">
+				<svg class="radio" viewBox="0 0 1000 520" aria-hidden="true">
+					<path d="M30 500 A470 470 0 0 1 970 500 Z" fill="#2b2723" />
+					<path d="M60 500 A440 440 0 0 1 940 500 Z" fill="#f7efe0" />
+					<path d="M500 500 L629.4 79.5 A440 440 0 0 1 693.6 104.9 Z" fill="#b5442f" />
+					<path d="M500 500 L693.6 104.9 A440 440 0 0 1 753.0 140.0 Z" fill="#dda032" />
+					<path d="M500 500 L753.0 140.0 A440 440 0 0 1 806.2 184.0 Z" fill="#2f6f8f" />
+					<path d="M500 500 L806.2 184.0 A440 440 0 0 1 851.9 235.8 Z" fill="#dda032" />
+					<path d="M500 500 L851.9 235.8 A440 440 0 0 1 888.9 294.1 Z" fill="#b5442f" />
+					<line x1="500" y1="500" x2="735.1" y2="176.4" stroke="#2b2723" stroke-width="14" stroke-linecap="round" />
+					<circle cx="500" cy="500" r="36" fill="#b5442f" stroke="#2b2723" stroke-width="8" />
+					<rect x="0" y="500" width="1000" height="20" fill="#2b2723" />
+				</svg>
+			</div>
+
 			<div class="art" data-variant="blink">
 				<div class="signal">Now</div>
 			</div>
@@ -401,6 +455,11 @@
 				"internal-clock": {
 					title: "Internal Clock",
 					line: "Hold for the exact time. No timer, one try a day.",
+					url: "tiago-ds.github.io/arcade",
+				},
+"tune-in": {
+					title: "Tune In",
+					line: "Write a theme, give a clue, find the spot on the dial.",
 					url: "tiago-ds.github.io/arcade",
 				},
 				blink: {

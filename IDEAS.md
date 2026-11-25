@@ -3,9 +3,6 @@
 ## In between
 A pass-the-phone party game: each player says something that fits between the two previous answers on a scale (like "cold → hot"), and the group votes on whether it fits.
 
-## More Wavelength
-New rounds and modes for Wavelength: a timer, custom spectrums, and cards to draw from.
-
 ## Dead Stop
 A needle sweeps across a bar and you tap to stop it on an exact target, like 73.0%. Share how far off you were.
 

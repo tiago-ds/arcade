@@ -10,12 +10,8 @@
 		"preview": "vite preview"
 	},
 	"devDependencies": {
-		"@types/p5": "^0.9.0",
 		"sass": "^1.108.2",
 		"typescript": "~5.8.3",
 		"vite": "^6.3.5"
-	},
-	"dependencies": {
-		"p5": "^0.9.0"
 	}
 }

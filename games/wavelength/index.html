@@ -1,78 +1,17 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>Wavelength</title>
         <meta charset="UTF-8" />
+        <title>Tune In</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe2cd'/%3E%3Cpath d='M4 24 A12 12 0 0 1 28 24 Z' fill='%232b2723'/%3E%3Cpath d='M15 24 L16 9 L17 24 Z' fill='%23b5442f'/%3E%3C/svg%3E" />
+        <!-- Wavelength was rebuilt and renamed Tune In; old links land there. -->
+        <meta http-equiv="refresh" content="0; url=../tune-in/" />
+        <link rel="canonical" href="https://tiago-ds.github.io/arcade/games/tune-in/" />
+        <script>
+            location.replace("../tune-in/" + location.search + location.hash);
+        </script>
     </head>
-
     <body>
-        <div class="board">
-            <a class="board__back" href="../../">&larr; Arcade</a>
-
-            <header class="board__header">
-                <div class="team">
-                    <span class="team__name">Team A</span>
-                    <div class="team__counter">
-                        <button
-                            class="step"
-                            data-score="a:-1"
-                            aria-label="Remove a point from Team A"
-                        >
-                            &minus;
-                        </button>
-                        <span class="team__score" id="score-a">0</span>
-                        <button
-                            class="step"
-                            data-score="a:1"
-                            aria-label="Add a point to Team A"
-                        >
-                            +
-                        </button>
-                    </div>
-                </div>
-
-                <div class="round">
-                    <span class="round__label">Round</span>
-                    <span class="round__value" id="round">1</span>
-                </div>
-
-                <div class="team">
-                    <span class="team__name">Team B</span>
-                    <div class="team__counter">
-                        <button
-                            class="step"
-                            data-score="b:-1"
-                            aria-label="Remove a point from Team B"
-                        >
-                            &minus;
-                        </button>
-                        <span class="team__score" id="score-b">0</span>
-                        <button
-                            class="step"
-                            data-score="b:1"
-                            aria-label="Add a point to Team B"
-                        >
-                            +
-                        </button>
-                    </div>
-                </div>
-            </header>
-
-            <main class="board__dial" id="app"></main>
-
-            <footer class="board__controls">
-                <label class="switch">
-                    <input type="checkbox" id="toggle-screen" checked />
-                    <span>Hide target</span>
-                </label>
-                <button class="btn" id="btn-spin">Spin</button>
-                <button class="btn btn--primary" id="btn-next">
-                    Next round
-                </button>
-            </footer>
-        </div>
-        <script type="module" src="./src/app.ts"></script>
+        <p>Wavelength is now <a href="../tune-in/">Tune In</a>.</p>
     </body>
 </html>
