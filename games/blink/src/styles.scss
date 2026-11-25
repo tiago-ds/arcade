@@ -595,4 +595,27 @@ body:has(#app[data-phase="signal"]) .back {
     .centre__foot {
         position: static;
     }
+
+    // While waiting, and on the winner screen, each half keeps its words at
+    // its outer edge, next to the name, so the middle stays clear for the
+    // big words across it.
+    .split--wait .half,
+    .split--signal .half,
+    .split--done .half {
+        justify-content: flex-start;
+    }
+
+    .split--done .best {
+        padding-bottom: 0;
+    }
+
+    .split--done .across--title {
+        font-size: clamp(44px, 15vw, 96px);
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .split--done .centre {
+        gap: 16px;
+    }
 }
