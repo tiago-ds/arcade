@@ -24,7 +24,12 @@ export const holdToPeek = (
     text: string,
     quiet = false
 ): HTMLElement => {
-    const show = (on: boolean) => area().classList.toggle("is-peeking", on);
+    const show = (on: boolean) => {
+        area().classList.toggle("is-peeking", on);
+        // On a phone the wall is taller than the screen: bring the secret
+        // chip into view, clear of the buttons at the bottom.
+        if (on) area().querySelector(".chip[data-secret]")?.scrollIntoView({ block: "center" });
+    };
     const isHoldKey = (event: KeyboardEvent) =>
         event.key === " " || event.key === "Enter";
 

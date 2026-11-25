@@ -14,11 +14,16 @@ export const peekScreen: Screen = (state, act) => {
         h("h2", { class: "heading" }, `${cueGiver(state)}, you give the clues.`),
         h("p", { class: "lead" }, `${guesser(state)}, look away from the screen.`),
         h("div", { class: "swatch", style: { background: css(round.secret.colour) }, attrs: { "aria-hidden": "true" } }),
-        holdToPeek(() => root, "Hold to see your colour"),
+        // On a phone the dock sits at the bottom of the screen, in thumb reach.
         h(
-            "button",
-            { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(peeked(state)) } },
-            "Got it"
+            "div",
+            { class: "dock" },
+            holdToPeek(() => root, "Hold to see your colour"),
+            h(
+                "button",
+                { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(peeked(state)) } },
+                "Got it"
+            )
         )
     );
 

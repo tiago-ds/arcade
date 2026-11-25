@@ -61,7 +61,7 @@ export const renderWall = (view: WallView): HTMLElement => {
         {
             class: `wall${onPick ? " wall--live" : ""}`,
             attrs: onPick ? { role: "group", "aria-label": "Paint chip wall" } : { "aria-hidden": "true" },
-            style: { "--columns": String(BOARD.columns) },
+            style: { "--columns": String(BOARD.columns), "--rows": String(BOARD.rows) },
         },
         ...chips.map(chipEl)
     );

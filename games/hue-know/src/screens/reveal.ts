@@ -40,9 +40,13 @@ export const revealScreen: Screen = (state, act) => {
         ),
         h("p", { class: "lead" }, `Team: ${total(state)} of ${MAX_POINTS}`),
         h(
-            "button",
-            { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(next(state)) } },
-            isLastRound(state) ? "See your paint shop" : "Swap seats"
+            "div",
+            { class: "dock" },
+            h(
+                "button",
+                { class: "btn", attrs: { type: "button", "data-autofocus": true }, on: { click: () => act(next(state)) } },
+                isLastRound(state) ? "See your paint shop" : "Swap seats"
+            )
         )
     );
 };
