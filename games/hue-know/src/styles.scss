@@ -1,0 +1,538 @@
+// Hue Know: the paint shop. Paper and ink around the board, kept
+// near-neutral so the frame does not tint how the chips read.
+
+$paper: #f4f2ed;
+$ink: #1b1a18;
+$quiet: #5e5a52;
+$rule: #d8d4cc;
+$error: #a3321f;
+$display: "Bricolage Grotesque", system-ui, sans-serif;
+$mono: "IBM Plex Mono", ui-monospace, monospace;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: $paper;
+    color: $ink;
+    font-family: $display;
+}
+
+p,
+h1,
+h2,
+ol,
+figure {
+    margin: 0;
+}
+
+.shop {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px clamp(16px, 4vw, 48px) 32px;
+
+    &__back {
+        color: $ink;
+        font-size: 15px;
+    }
+
+    &__main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+// Type and controls.
+
+.kicker {
+    font-family: $mono;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: $quiet;
+}
+
+.heading {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    font-size: 18px;
+    line-height: 1.45;
+    color: #3d3a35;
+}
+
+.label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field {
+    height: 50px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1.5px solid $ink;
+    border-radius: 0;
+    color: $ink;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 400;
+
+    &:focus-visible {
+        outline: 3px solid $ink;
+        outline-offset: 2px;
+    }
+
+    &--clue {
+        height: 60px;
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    &[aria-invalid="true"] {
+        border-color: $error;
+    }
+}
+
+.error {
+    min-height: 1.4em;
+    color: $error;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn {
+    min-height: 56px;
+    padding: 0 24px;
+    background: $ink;
+    color: $paper;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+
+    &:focus-visible {
+        outline: 3px solid $ink;
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        background: $rule;
+        color: $quiet;
+        cursor: default;
+    }
+
+    &--hold {
+        background: #fff;
+        color: $ink;
+        border: 1.5px solid $ink;
+    }
+
+    &--quiet {
+        min-height: 44px;
+        background: transparent;
+        color: $ink;
+        border: 1.5px solid $rule;
+        font-size: 16px;
+        font-weight: 600;
+    }
+}
+
+// Play layout: the wall, with words beside it (below it on narrow screens).
+
+.stage {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px;
+
+    &__board {
+        flex: 999 1 560px;
+        min-width: 0;
+    }
+
+    &__side {
+        flex: 1 1 300px;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+// The chip wall: separate chips on paper, like a hardware store display.
+
+.wall {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    background: $paper;
+    border: 1.5px solid $ink;
+}
+
+.chip {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    font-family: $mono;
+    font-size: clamp(10px, 1.3vw, 17px);
+    font-weight: 600;
+    color: $ink;
+    transition: opacity 0.4s ease;
+
+    .wall--live & {
+        cursor: pointer;
+    }
+
+    &:focus-visible {
+        outline: 3px solid $ink;
+        outline-offset: 1px;
+        z-index: 1;
+    }
+
+    &[data-dark] {
+        color: #fff;
+    }
+
+    // The marker: a white ring with a thin ink edge, readable on any chip.
+    &[data-picked]::after,
+    &[data-first]::after {
+        content: "";
+        position: absolute;
+        inset: 16%;
+        border-radius: 50%;
+    }
+
+    &[data-picked]::after {
+        border: 4px solid #fff;
+        box-shadow:
+            0 0 0 1.5px $ink,
+            inset 0 0 0 1.5px $ink;
+    }
+
+    // Where the first pick was, once it has moved.
+    &[data-first]::after {
+        inset: 32%;
+        border: 2px dashed $ink;
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    // Reveal: chips outside the rings fade back; inside, they show points.
+    // Your picks never fade, even outside the rings.
+    &[data-ring="0"]:not([data-picked]):not([data-first]) {
+        opacity: 0.18;
+    }
+
+    &[data-ring="1"] {
+        box-shadow: inset 0 0 0 3px $ink;
+    }
+
+    &[data-ring="2"] {
+        box-shadow: inset 0 0 0 1.5px $ink;
+    }
+
+    // The secret colour: a solid ink frame and a diamond, instead of points.
+    &[data-ring][data-secret] {
+        outline: 4px solid $ink;
+        outline-offset: 2px;
+        z-index: 2;
+
+        &::before {
+            content: "";
+            width: 30%;
+            aspect-ratio: 1;
+            background: $ink;
+            transform: rotate(45deg);
+        }
+    }
+
+    &[data-ring][data-secret][data-dark]::before {
+        background: #fff;
+    }
+}
+
+// Peeking: the secret only shows while the hold button is held.
+
+// The swatch carries its colour inline; until the hold, a dashed placeholder
+// covers it.
+.swatch {
+    height: 140px;
+    border: 1.5px solid $ink;
+
+    &--small {
+        height: 72px;
+    }
+}
+
+.stage:not(.is-peeking) .swatch {
+    background: repeating-linear-gradient(-45deg, $paper 0 8px, darken($paper, 4%) 8px 16px) !important;
+    border: 1.5px dashed $quiet;
+}
+
+.is-peeking {
+
+    .chip[data-secret] {
+        outline: 4px solid $ink;
+        outline-offset: 2px;
+        z-index: 2;
+    }
+}
+
+.clue-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.clues {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &__word {
+        font-size: clamp(30px, 3.4vw, 46px);
+        line-height: 1.05;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+
+        &:first-child:not(:last-child) {
+            font-size: 22px;
+            font-weight: 600;
+            color: $quiet;
+        }
+    }
+}
+
+// The paint chip card.
+
+.paint {
+    background: #fff;
+    border: 1px solid $rule;
+    box-shadow: 0 4px 12px rgba($ink, 0.12);
+
+    &__colour {
+        aspect-ratio: 5 / 4;
+    }
+
+    &__caption {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 16px 18px;
+    }
+
+    &__name {
+        font-size: 22px;
+        line-height: 1.05;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+    }
+
+    &__code {
+        font-family: $mono;
+        font-size: 12px;
+        color: $quiet;
+    }
+
+    &--large {
+        animation: card-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+        .paint__name {
+            font-size: clamp(30px, 3vw, 40px);
+        }
+    }
+
+    &--fan {
+        position: absolute;
+        width: 46%;
+        transform: rotate(var(--turn));
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) rotate(-3deg);
+    }
+}
+
+.result {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &__pick {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border: 1px solid $rule;
+    }
+
+    &__label {
+        font-size: 14px;
+        color: $quiet;
+    }
+
+    &__ring {
+        font-size: 21px;
+        font-weight: 800;
+    }
+}
+
+// Title.
+
+.title {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+
+    &__intro {
+        flex: 1 1 420px;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__name {
+        font-size: clamp(72px, 10vw, 128px);
+        line-height: 0.88;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    &__lead {
+        font-size: 21px;
+        line-height: 1.45;
+        color: #3d3a35;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    &__players {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    &__rules {
+        font-size: 15px;
+        line-height: 1.5;
+        color: $quiet;
+    }
+}
+
+.fan {
+    position: relative;
+    flex: 1 1 380px;
+    max-width: 560px;
+    aspect-ratio: 1;
+
+    .paint:nth-child(1) {
+        left: 2%;
+        top: 14%;
+    }
+
+    .paint:nth-child(2) {
+        left: 27%;
+        top: 6%;
+        z-index: 1;
+    }
+
+    .paint:nth-child(3) {
+        left: 52%;
+        top: 18%;
+    }
+}
+
+// End.
+
+.end {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1100px;
+
+    &__heading {
+        font-size: clamp(48px, 7vw, 96px);
+        line-height: 0.9;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    &__score {
+        font-size: 24px;
+
+        strong {
+            font-weight: 800;
+        }
+    }
+
+    &__chips {
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 20px;
+        margin-top: 8px;
+    }
+
+    &__chip {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__points {
+        font-family: $mono;
+        font-size: 13px;
+        color: $quiet;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .paint--large {
+        animation: none;
+    }
+
+    .chip {
+        transition: none;
+    }
+}

@@ -7,6 +7,7 @@ Small browser games, built to be played in under a minute and shared.
 | [Daily Chord](games/daily-chord/) | Hear a chord and name it in six guesses. Each note of a guess is marked filled (same note, same place), amber (in the chord, other place) or dashed (not in it). A new chord every day, the same one for everybody. |
 | [Internal Clock](games/internal-clock/) | Hold a button for exactly the target time (5 to 20 s), with no timer on screen. One try a day, and the share shows how far off you were. |
 | [Wavelength](games/wavelength/) | A board for the Wavelength party game, for a shared screen: spin a hidden target, give a clue, and let your team drag the needle. Keeps score for two teams. Moved here from `web-wavelength` with its history, and keeps its own look. |
+| [Hue Know](games/hue-know/) | A colour game for two at one screen: one player sees a paint chip and clues it in one word, then two; the other picks it from a wall of 288 chips. Five rounds, swapping roles, and every colour leaves named after its clue. Has its own paint shop look. |
 
 Ideas for the next ones are in [IDEAS.md](IDEAS.md).
 

@@ -1,15 +1,16 @@
 <!doctype html>
 <!--
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
-	sites show when someone shares a game. One page, three variants picked
-	by the hash: #arcade, #daily-chord, #internal-clock.
+	sites show when someone shares a game. One page, one variant per game,
+	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know.
+	Party games with their own look (Hue Know) restyle the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -195,6 +196,67 @@
 			.tile.soft {
 				background: rgb(61 24 96 / 0.18);
 			}
+
+			/* ---------- Hue Know: the paint shop, its own look ---------- */
+
+			body[data-theme="hue-know"] {
+				background: #f4f2ed;
+				color: #1b1a18;
+				font-family: "Bricolage Grotesque", sans-serif;
+			}
+
+			[data-theme="hue-know"] .card {
+				background: none;
+				border-radius: 0;
+				border: 2px solid #1b1a18;
+			}
+
+			[data-theme="hue-know"] h1 {
+				font-family: "Bricolage Grotesque", sans-serif;
+				font-weight: 800;
+				font-size: 120px;
+				line-height: 0.88;
+				letter-spacing: -0.04em;
+				text-transform: none;
+			}
+
+			[data-theme="hue-know"] p {
+				color: #3d3a35;
+			}
+
+			[data-theme="hue-know"] .url {
+				font-family: "IBM Plex Mono", monospace;
+				font-weight: 400;
+				font-size: 24px;
+				color: #5e5a52;
+			}
+
+			.chip {
+				position: absolute;
+				width: 210px;
+				background: #fff;
+				border: 1px solid #d8d4cc;
+				box-shadow: 0 4px 12px rgb(27 26 24 / 0.14);
+			}
+
+			.chip .colour {
+				height: 190px;
+			}
+
+			.chip .name {
+				padding: 12px 16px 2px;
+				font-size: 24px;
+				font-weight: 800;
+				line-height: 1.1;
+				color: #1b1a18;
+			}
+
+			.chip .code {
+				padding: 0 16px 16px;
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 14px;
+				color: #5e5a52;
+			}
 		</style>
 	</head>
 	<body>
@@ -251,6 +313,23 @@
 					<div class="tile soft"></div>
 				</div>
 			</div>
+			<div class="art" data-variant="hue-know">
+				<div class="chip" style="left: 0; top: 70px; transform: rotate(-9deg)">
+					<div class="colour" style="background: oklch(0.62 0.1 200)"></div>
+					<div class="name">Tuesday Teal</div>
+					<div class="code">HK 200</div>
+				</div>
+				<div class="chip" style="left: 190px; top: 90px; transform: rotate(8deg)">
+					<div class="colour" style="background: oklch(0.48 0.12 330)"></div>
+					<div class="name">Not Quite Plum</div>
+					<div class="code">HK 330</div>
+				</div>
+				<div class="chip" style="left: 95px; top: 30px; transform: rotate(-1deg)">
+					<div class="colour" style="background: oklch(0.78 0.13 92)"></div>
+					<div class="name">Sad Mustard</div>
+					<div class="code">HK 092</div>
+				</div>
+			</div>
 		</div>
 
 		<script>
@@ -270,6 +349,11 @@
 					line: "Hold for the exact time. No timer, one try a day.",
 					url: "tiago-ds.github.io/arcade",
 				},
+				"hue-know": {
+					title: "Hue Know",
+					line: "Clue a paint chip in one word, then two.",
+					url: "tiago-ds.github.io/arcade",
+				},
 			};
 
 			const name = location.hash.slice(1) || "arcade";
@@ -278,6 +362,7 @@
 			document.getElementById("line").textContent = v.line;
 			document.getElementById("url").textContent = v.url;
 			document.querySelector(`[data-variant="${name}"]`).style.display = "block";
+			document.body.dataset.theme = name;
 
 			// Dots around the button, placed by a fixed seed so every render
 			// matches.

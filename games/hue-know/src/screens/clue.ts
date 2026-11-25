@@ -1,0 +1,58 @@
+import { css } from "../colour";
+import { h } from "../dom";
+import { checkClue, cluesGiven, cueGiver, currentRound, giveClue } from "../game";
+import { renderWall } from "../wall";
+import { type Screen, holdToPeek, roundLabel, stage } from "./layout";
+
+export const clueScreen: Screen = (state, act) => {
+    const round = currentRound(state);
+    const second = cluesGiven(state) === 1;
+    let root: HTMLElement;
+
+    const input = h("input", {
+        class: "field field--clue",
+        attrs: { id: "clue", type: "text", autocomplete: "off", spellcheck: "false", maxlength: "40", "data-autofocus": true },
+    });
+    const error = h("p", { class: "error", attrs: { id: "clue-error", "aria-live": "polite" } });
+
+    const submit = (event: SubmitEvent) => {
+        event.preventDefault();
+        const problem = checkClue(state, input.value);
+        if (problem) {
+            error.textContent = problem;
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", "clue-error");
+            input.focus();
+            return;
+        }
+        act(giveClue(state, input.value));
+    };
+
+    root = stage(
+        renderWall({ chips: state.chips, secret: round.secret, picked: round.first }),
+        roundLabel(state),
+        h(
+            "h2",
+            { class: "heading" },
+            second ? `${cueGiver(state)}, now two words.` : `${cueGiver(state)}, one word.`
+        ),
+        h(
+            "p",
+            { class: "lead" },
+            second
+                ? `The ring shows the first pick. Steer it closer.`
+                : "Type a clue for your colour. Keep it to yourself until you press Give clue."
+        ),
+        h(
+            "form",
+            { class: "clue-form", on: { submit } },
+            h("label", { class: "label", attrs: { for: "clue" } }, second ? "Two-word clue" : "One-word clue", input),
+            error,
+            h("button", { class: "btn", attrs: { type: "submit" } }, "Give clue")
+        ),
+        h("div", { class: "swatch swatch--small", style: { background: css(round.secret.colour) }, attrs: { "aria-hidden": "true" } }),
+        holdToPeek(() => root, "Hold to see your colour again", true)
+    );
+
+    return root;
+};

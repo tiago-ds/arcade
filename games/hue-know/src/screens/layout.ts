@@ -1,0 +1,55 @@
+import { ROUNDS } from "../constants";
+import { h } from "../dom";
+import type { State } from "../game";
+
+export type Act = (next: State) => void;
+export type Screen = (state: State, act: Act) => HTMLElement;
+
+// The play layout: the chip wall, with a side panel for the words.
+export const stage = (board: HTMLElement, ...side: (Node | false)[]): HTMLElement =>
+    h(
+        "div",
+        { class: "stage" },
+        h("div", { class: "stage__board" }, board),
+        h("div", { class: "stage__side" }, ...side)
+    );
+
+export const roundLabel = (state: State): HTMLElement =>
+    h("p", { class: "kicker" }, `ROUND ${state.rounds.length} OF ${ROUNDS}`);
+
+// Press and hold to show the secret; let go to hide it. Works with a mouse,
+// a finger, or Space and Enter.
+export const holdToPeek = (
+    area: () => HTMLElement,
+    text: string,
+    quiet = false
+): HTMLElement => {
+    const show = (on: boolean) => area().classList.toggle("is-peeking", on);
+    const isHoldKey = (event: KeyboardEvent) =>
+        event.key === " " || event.key === "Enter";
+
+    return h(
+        "button",
+        {
+            class: quiet ? "btn btn--quiet" : "btn btn--hold",
+            attrs: { type: "button" },
+            on: {
+                pointerdown: () => show(true),
+                pointerup: () => show(false),
+                pointerleave: () => show(false),
+                pointercancel: () => show(false),
+                contextmenu: (event) => event.preventDefault(),
+                keydown: (event) => {
+                    if (!isHoldKey(event)) return;
+                    event.preventDefault();
+                    show(true);
+                },
+                keyup: (event) => {
+                    if (isHoldKey(event)) show(false);
+                },
+                blur: () => show(false),
+            },
+        },
+        text
+    );
+};
