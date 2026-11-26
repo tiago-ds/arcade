@@ -3,7 +3,7 @@
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
 	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
-	#blink, #tune-in, #frankendoodle, #goldfish. Party games with their own look restyle
+	#blink, #tune-in, #frankendoodle, #goldfish, #snooze. Party games with their own look restyle
 	the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
@@ -11,7 +11,7 @@
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&family=Fredoka:wght@500;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&family=Fredoka:wght@500;700&family=Lexend:wght@500;800&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -425,6 +425,40 @@
 				width: 400px;
 				height: 400px;
 			}
+			/* ---------- Snooze: a night grid ---------- */
+
+			body[data-theme="snooze"] {
+				background: #121833;
+				color: #eef1ff;
+				font-family: "Lexend", sans-serif;
+			}
+
+			[data-theme="snooze"] .card {
+				background: #1a2247;
+			}
+
+			[data-theme="snooze"] h1 {
+				font-family: "Lexend", sans-serif;
+				font-weight: 800;
+				font-size: 96px;
+				letter-spacing: 0;
+				text-transform: none;
+			}
+
+			[data-theme="snooze"] p {
+				color: #a9b3e0;
+			}
+
+			[data-theme="snooze"] .url {
+				color: #ffd166;
+			}
+
+			.snooze {
+				position: absolute;
+				inset: 0;
+				width: 400px;
+				height: 400px;
+			}
 		</style>
 	</head>
 	<body>
@@ -561,6 +595,25 @@
 				</svg>
 			</div>
 
+			<div class="art" data-variant="snooze">
+				<svg class="snooze" viewBox="0 0 800 800" aria-hidden="true">
+					<defs><pattern id="og-sn" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#283363" stroke-width="3" /></pattern></defs>
+					<rect width="800" height="800" rx="36" fill="#121833" />
+					<rect width="800" height="800" rx="36" fill="url(#og-sn)" />
+					<rect x="2" y="2" width="796" height="796" rx="36" fill="none" stroke="#2f3b70" stroke-width="4" />
+					<g fill="#ff7aa8"><rect x="108" y="108" width="384" height="84" rx="30" /></g>
+					<circle cx="134" cy="144" r="11" fill="#fff" /><circle cx="166" cy="144" r="11" fill="#fff" /><circle cx="136" cy="146" r="5.5" fill="#121833" /><circle cx="168" cy="146" r="5.5" fill="#121833" />
+					<path d="M140 166q10 9 20 0" fill="none" stroke="#121833" stroke-width="5" stroke-linecap="round" />
+					<g fill="#4fe0b6"><rect x="608" y="308" width="84" height="284" rx="30" /><rect x="608" y="508" width="184" height="84" rx="30" /></g>
+					<path d="M624 340q8 8 16 0M656 340q8 8 16 0" fill="none" stroke="#121833" stroke-width="5" stroke-linecap="round" />
+					<g fill="#ffd166"><rect x="108" y="508" width="184" height="184" rx="30" /></g>
+					<path d="M124 540q8 8 16 0M156 540q8 8 16 0" fill="none" stroke="#121833" stroke-width="5" stroke-linecap="round" />
+					<rect x="318" y="418" width="64" height="64" rx="16" fill="#3a4680" /><text x="350" y="462" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="30" fill="#c7d2ff">z</text>
+					<g fill="#46538f"><circle cx="450" cy="350" r="12" /><circle cx="250" cy="350" r="12" /><circle cx="550" cy="150" r="12" /><circle cx="450" cy="650" r="12" /><circle cx="650" cy="150" r="12" /></g>
+					<path d="M716 40a44 44 0 1 0 26 66A37 37 0 0 1 716 40z" fill="#ffd166" />
+				</svg>
+			</div>
+
 			<div class="art" data-variant="blink">
 				<div class="signal">Now</div>
 			</div>
@@ -596,6 +649,11 @@ frankendoodle: {
 				blink: {
 					title: "Blink",
 					line: "A reaction duel for two.\nPress on blue.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				snooze: {
+					title: "Snooze",
+					line: "Hide your sleepy creatures. Find theirs first.",
 					url: "tiago-ds.github.io/arcade",
 				},
 				goldfish: {

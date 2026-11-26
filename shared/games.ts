@@ -56,6 +56,10 @@ export const GAMES: Game[] = [
 		en: "Fill the bowl with words, then guess them three times: describe, one word, act it out. Two teams.",
 		pt: "Encham o aquário de palavras e adivinhem três vezes: descrevendo, com uma palavra e com mímica. Dois times.",
 	}),
+	arcade("snooze", "Snooze", {
+		en: "Hide your sleepy creatures, then find the other side's one square at a time. For two, or against the computer.",
+		pt: "Esconda suas criaturas dorminhocas e encontre as do outro lado, uma casa por vez. Para dois, ou contra o computador.",
+	}),
 	{
 		id: "poke-quiz",
 		name: "Poke Quiz",

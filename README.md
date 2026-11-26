@@ -11,6 +11,7 @@ Small browser games, built to be played in under a minute and shared.
 | [Blink](games/blink/) | A reaction duel for two at one screen: after a random wait the screen turns blue, and the first to press (A or L, or a tap on their half) wins the round. Pressing early, or within 100 ms, is a false start. Best of 1, 3 or 5. Has its own black and white split look. |
 | [Frankendoodle](games/frankendoodle/) | A drawing game for 2 to 5 on one device. Each player draws a part of a creature (head, body, legs, sometimes a tail or a hat), seeing only the bottom edge of the part above; then the whole creature is revealed, named and kept in a gallery on the device. An optional timer and theme. Its own sketchbook look. |
 | [Goldfish](games/goldfish/) | A word game for two teams of 2 or more (4 to 12 players) on one device. Everyone secretly adds words to the bowl, then the teams guess the same words over three rounds: describe, one word, act it out. The bowl is the timer: its water drains as the turn runs out. Its own teal look. |
+| [Snooze](games/snooze/) | A Battleship-style game with sleepy creatures instead of ships, for two on one device or one against the computer. Each side hides its creatures (a line, an L, a T, a square) on an 8×8 or 10×10 grid, where they can't touch; then you find the other side's one square at a time, going again after a hit. A found creature wakes up. The computer counts where each creature could still be. Its own night-blue look. |
 
 Ideas for the next ones are in [ideas/README.md](ideas/README.md).
 
