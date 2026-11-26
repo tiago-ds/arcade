@@ -427,6 +427,31 @@ button:disabled {
     background: repeating-linear-gradient(45deg, rgba(169, 179, 224, 0.16) 0 3px, transparent 3px 8px);
 }
 
+.handles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+// Invisible over each creature until the keyboard lands on it.
+.handle {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    pointer-events: none;
+
+    &:focus-visible {
+        outline: 3px dashed $moon;
+        outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+        outline: 3px solid $moon;
+    }
+}
+
 .is-lifted {
     opacity: 0.3;
 }

@@ -17,8 +17,8 @@ import {
     cellsOf,
     doneHiding,
     fire,
+    fits,
     foundPieces,
-    movePiece,
     owners,
     playAgain,
     randomPieces,
@@ -28,7 +28,7 @@ import {
     stats,
     toSetup,
 } from "./game";
-import { type Cell, type Kind, type Size, COLOURS, FLEETS, FLIPS, posed } from "./pieces";
+import { type Cell, type Kind, type Pose, type Size, COLOURS, FLEETS, FLIPS, posed } from "./pieces";
 import { fanfare, plop, pop, unlockSound, wake } from "./sound";
 import { t } from "./strings";
 
@@ -82,9 +82,15 @@ type GridOptions = {
     squares: Square[];
     label: string;
     creatures?: Drawn[];
-    // A tappable grid; without it the grid is a picture.
-    tap?: (index: number) => void;
+    // A tappable grid; without it the grid is a picture. `keyboard` is true
+    // when the tap came from Enter or Space.
+    tap?: (index: number, keyboard: boolean) => void;
     enabled?: (index: number) => boolean;
+    // The square that takes the grid's one tab stop, and whether to focus it.
+    start?: number | null;
+    autofocus?: boolean;
+    // Squares out of the tab order (the hiding grid has its own keys).
+    untabbable?: boolean;
     last?: number | null;
     small?: boolean;
     className?: string;
@@ -92,12 +98,17 @@ type GridOptions = {
 
 const UNIT = 100;
 
+const ARROWS: Record<string, Cell> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
 const grid = (o: GridOptions) => {
     const box = h("div", {
         class: `grid${o.small ? " grid--small" : ""}${o.className ? ` ${o.className}` : ""}`,
         attrs: o.tap ? { role: "group", "aria-label": o.label } : { role: "img", "aria-label": o.label },
     });
     box.style.setProperty("--n", String(o.size));
+    const enabled = (i: number) => o.enabled?.(i) ?? true;
+    // One tab stop for the whole grid; the arrow keys move within it.
+    const first = o.start ?? Math.max(0, o.squares.findIndex((_, i) => enabled(i)));
 
     o.squares.forEach((sq, i) => {
         const cls = `sq sq--${sq}${i === o.last ? " sq--last" : ""}`;
@@ -113,16 +124,36 @@ const grid = (o: GridOptions) => {
                     class: cls,
                     attrs: {
                         type: "button",
+                        tabindex: !o.untabbable && i === first ? "0" : "-1",
                         "data-index": String(i),
                         "aria-label": t("square")(cellLabel(o.size, i), t("squareState")(sq)),
-                        disabled: !(o.enabled?.(i) ?? true),
+                        // Still focusable, so the keyboard keeps its place.
+                        "aria-disabled": enabled(i) ? false : "true",
+                        "data-autofocus": !!o.autofocus && i === first,
                     },
-                    on: { click: () => o.tap!(i) },
+                    on: { click: (e) => enabled(i) && o.tap!(i, e.detail === 0) },
                 },
                 mark
             )
         );
     });
+
+    if (o.tap && !o.untabbable) {
+        box.addEventListener("keydown", (e) => {
+            const from = e.target as HTMLElement;
+            const step = ARROWS[e.key];
+            if (!step || !from.dataset.index) return;
+            e.preventDefault();
+            const [c, r] = cellOf(o.size, Number(from.dataset.index));
+            const nc = Math.min(o.size - 1, Math.max(0, c + step[0]));
+            const nr = Math.min(o.size - 1, Math.max(0, r + step[1]));
+            const to = box.querySelector<HTMLElement>(`[data-index="${nr * o.size + nc}"]`);
+            if (!to || to === from) return;
+            from.tabIndex = -1;
+            to.tabIndex = 0;
+            to.focus();
+        });
+    }
 
     const layer = h("span", { class: "grid__layer", attrs: { "aria-hidden": "true" } });
     const side = o.size * UNIT;
@@ -268,6 +299,8 @@ export const hideScreen: Screen = (state, act) => {
     // Which square of the picked creature is held, from its top-left corner,
     // so the part you grab stays under your finger.
     let grab: Cell = [0, 0];
+    // A creature being moved with the keyboard: where it would go.
+    let carry: { piece: number; at: Cell; pose: Pose } | null = null;
     let message = t("hideHint");
 
     // The squares the picked creature can't use: the others, and around them.
@@ -283,12 +316,14 @@ export const hideScreen: Screen = (state, act) => {
     };
 
     // Keeps a creature inside the grid, so only touching can stop it.
-    const clamp = (i: number, [c, r]: Cell): Cell => {
-        const cells = posed(pieces[i].kind, pieces[i].pose);
+    const clamp = (i: number, [c, r]: Cell, pose = pieces[i].pose): Cell => {
+        const cells = posed(pieces[i].kind, pose);
         const w = Math.max(...cells.map(([x]) => x)) + 1;
         const h = Math.max(...cells.map(([, y]) => y)) + 1;
         return [Math.min(Math.max(c, 0), size - w), Math.min(Math.max(r, 0), size - h)];
     };
+    const placed = (i: number, at: Cell, pose = pieces[i].pose) => pieces.map((p, j) => (j === i ? { ...p, at, pose } : p));
+    const fitsAt = (i: number, at: Cell, pose = pieces[i].pose) => fits(size, placed(i, at, pose));
     const targetFor = (i: number, cell: number): Cell => {
         const [c, r] = cellOf(size, cell);
         return clamp(i, [c - grab[0], r - grab[1]]);
@@ -300,9 +335,15 @@ export const hideScreen: Screen = (state, act) => {
         message = t("picked");
     };
     const moveTo = (i: number, at: Cell) => {
-        const moved = movePiece(size, pieces, i, at);
-        if (moved) pieces = moved;
-        message = moved ? t("picked") : t("tooClose");
+        const ok = fitsAt(i, at);
+        if (ok) pieces = placed(i, at);
+        message = ok ? t("picked") : t("tooClose");
+    };
+    const nameOfPiece = (i: number) => {
+        const piece = pieces[i];
+        const cells = cellsOf(piece);
+        const corner = Math.min(...cells.map(([c, r]) => r * size + c));
+        return t("creatureAt")(t("colour")(piece.kind), cells.length, cellLabel(size, corner));
     };
 
     const board = grid({
@@ -310,31 +351,37 @@ export const hideScreen: Screen = (state, act) => {
         squares: new Array<Square>(size * size).fill("unknown"),
         label: t("hideTitle"),
         className: "grid--hide",
-        // Keyboard only; touch and mouse go through the pointer handlers.
-        tap: (cell) => {
-            const owner = owners(size, pieces)[cell];
-            if (owner >= 0) {
-                if (owner === selected) {
-                    selected = null;
-                    message = t("hideHint");
-                } else pick(owner, cell);
-            } else if (selected !== null) moveTo(selected, targetFor(selected, cell));
-            paint();
-        },
+        untabbable: true,
+        tap: () => {},
     });
-    const buttons = [...board.querySelectorAll<HTMLButtonElement>(".sq")];
-    buttons.forEach((b) => b.addEventListener("click", (e) => e.detail !== 0 && e.stopImmediatePropagation(), { capture: true }));
     const layer = board.querySelector(".grid__layer") as HTMLElement;
     const ghost = h("span", { class: "grid__layer grid__ghost", attrs: { "aria-hidden": "true" } });
-    board.append(ghost);
+    // One button per creature, over it, for the keyboard and screen readers.
+    const handles = pieces.map((_, i) =>
+        h("button", {
+            class: "handle",
+            attrs: { type: "button" },
+            on: {
+                focus: () => {
+                    if (carry || selected === i) return;
+                    selected = i;
+                    message = t("keysHint");
+                    paint();
+                },
+                keydown: (e) => keys(i, e),
+            },
+        })
+    );
+    board.append(ghost, h("span", { class: "handles" }, ...handles));
 
     const status = h("p", { class: "status", attrs: { "aria-live": "polite" } });
     const tools = h("div", { class: "tools" });
 
-    // Draws the creatures, the shaded squares, the message and the tools.
+    // Draws the creatures, the shaded squares, the handles, the message and
+    // the tools, without replacing the grid (it may be holding a drag).
     const paint = (lifted: number | null = null) => {
         const blocked = noGo();
-        buttons.forEach((b, i) => b.classList.toggle("sq--nogo", blocked.has(i)));
+        board.querySelectorAll<HTMLElement>(".sq").forEach((b, i) => b.classList.toggle("sq--nogo", blocked.has(i)));
         const side = size * UNIT;
         layer.innerHTML = `<svg viewBox="0 0 ${side} ${side}">${pieces
             .map(
@@ -342,6 +389,21 @@ export const hideScreen: Screen = (state, act) => {
                     `<g class="${i === selected ? "is-selected" : ""} ${i === lifted ? "is-lifted" : ""}">${creatureMarkup(cellsOf(p), UNIT, COLOURS[p.kind], "asleep")}</g>`
             )
             .join("")}</svg>`;
+        handles.forEach((handle, i) => {
+            const cells = cellsOf(pieces[i]);
+            const c0 = Math.min(...cells.map(([c]) => c));
+            const r0 = Math.min(...cells.map(([, r]) => r));
+            const c1 = Math.max(...cells.map(([c]) => c)) + 1;
+            const r1 = Math.max(...cells.map(([, r]) => r)) + 1;
+            Object.assign(handle.style, {
+                left: `${(c0 / size) * 100}%`,
+                top: `${(r0 / size) * 100}%`,
+                width: `${((c1 - c0) / size) * 100}%`,
+                height: `${((r1 - r0) / size) * 100}%`,
+            });
+            handle.setAttribute("aria-label", nameOfPiece(i));
+            handle.setAttribute("aria-pressed", String(carry?.piece === i));
+        });
         status.textContent = message;
         const sel = selected;
         const flip =
@@ -356,27 +418,27 @@ export const hideScreen: Screen = (state, act) => {
                 {
                     class: "btn btn--tool",
                     attrs: { type: "button" },
-                    on: { click: () => { pieces = randomPieces(size); selected = null; message = t("hideHint"); paint(); } },
+                    on: { click: () => { pieces = randomPieces(size); selected = null; carry = null; message = t("hideHint"); paint(); } },
                 },
                 t("shuffle")
             )
         );
     };
 
-    const showGhost = (i: number | null, at: Cell | null) => {
+    const showGhost = (i: number | null, at: Cell | null, pose?: Pose) => {
         if (i === null || at === null) {
             ghost.innerHTML = "";
-            return;
+            return true;
         }
-        const ok = movePiece(size, pieces, i, at) !== null;
+        const ok = fitsAt(i, at, pose);
         const side = size * UNIT;
         ghost.innerHTML = `<svg viewBox="0 0 ${side} ${side}"><g class="ghost ${ok ? "" : "ghost--no"}">${creatureMarkup(
-            cellsOf({ ...pieces[i], at }),
+            cellsOf({ ...pieces[i], at, pose: pose ?? pieces[i].pose }),
             UNIT,
             ok ? COLOURS[pieces[i].kind] : "#6a77b3",
             "asleep"
         )}</g></svg>`;
-        status.textContent = ok ? t("letGo") : t("tooClose");
+        return ok;
     };
 
     const repose = (flip: boolean) => {
@@ -389,6 +451,62 @@ export const hideScreen: Screen = (state, act) => {
         }
         message = next ? t("picked") : t("noRoom");
         paint();
+    };
+
+    // ---- The keyboard: Tab between creatures, Enter to pick one up, arrows
+    // to move it (it may pass over the shaded squares), R to turn, F to flip,
+    // Enter to put it down, Esc to put it back.
+
+    const showCarry = () => {
+        if (!carry) return;
+        const ok = showGhost(carry.piece, carry.at, carry.pose);
+        const [c, r] = carry.at;
+        message = t("carrying")(cellLabel(size, r * size + c), ok);
+        paint(carry.piece);
+    };
+
+    const keys = (i: number, e: KeyboardEvent) => {
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (!carry) {
+            if (key !== "Enter" && key !== " ") return;
+            e.preventDefault();
+            selected = i;
+            carry = { piece: i, at: pieces[i].at, pose: pieces[i].pose };
+            showCarry();
+            message = `${t("pickedUp")} ${message}`;
+            status.textContent = message;
+            return;
+        }
+        if (carry.piece !== i) return;
+        const step = ARROWS[key];
+        if (step) {
+            e.preventDefault();
+            carry.at = clamp(i, [carry.at[0] + step[0], carry.at[1] + step[1]], carry.pose);
+            showCarry();
+        } else if (key === "r" || (key === "f" && FLIPS[pieces[i].kind])) {
+            e.preventDefault();
+            carry.pose = key === "r" ? { ...carry.pose, turn: carry.pose.turn + 1 } : { ...carry.pose, flip: !carry.pose.flip };
+            carry.at = clamp(i, carry.at, carry.pose);
+            showCarry();
+        } else if (key === "Enter" || key === " ") {
+            e.preventDefault();
+            if (!fitsAt(i, carry.at, carry.pose)) {
+                message = t("tooClose");
+                status.textContent = message;
+                return;
+            }
+            pieces = placed(i, carry.at, carry.pose);
+            carry = null;
+            showGhost(null, null);
+            message = t("putDown");
+            paint();
+        } else if (key === "Escape") {
+            e.preventDefault();
+            carry = null;
+            showGhost(null, null);
+            message = t("putBack");
+            paint();
+        }
     };
 
     // ---- Touch and mouse: drag a creature, or tap to pick and tap to place.
@@ -404,6 +522,8 @@ export const hideScreen: Screen = (state, act) => {
 
     board.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
+        carry = null;
+        showGhost(null, null);
         const cell = cellAt(e);
         const owner = owners(size, pieces)[cell];
         press = { piece: owner, from: cell, moved: false, wasPicked: owner >= 0 && owner === selected };
@@ -419,7 +539,7 @@ export const hideScreen: Screen = (state, act) => {
         if (!press || press.piece < 0) return;
         const cell = cellAt(e);
         if (cell !== press.from) press.moved = true;
-        if (press.moved) showGhost(press.piece, targetFor(press.piece, cell));
+        if (press.moved) status.textContent = showGhost(press.piece, targetFor(press.piece, cell)) ? t("letGo") : t("tooClose");
     });
 
     board.addEventListener("pointerup", (e) => {
@@ -438,16 +558,6 @@ export const hideScreen: Screen = (state, act) => {
     board.addEventListener("pointercancel", () => {
         press = null;
         showGhost(null, null);
-        paint();
-    });
-
-    // Arrow keys move the picked creature one square.
-    board.addEventListener("keydown", (e) => {
-        const step: Record<string, Cell> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-        if (selected === null || !step[e.key]) return;
-        e.preventDefault();
-        const [c, r] = pieces[selected].at;
-        moveTo(selected, [c + step[e.key][0], r + step[e.key][1]]);
         paint();
     });
 
@@ -471,6 +581,10 @@ export const hideScreen: Screen = (state, act) => {
 
 // ---------- Playing ----------
 
+// Where the keyboard was on the grid, so it keeps its place after a shot
+// redraws the screen. Null when the last shot was a tap.
+let keyboardAt: number | null = null;
+
 export const playScreen: Screen = (state, act, leave) => {
     const size = state.setup.size;
     const vsComputer = state.setup.mode === "computer";
@@ -493,7 +607,8 @@ export const playScreen: Screen = (state, act, leave) => {
     };
 
     const bigSquares = squares(size, state.sides[bigSide]);
-    const fireAt = (i: number) => {
+    const fireAt = (i: number, keyboard: boolean) => {
+        keyboardAt = keyboard ? i : null;
         unlockSound();
         const next = fire(state, i);
         if (next === state) return;
@@ -546,6 +661,8 @@ export const playScreen: Screen = (state, act, leave) => {
                 creatures: drawn(bigSide, false),
                 tap: fireAt,
                 enabled: (i) => yours && bigSquares[i] === "unknown",
+                start: keyboardAt,
+                autofocus: keyboardAt !== null,
                 last: last?.side === bigSide ? last.cell : null,
                 className: switched ? "grid--enter" : "",
             })
