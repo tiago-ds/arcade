@@ -11,7 +11,6 @@ Ideas for the next games, grouped by who plays:
 | [Same Word](two-players.md#same-word) | 2 | none |
 | [Squiggle](two-players.md#squiggle) | 2 | none |
 | [Know Me](two-players.md#know-me) | 2 | none |
-| [Creature](two-players.md#creature) (in design) | 2 or 3 | none |
 | [In between](groups.md#in-between) | 3+ | a set of scales |
 | [Odd One Out](groups.md#odd-one-out) | 3 to 10 | about 150 word pairs |
 | [Behind You](groups.md#behind-you) | teams | a word deck |

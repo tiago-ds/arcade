@@ -1,0 +1,131 @@
+import { defineStrings, plural } from "../../../shared/i18n";
+import type { PartKind } from "./game";
+
+// Each part in the forms a sentence needs: "draw the body" / "desenhe o
+// corpo", "the edge of the head" / "a beirada da cabeça".
+type PartWords = Record<PartKind, { the: string; of: string; label: string }>;
+
+const EN_PARTS: PartWords = {
+    hat: { the: "the hat", of: "the hat", label: "HAT" },
+    head: { the: "the head", of: "the head", label: "HEAD" },
+    body: { the: "the body", of: "the body", label: "BODY" },
+    tail: { the: "the tail", of: "the tail", label: "TAIL" },
+    legs: { the: "the legs", of: "the legs", label: "LEGS" },
+};
+
+const PT_PARTS: PartWords = {
+    hat: { the: "o chapéu", of: "do chapéu", label: "CHAPÉU" },
+    head: { the: "a cabeça", of: "da cabeça", label: "CABEÇA" },
+    body: { the: "o corpo", of: "do corpo", label: "CORPO" },
+    tail: { the: "o rabo", of: "do rabo", label: "RABO" },
+    legs: { the: "as pernas", of: "das pernas", label: "PERNAS" },
+};
+
+// "Ana, Rui and Bia" / "Ana, Rui e Bia".
+const joinNames = (names: string[], and: string) =>
+    names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names.at(-1)}`;
+
+export const t = defineStrings({
+    en: {
+        tagline: "Draw a creature one part at a time, each of you seeing only where the last part ends.",
+        whoIsDrawing: "WHO'S DRAWING? 2 TO 5",
+        player: (n: number) => `Player ${n}`,
+        addPlayer: "+ Add a player",
+        removePlayer: (n: number) => `Remove player ${n}`,
+        partsHint: "Head, body, legs. A 4th player adds a tail or a hat, a 5th both.",
+        timerOption: "60 seconds a part",
+        themeOption: "A theme",
+        themePlaceholder: "e.g. a monster that lives in a sock drawer",
+        startDrawing: "Start drawing",
+        galleryLink: (count: number) => `The gallery · ${count} ${plural(count, { one: "creature", other: "creatures" })}`,
+        galleryTitle: "The gallery",
+        galleryEmpty: "No creatures yet. They land here when they're revealed.",
+        galleryBlocked: "This browser isn't keeping creatures, so save the image to keep one.",
+        back: "Back",
+        delete: "Delete",
+        confirmDelete: "Delete it?",
+        saveImage: "Save image",
+        kicker: (n: number, total: number, part: PartKind) => `PART ${n} OF ${total} · ${EN_PARTS[part].label}`,
+        turn: (name: string) => `${name}'s turn.`,
+        starts: (name: string, part: PartKind) => `${name} starts with ${EN_PARTS[part].the}.`,
+        handOver: (from: string, to: string, part: PartKind) =>
+            `${from}, hand it over with no hints. ${to} only gets to see the bottom edge of ${EN_PARTS[part].of}.`,
+        again: (name: string, part: PartKind) => `${name}, it's you again: ${EN_PARTS[part].the}.`,
+        ready: (name: string) => `I'm ${name}, let's draw`,
+        drawThe: (name: string, part: PartKind) => `${name}, draw ${EN_PARTS[part].the}.`,
+        theme: (theme: string) => `Theme: ${theme}`,
+        nextSees: "Carry your lines into this strip",
+        carryOn: "Start from the red circles: that's where the part above ends.",
+        padLabel: (part: PartKind) => `Drawing of ${EN_PARTS[part].the}`,
+        thin: "Thin pen",
+        medium: "Medium pen",
+        thick: "Thick pen",
+        eraser: "Eraser",
+        undo: "Undo",
+        clear: "Clear",
+        ink: (id: string) =>
+            ({ blue: "Blue", black: "Black", red: "Red", orange: "Orange", yellow: "Yellow", green: "Green", pink: "Pink" } as Record<string, string>)[id],
+        inks: "Ink",
+        doneHandOver: "Done, hand it over",
+        doneReveal: "Done, reveal it",
+        nothingReaches: "Nothing reaches the strip yet. Hand it over anyway?",
+        timeLeft: (seconds: number) => `${seconds} s left`,
+        madeBy: (names: string[]) => `${joinNames(names, "AND")} MADE`,
+        whatIsIt: "What is it?",
+        another: "Another one",
+        changePlayers: "Change players",
+        creature: "A creature",
+        footer: "Frankendoodle · tiago-ds.github.io/arcade",
+    },
+    pt: {
+        tagline: "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a parte anterior termina.",
+        whoIsDrawing: "QUEM VAI DESENHAR? DE 2 A 5",
+        player: (n: number) => `Jogador ${n}`,
+        addPlayer: "+ Adicionar jogador",
+        removePlayer: (n: number) => `Tirar o jogador ${n}`,
+        partsHint: "Cabeça, corpo, pernas. Um 4º jogador acrescenta um rabo ou um chapéu; um 5º, os dois.",
+        timerOption: "60 segundos por parte",
+        themeOption: "Um tema",
+        themePlaceholder: "ex.: um monstro que mora na gaveta de meias",
+        startDrawing: "Começar a desenhar",
+        galleryLink: (count: number) => `A galeria · ${count} ${plural(count, { one: "criatura", other: "criaturas" })}`,
+        galleryTitle: "A galeria",
+        galleryEmpty: "Nenhuma criatura ainda. Elas aparecem aqui quando são reveladas.",
+        galleryBlocked: "Este navegador não está guardando criaturas; salve a imagem para guardar uma.",
+        back: "Voltar",
+        delete: "Apagar",
+        confirmDelete: "Apagar mesmo?",
+        saveImage: "Salvar imagem",
+        kicker: (n: number, total: number, part: PartKind) => `PARTE ${n} DE ${total} · ${PT_PARTS[part].label}`,
+        turn: (name: string) => `Vez de ${name}.`,
+        starts: (name: string, part: PartKind) => `${name} começa: ${PT_PARTS[part].the}.`,
+        handOver: (from: string, to: string, part: PartKind) =>
+            `${from}, passe sem dar dicas. ${to} só vai ver a beirada de baixo ${PT_PARTS[part].of}.`,
+        again: (name: string, part: PartKind) => `${name}, é você de novo: ${PT_PARTS[part].the}.`,
+        ready: (name: string) => `Sou ${name}, vamos lá`,
+        drawThe: (name: string, part: PartKind) => `${name}, desenhe ${PT_PARTS[part].the}.`,
+        theme: (theme: string) => `Tema: ${theme}`,
+        nextSees: "Leve suas linhas até esta faixa",
+        carryOn: "Comece pelos círculos vermelhos: é onde a parte de cima termina.",
+        padLabel: (part: PartKind) => `Desenho ${PT_PARTS[part].of}`,
+        thin: "Caneta fina",
+        medium: "Caneta média",
+        thick: "Caneta grossa",
+        eraser: "Borracha",
+        undo: "Desfazer",
+        clear: "Limpar",
+        ink: (id: string) =>
+            ({ blue: "Azul", black: "Preto", red: "Vermelho", orange: "Laranja", yellow: "Amarelo", green: "Verde", pink: "Rosa" } as Record<string, string>)[id],
+        inks: "Tinta",
+        doneHandOver: "Pronto, pode passar",
+        doneReveal: "Pronto, revelar",
+        nothingReaches: "Nada chega à faixa ainda. Passar mesmo assim?",
+        timeLeft: (seconds: number) => `${seconds} s restantes`,
+        madeBy: (names: string[]) => `${joinNames(names, "E")} FIZERAM`,
+        whatIsIt: "O que é isso?",
+        another: "Outra",
+        changePlayers: "Mudar os jogadores",
+        creature: "Uma criatura",
+        footer: "Frankendoodle · tiago-ds.github.io/arcade",
+    },
+});

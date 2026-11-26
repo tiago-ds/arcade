@@ -3,14 +3,15 @@
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
 	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
-	#blink, #tune-in. Party games with their own look restyle the whole card.
+	#blink, #tune-in, #frankendoodle. Party games with their own look restyle
+	the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -348,6 +349,48 @@
 				top: 100px;
 				width: 400px;
 			}
+
+			/* ---------- Frankendoodle: the sketchbook, its own look ---------- */
+
+			body[data-theme="frankendoodle"] {
+				background-color: #fff6e9;
+				background-image: linear-gradient(#e3e8f4 1px, transparent 1px), linear-gradient(90deg, #e3e8f4 1px, transparent 1px);
+				background-size: 20px 20px;
+				color: #23315e;
+				font-family: "Shantell Sans", sans-serif;
+			}
+
+			[data-theme="frankendoodle"] .card {
+				background: none;
+			}
+
+			[data-theme="frankendoodle"] h1 {
+				font-family: "Shantell Sans", sans-serif;
+				font-weight: 800;
+				font-size: 70px;
+				letter-spacing: 0;
+				text-transform: none;
+			}
+
+			[data-theme="frankendoodle"] p {
+				color: #4a5680;
+			}
+
+			[data-theme="frankendoodle"] .url {
+				color: #23315e;
+			}
+
+			.frank {
+				position: absolute;
+				left: 90px;
+				top: -30px;
+				width: 230px;
+				height: 460px;
+				background: #fff;
+				border: 3px solid #23315e;
+				border-radius: 8px;
+				transform: rotate(3deg);
+			}
 		</style>
 	</head>
 	<body>
@@ -424,6 +467,33 @@
 					<div class="code">HK 092</div>
 				</div>
 			</div>
+			<div class="art" data-variant="frankendoodle">
+				<svg class="frank" viewBox="0 0 300 600" aria-hidden="true">
+					<g fill="none" stroke="#2747a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M125 200 C 100 170, 80 110, 110 70 C 130 40, 170 40, 190 70 C 220 110, 200 170, 175 200" />
+						<path d="M112 68 L 96 22 L 132 52" />
+						<path d="M188 68 L 208 20 L 168 50" />
+						<circle cx="132" cy="105" r="11" />
+						<circle cx="172" cy="100" r="16" />
+						<path d="M132 150 Q 150 168 170 146" />
+					</g>
+					<g transform="translate(0 200)" fill="none" stroke="#2747a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M125 0 C 120 30, 70 50, 70 110 C 70 165, 105 192, 115 200" />
+						<path d="M175 0 C 182 30, 232 50, 232 110 C 232 165, 198 192, 190 200" />
+						<path d="M74 92 C 46 82, 30 108, 12 92" />
+						<path d="M228 90 C 258 72, 276 58, 290 28" />
+						<circle cx="140" cy="90" r="8" />
+						<circle cx="170" cy="130" r="12" />
+					</g>
+					<g transform="translate(0 400)" fill="none" stroke="#2747a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M115 0 C 110 60, 96 120, 90 172 L 62 184" />
+						<path d="M150 18 C 150 80, 150 130, 152 180 L 178 188" />
+						<path d="M190 0 C 196 60, 210 120, 216 172 L 244 180" />
+					</g>
+					<g stroke="#d6453d" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"><line x1="12" y1="200" x2="288" y2="200" /><line x1="12" y1="400" x2="288" y2="400" /></g>
+				</svg>
+			</div>
+
 			<div class="art" data-variant="tune-in">
 				<svg class="radio" viewBox="0 0 1000 520" aria-hidden="true">
 					<path d="M30 500 A470 470 0 0 1 970 500 Z" fill="#2b2723" />
@@ -461,7 +531,12 @@
 					line: "Hold for the exact time. No timer, one try a day.",
 					url: "tiago-ds.github.io/arcade",
 				},
-"tune-in": {
+frankendoodle: {
+					title: "Frankendoodle",
+					line: "Draw a creature one part at a time. For 2 to 5.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				"tune-in": {
 					title: "Tune In",
 					line: "Write a theme, give a clue, find the spot on the dial.",
 					url: "tiago-ds.github.io/arcade",

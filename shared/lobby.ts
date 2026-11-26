@@ -10,6 +10,7 @@ const t = defineStrings({
 		tuneIn: "Write a theme, give a clue, and find the spot on the dial. Two teams, or one.",
 		hueKnow: "Clue a paint chip in one word, then two. A colour game for two.",
 		blink: "A reaction duel for two: press when it turns blue, not before.",
+		frankendoodle: "Draw a creature one part at a time, each of you seeing only where the last part ends. For 2 to 5.",
 	},
 	pt: {
 		dailyChord: "Ouça um acorde e descubra qual é em seis tentativas.",
@@ -17,6 +18,7 @@ const t = defineStrings({
 		tuneIn: "Escreva um tema, dê uma dica e encontre o ponto certo. Dois times, ou um.",
 		hueKnow: "Dê dicas de uma cor em uma palavra, depois em duas. Um jogo de cores para dois.",
 		blink: "Um duelo de reflexo para dois: aperte quando ficar azul, não antes.",
+		frankendoodle: "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a anterior termina. De 2 a 5.",
 	},
 });
 

@@ -1,0 +1,610 @@
+// Frankendoodle: a sketchbook. Graph-paper lines on a warm cream page, blue
+// ballpoint ink, red stitches where the parts join.
+
+$paper: #fff6e9;
+$grid: #e3e8f4;
+$ink: #23315e;
+$ink-soft: #4a5680;
+$pen: #2747a8;
+$stitch: #d6453d;
+$sheet: #ffffff;
+$font: "Shantell Sans", system-ui, sans-serif;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: $paper;
+    background-image: linear-gradient($grid 1px, transparent 1px), linear-gradient(90deg, $grid 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: $ink;
+    font-family: $font;
+}
+
+p,
+h1,
+fieldset,
+ul {
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 3px solid $stitch;
+    outline-offset: 2px;
+}
+
+.back {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    color: $ink-soft;
+    font-size: 14px;
+}
+
+.lang-switch {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    --lang-ink: #{$ink};
+    --lang-on: #{$paper};
+    font-family: $font;
+}
+
+// ---------- Layout ----------
+
+.screen {
+    width: 100%;
+    max-width: 640px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 52px 16px max(20px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &--center {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    &--draw {
+        gap: 12px;
+        padding-top: 40px;
+    }
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doodle {
+    flex: none;
+    width: 78px;
+    color: $pen;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.wordmark {
+    font-size: clamp(32px, 9vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+
+    &--small {
+        font-size: 36px;
+    }
+}
+
+.lead {
+    font-size: 18px;
+    line-height: 1.45;
+    color: $ink-soft;
+}
+
+.kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.hint {
+    font-size: 14px;
+    line-height: 1.45;
+    color: $ink-soft;
+}
+
+.theme {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border: 2px dashed $stitch;
+    border-radius: 999px;
+    color: $stitch;
+    font-weight: 600;
+
+    .screen--center & {
+        align-self: center;
+    }
+}
+
+// ---------- Controls ----------
+
+.field {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    border: 2px solid $ink;
+    border-radius: 6px;
+    background: $sheet;
+    color: $ink;
+    font: inherit;
+    font-size: 18px;
+
+    &--name {
+        height: 54px;
+        font-size: 24px;
+        font-weight: 800;
+    }
+}
+
+.btn {
+    min-height: 54px;
+    padding: 0 22px;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: $sheet;
+    color: $ink;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &--main {
+        background: $ink;
+        color: $paper;
+    }
+
+    &--wide {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    &--warn {
+        background: $stitch;
+        border-color: $stitch;
+        font-size: 15px;
+        line-height: 1.2;
+    }
+
+    &--dashed {
+        align-self: flex-start;
+        min-height: 42px;
+        border-style: dashed;
+        background: transparent;
+        font-size: 15px;
+        font-weight: 600;
+    }
+}
+
+.link {
+    align-self: center;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: $ink;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &--back {
+        align-self: flex-start;
+        padding-left: 0;
+    }
+}
+
+.icon-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 2px solid $ink;
+    border-radius: 50%;
+    background: $sheet;
+    color: $ink;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chip {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: $sheet;
+    color: $ink;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+        background: $ink;
+        color: $paper;
+    }
+
+    &--small {
+        min-height: 32px;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+}
+
+// ---------- Setup ----------
+
+.setup {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.players {
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    legend {
+        padding: 0 0 6px;
+    }
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &__number {
+        flex: none;
+        width: 18px;
+        font-weight: 600;
+    }
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 2px dashed #c9cfe3;
+}
+
+.toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        right: 0;
+        width: 52px;
+        height: 32px;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    &__track {
+        position: relative;
+        flex: none;
+        width: 52px;
+        height: 32px;
+        border-radius: 16px;
+        background: #d7dcea;
+        pointer-events: none;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: $sheet;
+            transition: transform 0.15s ease;
+        }
+    }
+
+    input:checked + &__track {
+        background: $ink;
+
+        &::after {
+            transform: translateX(20px);
+        }
+    }
+
+    input:focus-visible + &__track {
+        outline: 3px solid $stitch;
+        outline-offset: 2px;
+    }
+}
+
+// ---------- Handing over ----------
+
+.handover__title {
+    font-size: clamp(40px, 11vw, 60px);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+// ---------- Drawing ----------
+
+.draw__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.draw__title {
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.clock {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+
+    &--low {
+        color: $stitch;
+    }
+}
+
+// The sheet: the pad, with the bottom strip of the part above under its top
+// and a shaded strip at its foot for the next player.
+.sheet {
+    width: 100%;
+    border: 2px solid $ink;
+    border-radius: 6px;
+    background: $sheet;
+    overflow: hidden;
+}
+
+.pad-wrap {
+    position: relative;
+}
+
+.underlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--seam);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+// The fold: where the part above ends and this one begins.
+.fold {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--seam);
+    border-top: 2px dashed rgba($stitch, 0.55);
+    pointer-events: none;
+}
+
+// Where a line from the part above leaves off.
+.connect {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid $stitch;
+    border-radius: 50%;
+    background: $sheet;
+    pointer-events: none;
+}
+
+.pad {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+// The bottom strip, which the next player will see: shaded, so lines are
+// carried into it.
+.next-sees {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--seam);
+    border-top: 2px dashed #9aa7cf;
+    background: repeating-linear-gradient(135deg, rgba(#9aa7cf, 0.12) 0 8px, transparent 8px 16px);
+    pointer-events: none;
+
+    span {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        line-height: 1;
+        color: #6a77a1;
+        white-space: nowrap;
+    }
+}
+
+.tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    &__group {
+        display: flex;
+        gap: 8px;
+    }
+}
+
+.size {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid $ink;
+    border-radius: 50%;
+    background: $sheet;
+    cursor: pointer;
+
+    span {
+        border-radius: 50%;
+        background: $ink;
+    }
+
+    &[aria-pressed="true"] {
+        background: $ink;
+
+        span {
+            background: $sheet;
+        }
+    }
+}
+
+.inks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ink {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+        box-shadow:
+            0 0 0 3px $paper,
+            0 0 0 5px $ink;
+    }
+}
+
+// ---------- Reveal ----------
+
+.screen--reveal {
+    align-items: stretch;
+}
+
+// The frame hugs the image: as tall as the screen allows, as wide as that
+// makes it.
+.creature {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 62vh;
+    align-self: center;
+    border: 2px solid $ink;
+    border-radius: 6px;
+    background: $sheet;
+}
+
+.label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+// ---------- Gallery ----------
+
+.gallery {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        img {
+            width: 100%;
+            aspect-ratio: 3 / 5;
+            object-fit: cover;
+            object-position: top;
+            border: 2px solid $ink;
+            border-radius: 6px;
+            background: $sheet;
+        }
+    }
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+    }
+
+    &__name {
+        font-weight: 800;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle__track::after {
+        transition: none;
+    }
+}
