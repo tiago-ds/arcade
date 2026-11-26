@@ -166,13 +166,40 @@
 	color: var(--light);
 }
 
-.key.hit.white {
-	background: var(--hit);
-	color: var(--light);
+/* A note found in the right place keeps its key's colour, so a white key
+   never looks black. A large ● marks it instead; the outline is kept for
+   the key you have selected. */
+/* The board's symbols on the keys too: ● right place, ◐ in the chord,
+   ○ not in it. */
+.key.hit::before,
+.key.near::before,
+.key.miss::before {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 26px;
+	text-align: center;
+	font-size: 10px;
+	line-height: 1;
 }
 
-.key.hit.black {
-	box-shadow: inset 0 0 0 3px var(--near);
+.key.black.hit::before,
+.key.black.near::before,
+.key.black.miss::before {
+	bottom: 22px;
+}
+
+.key.hit::before {
+	content: "●";
+	font-size: 15px;
+}
+
+.key.near::before {
+	content: "◐";
+}
+
+.key.miss::before {
+	content: "○";
 }
 
 .key[aria-pressed="true"] {
@@ -180,8 +207,7 @@
 	outline-offset: -7px;
 }
 
-.key.black[aria-pressed="true"],
-.key.hit.white[aria-pressed="true"] {
+.key.black[aria-pressed="true"] {
 	outline-color: var(--light);
 }
 
