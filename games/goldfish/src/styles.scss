@@ -1,0 +1,819 @@
+// Goldfish: a bowl in deep teal water, an orange fish, cream paper slips.
+// The turns and hand-overs happen in the water; the screens everyone reads
+// together (writing words, the round card, the end) are on cream paper.
+
+$teal: #0f4c57;
+$water: #3aa6b0;
+$foam: #7fd0d6;
+$mist: #9fd3d6;
+$cream: #fff4e0;
+$deep: #12313a;
+$orange: #f28c28;
+$font: "Fredoka", system-ui, sans-serif;
+
+body {
+    --bg: #{$teal};
+    --ink: #{$cream};
+    --soft: #{$mist};
+    --card: rgba(255, 244, 224, 0.08);
+    --line: rgba(159, 211, 214, 0.45);
+    --field: rgba(255, 244, 224, 0.06);
+    --main: #{$orange};
+    --on-main: #{$deep};
+    --glass: #{$cream};
+    --team-0: #{$foam};
+    --team-1: #ffa24d;
+    --hurry: #ffb36b;
+}
+
+body[data-phase="words"],
+body[data-phase="round"],
+body[data-phase="end"] {
+    --bg: #{$cream};
+    --ink: #{$deep};
+    --soft: #2f6d76;
+    --card: #e3efed;
+    --line: #b7cfcb;
+    --field: #ffffff;
+    --main: #{$teal};
+    --on-main: #{$cream};
+    --glass: #{$deep};
+    --team-0: #1f7a86;
+    --team-1: #b0570b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: $font;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s;
+}
+
+p,
+h1,
+ul,
+ol,
+fieldset {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.back {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    color: var(--soft);
+    font-size: 14px;
+}
+
+.lang-switch {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    --lang-ink: var(--ink);
+    --lang-on: var(--bg);
+    font-family: $font;
+}
+
+// ---------- Layout ----------
+
+.screen {
+    width: 100%;
+    max-width: 560px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 52px 16px max(24px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &--center {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+    }
+
+    &--turn {
+        padding-top: 44px;
+        gap: 14px;
+    }
+}
+
+// ---------- Type ----------
+
+.wordmark {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.heading {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+
+    &--huge {
+        font-size: 44px;
+    }
+}
+
+.lead {
+    font-size: 18px;
+    line-height: 1.4;
+    text-wrap: pretty;
+}
+
+.kicker {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.hint,
+.status,
+.next {
+    font-size: 16px;
+    color: var(--soft);
+}
+
+.next {
+    text-align: center;
+    font-size: 17px;
+}
+
+.team-tag {
+    font-weight: 600;
+
+    &--0 {
+        color: var(--team-0);
+    }
+
+    &--1 {
+        color: var(--team-1);
+    }
+}
+
+// ---------- Controls ----------
+
+.btn {
+    min-height: 56px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 600;
+
+    &--main {
+        background: var(--main);
+        color: var(--on-main);
+    }
+
+    &--wide {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    &--dashed {
+        background: transparent;
+        border: 2px dashed var(--line);
+        color: var(--soft);
+        min-height: 48px;
+        font-size: 17px;
+    }
+
+    &--pass,
+    &--got {
+        min-height: 80px;
+        font-size: 22px;
+    }
+
+    &--pass {
+        background: transparent;
+        border: 3px solid var(--soft);
+        color: var(--ink);
+    }
+
+    &--got {
+        background: $orange;
+        color: $deep;
+        font-weight: 700;
+    }
+}
+
+.link {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+}
+
+.icon-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--field);
+    color: var(--ink);
+    font: 500 17px $font;
+
+    &::placeholder {
+        color: var(--soft);
+        opacity: 0.75;
+    }
+
+    &:focus-visible {
+        outline-offset: 0;
+    }
+
+    &--team {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &--big {
+        min-height: 60px;
+        font-size: 22px;
+    }
+}
+
+// ---------- Setup ----------
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.setup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.teams {
+    display: grid;
+    gap: 12px;
+
+    @media (min-width: 540px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.team {
+    padding: 14px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+
+    &--0 .field--team {
+        color: var(--team-0);
+    }
+
+    &--1 .field--team {
+        color: var(--team-1);
+    }
+}
+
+.player {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.options {
+    display: grid;
+    gap: 16px;
+}
+
+.choice {
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: 8px;
+
+    &__label {
+        padding: 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--soft);
+    }
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    &__item {
+        position: relative;
+
+        input {
+            position: absolute;
+            opacity: 0;
+            inset: 0;
+            margin: 0;
+        }
+
+        span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        input:checked + span {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg);
+        }
+
+        input:focus-visible + span {
+            outline: 3px solid var(--ink);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    output {
+        min-width: 2ch;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 600;
+    }
+}
+
+// ---------- Filling the bowl ----------
+
+.slips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+
+    > li {
+        width: 46px;
+        height: 58px;
+        border-radius: 10px;
+        border: 2px dashed var(--line);
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    > .slip--in {
+        background: $orange;
+        border: 2px solid $orange;
+        transform: rotate(-5deg);
+
+        &:nth-child(even) {
+            transform: rotate(4deg);
+        }
+    }
+}
+
+.add {
+    display: flex;
+    gap: 8px;
+
+    .field {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+// ---------- The round card ----------
+
+.progress {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &__step {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: var(--soft);
+
+        &--done {
+            background: $teal;
+            border-color: $teal;
+            color: $cream;
+        }
+
+        &--now {
+            background: $orange;
+            border-color: $orange;
+            color: $deep;
+        }
+    }
+}
+
+.round {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    &__news {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--team-1);
+    }
+
+    &__rule {
+        font-size: 21px;
+        line-height: 1.35;
+        text-wrap: pretty;
+    }
+}
+
+.scores {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.score {
+    padding: 12px 16px;
+    border-radius: 20px;
+    background: var(--card);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+
+    &__team {
+        font-size: 17px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &--0 &__team {
+        color: var(--team-0);
+    }
+
+    &--1 &__team {
+        color: var(--team-1);
+    }
+
+    &__points {
+        font-size: 30px;
+        font-weight: 700;
+    }
+}
+
+// ---------- The turn ----------
+
+.turn {
+    &__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    &__who {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &__round {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--soft);
+    }
+
+    &__clock {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+
+    &__word {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .link {
+            align-self: center;
+        }
+    }
+
+    &__buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
+
+.clock {
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    &--hurry {
+        color: var(--hurry);
+    }
+}
+
+.slip--word {
+    width: 100%;
+    min-height: 180px;
+    padding: 36px 20px;
+    border-radius: 28px;
+    background: $cream;
+    color: $deep;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slip__word {
+    font-weight: 600;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    &[data-size="l"] {
+        font-size: 50px;
+    }
+
+    &[data-size="m"] {
+        font-size: 40px;
+    }
+
+    &[data-size="s"] {
+        font-size: 30px;
+    }
+}
+
+// ---------- After a turn, and the end ----------
+
+.got {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+
+    li {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--card);
+        font-size: 17px;
+    }
+}
+
+.end__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+
+    th,
+    td {
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    th[scope="row"] {
+        text-align: left;
+        font-weight: 500;
+    }
+
+    tbody tr,
+    tfoot tr {
+        border-top: 1px solid var(--line);
+    }
+
+    tfoot {
+        font-weight: 700;
+
+        th[scope="row"] {
+            font-weight: 700;
+        }
+    }
+}
+
+// ---------- The bowl ----------
+
+.bowl {
+    flex: none;
+    width: 150px;
+    height: auto;
+    overflow: visible;
+
+    &--small {
+        width: 104px;
+    }
+
+    .title & {
+        width: 88px;
+    }
+
+    &__water {
+        fill: $water;
+    }
+
+    &__wave {
+        fill: none;
+        stroke: $foam;
+        stroke-width: 3;
+        animation: wave 3s linear infinite;
+    }
+
+    &__glass {
+        fill: none;
+        stroke: var(--glass);
+        stroke-width: 4;
+        stroke-linejoin: round;
+    }
+}
+
+.fish {
+    fill: $orange;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: swim 7s ease-in-out infinite;
+
+    &__eye {
+        fill: $teal;
+    }
+
+    &--hurry {
+        animation-duration: 2.2s;
+    }
+
+    &--rest {
+        animation: none;
+        transform: rotate(10deg);
+    }
+}
+
+.bubble {
+    fill: none;
+    stroke: #d8f1f2;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rise 1.4s ease-out forwards;
+}
+
+// The fish faces left in the drawing: flipped to swim right, then back.
+@keyframes swim {
+    0% {
+        transform: translate(-24px, 0) scaleX(-1);
+    }
+    22% {
+        transform: translate(0, -3px) scaleX(-1);
+    }
+    46% {
+        transform: translate(24px, 0) scaleX(-1);
+    }
+    50% {
+        transform: translate(24px, 0) scaleX(1);
+    }
+    72% {
+        transform: translate(0, -3px) scaleX(1);
+    }
+    96% {
+        transform: translate(-24px, 0) scaleX(1);
+    }
+    100% {
+        transform: translate(-24px, 0) scaleX(-1);
+    }
+}
+
+@keyframes wave {
+    to {
+        transform: translateX(-44px);
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0);
+        opacity: 0.95;
+    }
+    to {
+        transform: translateY(-42px);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fish,
+    .bowl__wave {
+        animation: none;
+    }
+
+    .bubble {
+        display: none;
+    }
+
+    body {
+        transition: none;
+    }
+}

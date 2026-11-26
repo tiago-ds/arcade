@@ -3,7 +3,7 @@
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
 	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
-	#blink, #tune-in, #frankendoodle. Party games with their own look restyle
+	#blink, #tune-in, #frankendoodle, #goldfish. Party games with their own look restyle
 	the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
@@ -11,7 +11,7 @@
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&family=Fredoka:wght@500;700&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -391,6 +391,40 @@
 				border-radius: 8px;
 				transform: rotate(3deg);
 			}
+			/* ---------- Goldfish: the bowl in teal water ---------- */
+
+			body[data-theme="goldfish"] {
+				background: #0f4c57;
+				color: #fff4e0;
+				font-family: "Fredoka", sans-serif;
+			}
+
+			[data-theme="goldfish"] .card {
+				background: rgba(255, 244, 224, 0.06);
+			}
+
+			[data-theme="goldfish"] h1 {
+				font-family: "Fredoka", sans-serif;
+				font-weight: 700;
+				font-size: 104px;
+				letter-spacing: 0;
+				text-transform: none;
+			}
+
+			[data-theme="goldfish"] p {
+				color: #9fd3d6;
+			}
+
+			[data-theme="goldfish"] .url {
+				color: #fff4e0;
+			}
+
+			.goldfish {
+				position: absolute;
+				inset: 0;
+				width: 400px;
+				height: 400px;
+			}
 		</style>
 	</head>
 	<body>
@@ -509,6 +543,24 @@
 				</svg>
 			</div>
 
+			<div class="art" data-variant="goldfish">
+				<svg class="goldfish" viewBox="-6 -6 144 134" aria-hidden="true">
+					<defs><clipPath id="og-bowl"><path d="M38 8H94V20C116 30 126 50 124 72C121 100 96 118 66 118C36 118 11 100 8 72C6 50 16 30 38 20Z" /></clipPath></defs>
+					<g clip-path="url(#og-bowl)">
+						<rect x="0" y="52" width="132" height="80" fill="#3aa6b0" />
+						<path d="M-6 52q11 -5 22 0t22 0t22 0t22 0t22 0t22 0t22 0" fill="none" stroke="#7fd0d6" stroke-width="3" />
+						<circle cx="40" cy="74" r="2.5" fill="none" stroke="#d8f1f2" stroke-width="1.2" />
+						<circle cx="45" cy="64" r="1.8" fill="none" stroke="#d8f1f2" stroke-width="1.2" />
+						<g transform="translate(-4 -4)">
+							<path d="M56 86c8-9 22-9 28 0c-6 9-20 9-28 0z" fill="#f28c28" />
+							<path d="M84 86l9-7v14z" fill="#f28c28" />
+							<circle cx="62" cy="84" r="2" fill="#0f4c57" />
+						</g>
+					</g>
+					<path d="M38 8H94V20C116 30 126 50 124 72C121 100 96 118 66 118C36 118 11 100 8 72C6 50 16 30 38 20Z" fill="none" stroke="#fff4e0" stroke-width="4" stroke-linejoin="round" />
+				</svg>
+			</div>
+
 			<div class="art" data-variant="blink">
 				<div class="signal">Now</div>
 			</div>
@@ -544,6 +596,11 @@ frankendoodle: {
 				blink: {
 					title: "Blink",
 					line: "A reaction duel for two.\nPress on blue.",
+					url: "tiago-ds.github.io/arcade",
+				},
+				goldfish: {
+					title: "Goldfish",
+					line: "Two teams, one bowl of words, three rounds.",
 					url: "tiago-ds.github.io/arcade",
 				},
 				"hue-know": {

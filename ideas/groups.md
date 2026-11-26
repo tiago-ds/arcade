@@ -25,7 +25,3 @@ Content: the Behind You deck, using the words tagged as drawable.
 ## Shape Up
 Guess a country from its outline, scored by team.
 Content: Natural Earth (public domain) country shapes, simplified to SVG at build time. Natural Earth shows one version of disputed borders; the game should say so.
-
-## Fishbowl (working title)
-A team party game for 4 to 12 on one phone. Everyone secretly types a few names or words into the "bowl", then two teams play three rounds with the same words: describe freely, then one word only, then act it out. Each round gets funnier because everyone remembers the earlier clues. The phone shows the clue giver one word at a time with Got it and Pass, runs a 45-second timer per turn, and keeps the team scores.
-Content: none; the players write the words.

@@ -52,6 +52,10 @@ export const GAMES: Game[] = [
 		en: "Draw a creature one part at a time, each of you seeing only where the last part ends. For 2 to 5.",
 		pt: "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a anterior termina. De 2 a 5.",
 	}),
+	arcade("goldfish", "Goldfish", {
+		en: "Fill the bowl with words, then guess them three times: describe, one word, act it out. Two teams.",
+		pt: "Encham o aquário de palavras e adivinhem três vezes: descrevendo, com uma palavra e com mímica. Dois times.",
+	}),
 	{
 		id: "poke-quiz",
 		name: "Poke Quiz",

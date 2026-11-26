@@ -1,7 +1,7 @@
 /**
  * Renders the link preview images (1200×630) from design/og.html into
  * public/og/, one per variant: arcade.png, daily-chord.png, internal-clock.png,
- * hue-know.png, blink.png, tune-in.png, frankendoodle.png.
+ * hue-know.png, blink.png, tune-in.png, frankendoodle.png, goldfish.png.
  *
  * Needs Chrome (set CHROME if it isn't at the default path):
  *   npm install --no-save puppeteer-core && node design/render-images.mjs
@@ -10,7 +10,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import puppeteer from "puppeteer-core";
 
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
-const VARIANTS = ["arcade", "daily-chord", "internal-clock", "hue-know", "blink", "tune-in", "frankendoodle"];
+const VARIANTS = ["arcade", "daily-chord", "internal-clock", "hue-know", "blink", "tune-in", "frankendoodle", "goldfish"];
 const at = (path) => new URL(`../${path}`, import.meta.url);
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });

@@ -17,6 +17,5 @@ Ideas for the next games, grouped by who plays:
 | [Best Guess](groups.md#best-guess) | 3+ | about 100 questions |
 | [One Line](groups.md#one-line) | 3+ | a word deck (Behind You's) |
 | [Shape Up](groups.md#shape-up) | teams | map data |
-| [Fishbowl](groups.md#fishbowl-working-title) (working title) | 4 to 12, two teams | none |
 | [Dead Stop](solo.md#dead-stop) | 1 | none |
 | [Hand Shapes](solo.md#hand-shapes) | 1 | hand-tracking model |
