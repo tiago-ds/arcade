@@ -17,11 +17,6 @@
 		<link rel="icon" type="image/png" href="./shared/favicon.png" />
 		<link rel="stylesheet" href="./shared/styles/site.css" />
 		<style>
-			.page {
-				gap: 24px;
-				padding-top: 32px;
-			}
-
 			.game-header h1 {
 				grid-column: 2;
 				font-size: 36px;
@@ -126,8 +121,10 @@
 
 			/* Phones keep the list; wider screens lay the games out as tiles,
 			   icon on top, two to a row, then three. */
+			/* main.page outranks site.css's .page, which the build loads after
+			   this block. */
 			@media (min-width: 760px) {
-				.page {
+				main.page {
 					max-width: 1040px;
 					padding-inline: 32px;
 				}
