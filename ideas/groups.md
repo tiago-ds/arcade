@@ -1,24 +1,14 @@
-# Game ideas
+# Groups
+
+Party games for three or more players, or for teams.
 
 ## In between
 A pass-the-phone party game: each player says something that fits between the two previous answers on a scale (like "cold → hot"), and the group votes on whether it fits.
-
-## Dead Stop
-A needle sweeps across a bar and you tap to stop it on an exact target, like 73.0%. Share how far off you were.
-
-## Hand Shapes
-A webcam game: shapes fly toward you and you have to make the matching shape with your hand before they hit. Reuses the hand tracking from the shooting game.
-
-## Quick Draw (working title)
-A reaction duel for two at one screen. After a random wait the screen gives the signal, and the first to press wins the round; pressing early loses it. Best of seven, with reaction times in milliseconds. Each player gets a key at opposite ends of the keyboard (A and L), or a big tap zone on a tablet lying on the table. Only a trackpad will not work, since it cannot take two presses at once.
+Content: a set of scales like "cold → hot".
 
 ## Odd One Out
 A party game for 3 to 10. Each player holds to peek at a word; everyone gets the same word except one, who gets a close cousin ("beach" and "lake"). One-word hints around the table, then a vote. Reuses the peek from Hue Know.
 Content: about 150 hand-written word pairs. No public list makes good pairs.
-
-## Same Word
-Two players count down and say a word at the same time, then try to meet in the middle ("apple" and "moon" lead to "cheese") until they say the same word. The screen keeps the chain and counts the rounds.
-Content: none; the players make the words up.
 
 ## Behind You
 One player stands with their back to the screen while their team acts out or describes the word on it. Got it or pass, on a 60-second timer.
@@ -35,3 +25,7 @@ Content: the Behind You deck, using the words tagged as drawable.
 ## Shape Up
 Guess a country from its outline, scored by team.
 Content: Natural Earth (public domain) country shapes, simplified to SVG at build time. Natural Earth shows one version of disputed borders; the game should say so.
+
+## Fishbowl (working title)
+A team party game for 4 to 12 on one phone. Everyone secretly types a few names or words into the "bowl", then two teams play three rounds with the same words: describe freely, then one word only, then act it out. Each round gets funnier because everyone remembers the earlier clues. The phone shows the clue giver one word at a time with Got it and Pass, runs a 45-second timer per turn, and keeps the team scores.
+Content: none; the players write the words.
