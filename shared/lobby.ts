@@ -6,8 +6,8 @@ import { lang, langSwitch, onLangChange, translatePage } from "./i18n";
 import "./styles/lang.css";
 
 const LOBBY = {
-	en: { older: "Older games", olderNote: "Made before the arcade, in their own style." },
-	pt: { older: "Jogos antigos", olderNote: "Feitos antes do arcade, cada um no seu estilo." },
+	en: { older: "Older games", olderNote: "Made before the arcade, in their own style.", comingSoon: "Coming soon!" },
+	pt: { older: "Jogos antigos", olderNote: "Feitos antes do arcade, cada um no seu estilo.", comingSoon: "Em breve!" },
 };
 
 const strings = (key: string): string =>

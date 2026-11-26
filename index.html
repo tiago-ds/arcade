@@ -94,8 +94,38 @@
 				font-size: 19px;
 			}
 
+			/* "Coming soon" tiles fill the grid's last row; the list hides them. */
+			.soon {
+				display: none;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 14px;
+				padding: 18px;
+				border: 2px dashed rgba(61, 24, 96, 0.35);
+				border-radius: 24px;
+			}
+
+			.soon__icon {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 80px;
+				height: 80px;
+				border: 2px dashed rgba(61, 24, 96, 0.35);
+				border-radius: 20px;
+				font-family: var(--font-title);
+				font-size: 36px;
+				font-weight: 700;
+				color: rgba(61, 24, 96, 0.5);
+			}
+
+			.soon strong {
+				font-size: 19px;
+				color: var(--ink-soft);
+			}
+
 			/* Phones keep the list; wider screens lay the games out as tiles,
-			   icon on top, two or three to a row. */
+			   icon on top, two to a row, then three. */
 			@media (min-width: 760px) {
 				.page {
 					max-width: 1040px;
@@ -103,10 +133,30 @@
 				}
 
 				.games {
-					grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+					grid-template-columns: repeat(2, minmax(0, 1fr));
 					gap: 16px;
 				}
 
+				.soon--2 {
+					display: flex;
+				}
+			}
+
+			@media (min-width: 940px) {
+				.games {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+
+				.soon--2 {
+					display: none;
+				}
+
+				.soon--3 {
+					display: flex;
+				}
+			}
+
+			@media (min-width: 760px) {
 				.game {
 					height: 100%;
 					flex-direction: column;

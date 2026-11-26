@@ -28,6 +28,22 @@ const card = (game: Game) => `<li>
 
 const cards = (group: GameGroup) => GAMES.filter((game) => game.group === group).map(card).join("\n");
 
+// "Coming soon" tiles that fill the last row of the grid on wider screens:
+// enough for rows of three, and the first ones also for rows of two (the
+// classes say which; see index.html). Phones, with the list, show none.
+const comingSoon = () => {
+	const count = GAMES.filter((game) => game.group === "arcade").length;
+	const forThree = (3 - (count % 3)) % 3;
+	const forTwo = (2 - (count % 2)) % 2;
+	return Array.from({ length: Math.max(forThree, forTwo) }, (_, i) => {
+		const classes = ["soon", i < forThree && "soon--3", i < forTwo && "soon--2"].filter(Boolean).join(" ");
+		return `<li class="${classes}" aria-hidden="true">
+	<span class="soon__icon">?</span>
+	<strong class="title" data-i18n="comingSoon">Coming soon!</strong>
+</li>`;
+	}).join("\n");
+};
+
 // The list with absolute addresses, for sites other than the lobby.
 const gamesJson = (site: string) =>
 	JSON.stringify(
@@ -49,7 +65,7 @@ const gameList = (): Plugin => ({
 		handler: (html, ctx) =>
 			ctx.path === "/index.html"
 				? html
-						.replace("<!-- games:arcade -->", cards("arcade"))
+						.replace("<!-- games:arcade -->", `${cards("arcade")}\n${comingSoon()}`)
 						.replace("<!-- games:older -->", cards("older"))
 				: html,
 	},
