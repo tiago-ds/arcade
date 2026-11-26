@@ -93,6 +93,37 @@
 				display: block;
 				font-size: 19px;
 			}
+
+			/* Phones keep the list; wider screens lay the games out as tiles,
+			   icon on top, two or three to a row. */
+			@media (min-width: 760px) {
+				.page {
+					max-width: 1040px;
+					padding-inline: 32px;
+				}
+
+				.games {
+					grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+					gap: 16px;
+				}
+
+				.game {
+					height: 100%;
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 14px;
+					padding: 20px;
+				}
+
+				.game img {
+					width: 80px;
+					height: 80px;
+				}
+
+				.older {
+					margin-top: 24px;
+				}
+			}
 		</style>
 	</head>
 	<body>
