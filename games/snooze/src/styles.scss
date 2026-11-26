@@ -412,6 +412,33 @@ button:disabled {
     filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
 }
 
+// Hiding: drag on touch without scrolling the page.
+.grid--hide {
+    touch-action: none;
+    user-select: none;
+
+    .sq {
+        cursor: pointer;
+    }
+}
+
+// Squares the picked creature can't use: the others and around them.
+.sq--nogo {
+    background: repeating-linear-gradient(45deg, rgba(169, 179, 224, 0.16) 0 3px, transparent 3px 8px);
+}
+
+.is-lifted {
+    opacity: 0.3;
+}
+
+.ghost {
+    opacity: 0.8;
+
+    &--no {
+        opacity: 0.55;
+    }
+}
+
 .is-waking .creature {
     transform-box: fill-box;
     transform-origin: center bottom;
