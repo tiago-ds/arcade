@@ -12,7 +12,7 @@ Ideas for the next games, grouped by who plays:
 | [Squiggle](two-players.md#squiggle) | 2 | none |
 | [Know Me](two-players.md#know-me) | 2 | none |
 | [Sea Battle](two-players.md#sea-battle-working-title) (working title) | 2, or 1 against the computer | none |
-| [Who Is It](two-players.md#who-is-it-working-title) (working title) | 2 | drawn face parts (from a designer), names |
+| [Who Is It](who-is-it/README.md) (working title) | 2 | drawn face parts (from a designer), names |
 | [In between](groups.md#in-between) | 3+ | a set of scales |
 | [Odd One Out](groups.md#odd-one-out) | 3 to 10 | about 150 word pairs |
 | [Behind You](groups.md#behind-you) | teams | a word deck |

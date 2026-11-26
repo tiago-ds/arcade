@@ -19,5 +19,5 @@ A Battleship-style game for two on one device, or one against the computer. Each
 Content: none.
 
 ## Who Is It (working title)
-A Guess Who-style game for two at one screen. One player draws (or picks) a secret character from a board of about 24, each with a predefined name; the other asks yes/no questions out loud and taps characters to close them, and the screen counts the questions. Swap roles; fewer questions wins. The faces are mixed from parts drawn by a designer (face shapes, hair, accessories, clothes, recoloured skin, hair and clothes colours), so every board is new. Our own name and look; Guess Who (Cara a Cara in Brazil) is a trademark.
-Content: a set of drawn parts from a designer, and a list of names.
+A Guess Who-style game for two at one screen. One player has a secret character from a board of about 24; the other asks yes/no questions out loud, taps faces to close them, and the screen counts the questions. Swap roles; fewer questions wins. Faces are mixed from drawn parts, so every board is new. Our own name and look; Guess Who (Cara a Cara in Brazil) is a trademark.
+Content: a set of drawn parts from a designer, and a list of names. Plan, designer brief and names: [who-is-it/](who-is-it/README.md).
