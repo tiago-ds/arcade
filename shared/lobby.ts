@@ -1,28 +1,21 @@
-// The lobby: translates the game cards and holds the language switch.
+// The lobby: translates the game cards and holds the language switch. The
+// cards themselves are written into the page at build time, from games.ts.
 
-import { defineStrings, langSwitch, onLangChange, translatePage } from "./i18n";
+import { GAMES } from "./games";
+import { lang, langSwitch, onLangChange, translatePage } from "./i18n";
 import "./styles/lang.css";
 
-const t = defineStrings({
-	en: {
-		dailyChord: "Hear a chord, name it in six tries.",
-		internalClock: "Hold for the exact time. No timer, one try a day.",
-		tuneIn: "Write a theme, give a clue, and find the spot on the dial. Two teams, or one.",
-		hueKnow: "Clue a paint chip in one word, then two. A colour game for two.",
-		blink: "A reaction duel for two: press when it turns blue, not before.",
-		frankendoodle: "Draw a creature one part at a time, each of you seeing only where the last part ends. For 2 to 5.",
-	},
-	pt: {
-		dailyChord: "Ouça um acorde e descubra qual é em seis tentativas.",
-		internalClock: "Segure pelo tempo exato. Sem cronômetro, uma tentativa por dia.",
-		tuneIn: "Escreva um tema, dê uma dica e encontre o ponto certo. Dois times, ou um.",
-		hueKnow: "Dê dicas de uma cor em uma palavra, depois em duas. Um jogo de cores para dois.",
-		blink: "Um duelo de reflexo para dois: aperte quando ficar azul, não antes.",
-		frankendoodle: "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a anterior termina. De 2 a 5.",
-	},
-});
+const LOBBY = {
+	en: { older: "Older games", olderNote: "Made before the arcade, in their own style." },
+	pt: { older: "Jogos antigos", olderNote: "Feitos antes do arcade, cada um no seu estilo." },
+};
 
-const translate = () => translatePage((key) => t(key as Parameters<typeof t>[0]));
+const strings = (key: string): string =>
+	GAMES.find((game) => game.id === key)?.description[lang()] ??
+	LOBBY[lang()][key as keyof (typeof LOBBY)["en"]] ??
+	key;
+
+const translate = () => translatePage(strings);
 
 document.getElementById("lobby-header")?.append(langSwitch());
 onLangChange(translate);
