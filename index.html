@@ -65,7 +65,11 @@
 
 			.lobby-header .lang-switch {
 				--lang-ink: var(--ink);
-				--lang-on: var(--bg);
+				--lang-on: var(--ink);
+			}
+
+			.lobby-header .lang-switch button[aria-pressed="true"] {
+				background: var(--accent);
 			}
 
 			.older {

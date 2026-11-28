@@ -6,10 +6,13 @@
 
 :root {
 	--bg: #bb99cd;
-	--card: rgba(158, 244, 230, 0.26);
+	--card: #f3edf8;
 	--ink: #3d1860;
-	--ink-soft: #4a1f63;
+	--ink-soft: #5a2d78;
 	--light: #f6eefb;
+	/* A light take on the game icons' amber (#e9b949). For fills behind
+	   --ink text only: never for focus, which stays --ink. */
+	--accent: #fce7a6;
 
 	--font-title: "Reem Kufi Fun", sans-serif;
 	--font-body: "Tajawal", sans-serif;
