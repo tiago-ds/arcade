@@ -63,7 +63,7 @@ export const GAMES: Game[] = [
 	{
 		id: "poke-quiz",
 		name: "Poke Quiz",
-		url: "https://tiago-ds.github.io/poke-quiz-ui/",
+		url: "https://tiago-campelo.dev/poke-quiz-ui/",
 		group: "older",
 		icon: "icons/poke-quiz.svg",
 		description: {
@@ -75,7 +75,7 @@ export const GAMES: Game[] = [
 	{
 		id: "tic-tac-toe",
 		name: "Tic-tac-toe",
-		url: "https://tiago-ds.github.io/tic-tac-toe/",
+		url: "https://tiago-campelo.dev/tic-tac-toe/",
 		group: "older",
 		icon: "icons/tic-tac-toe.svg",
 		description: {

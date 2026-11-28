@@ -3,7 +3,8 @@
 	   still read apart without colour vision. */
 	--hit: var(--ink);
 	--near: #e9b949;
-	--key-white: var(--light);
+	/* White, not --light: --light is almost the card's colour. */
+	--key-white: #fff;
 	--key-black: var(--ink);
 	--key-miss: #d9c8e3;
 	--key-miss-black: #8a6f99;
@@ -135,6 +136,8 @@
 	flex: 1;
 	border-radius: 0 0 10px 10px;
 	background: var(--key-white);
+	/* An edge, so the keys stand apart from the card behind them. */
+	box-shadow: inset 0 0 0 1.5px rgb(61 24 96 / 0.22);
 	color: var(--ink);
 }
 
@@ -321,11 +324,6 @@
 .lang-row {
 	display: flex;
 	justify-content: flex-end;
-}
-
-.lang-row .lang-switch {
-	--lang-ink: var(--ink);
-	--lang-on: var(--bg);
 }
 
 /* Column names over the board, so "same place" can be seen. */

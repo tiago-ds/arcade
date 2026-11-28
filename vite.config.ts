@@ -11,7 +11,7 @@ const games = Object.fromEntries(
 	]),
 );
 
-const SITE = "https://tiago-ds.github.io/arcade/";
+const SITE = "https://tiago-campelo.dev/arcade/";
 
 const escape = (text: string) =>
 	text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

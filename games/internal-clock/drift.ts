@@ -10,7 +10,8 @@
  */
 
 // Site palette plus the amber used for feedback elsewhere in the arcade.
-const COLORS = ["#3d1860", "#e9b949", "#f6eefb", "#643579", "#e9b949", "#f6eefb"];
+// No --light (#f6eefb): it vanishes on the card (#f3edf8).
+const COLORS = ["#3d1860", "#e9b949", "#bb99cd", "#643579", "#e9b949", "#bb99cd"];
 const COUNT = 26;
 const IDLE_ALPHA = 0.55;
 const HOLD_ALPHA = 0.9;

@@ -27,7 +27,7 @@ npm run build      # static site in dist/
 
 - `index.html`: the lobby that lists the games.
 - `games/<name>/`: one folder per game, each with its own `index.html`. The build picks up every folder in `games/` automatically.
-- `shared/`: what the games have in common: `styles/site.css` (the look of tiago-ds.github.io, which each game builds on and can override), the synth from hand-piano, daily seeding and safe localStorage.
+- `shared/`: what the games have in common: `styles/site.css` (the look of tiago-campelo.dev, which each game builds on and can override), the synth from hand-piano, daily seeding and safe localStorage.
 
 ## Adding a game
 
@@ -54,7 +54,7 @@ overrides it for the whole arcade.
 ## Deploying
 
 Pushing to `main` builds the site and publishes it to GitHub Pages at
-https://tiago-ds.github.io/arcade/ (see `.github/workflows/deploy.yml`).
+https://tiago-campelo.dev/arcade/ (see `.github/workflows/deploy.yml`).
 
 ## Link previews
 

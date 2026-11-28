@@ -75,7 +75,7 @@ export const t = defineStrings({
         another: "Another one",
         changePlayers: "Change players",
         creature: "A creature",
-        footer: "Frankendoodle · tiago-ds.github.io/arcade",
+        footer: "Frankendoodle · tiago-campelo.dev/arcade",
     },
     pt: {
         tagline: "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a parte anterior termina.",
@@ -126,6 +126,6 @@ export const t = defineStrings({
         another: "Outra",
         changePlayers: "Mudar os jogadores",
         creature: "Uma criatura",
-        footer: "Frankendoodle · tiago-ds.github.io/arcade",
+        footer: "Frankendoodle · tiago-campelo.dev/arcade",
     },
 });
