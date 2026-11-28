@@ -67,6 +67,20 @@ button:disabled {
 	display: none !important;
 }
 
+/* The EN | PT switch (lang.css) on the pages in the site's style: the chosen
+   language on --accent. "body" outranks lang.css's defaults whichever loads
+   first. */
+body .lang-switch {
+	--lang-ink: var(--ink);
+	--lang-on: var(--ink);
+	--lang-fill: var(--accent);
+}
+
+/* Tajawal sits high in its line box: this lowers the capitals to the middle. */
+body .lang-switch button {
+	padding-top: 4px;
+}
+
 /* ---------- layout ---------- */
 
 .page {

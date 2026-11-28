@@ -1,5 +1,6 @@
 /* The EN | PT switch. Games place it and set its colour with
-   --lang-ink (text and border) and --lang-on (text on the chosen language). */
+   --lang-ink (text and border), --lang-on (text on the chosen language) and,
+   optionally, --lang-fill (behind the chosen language; --lang-ink if unset). */
 
 .lang-switch {
 	--lang-ink: currentColor;
@@ -25,7 +26,7 @@
 }
 
 .lang-switch button[aria-pressed="true"] {
-	background: var(--lang-ink);
+	background: var(--lang-fill, var(--lang-ink));
 	color: var(--lang-on);
 }
 
