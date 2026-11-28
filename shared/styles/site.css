@@ -76,9 +76,33 @@ body .lang-switch {
 	--lang-fill: var(--accent);
 }
 
-/* Tajawal sits high in its line box: this lowers the capitals to the middle. */
+/* The pill stays 35px tall to sit with the headers, but each option takes
+   taps 44px tall: an invisible ::before reaches 6px past the pill above and
+   below. lang.css clips the pill with overflow: hidden, which would clip
+   that area too, so the ends are rounded on the buttons instead. */
+body .lang-switch {
+	overflow: visible;
+}
+
 body .lang-switch button {
+	position: relative;
+	/* Tajawal sits high in its line box: this lowers the capitals to the
+	   middle. */
 	padding-top: 4px;
+}
+
+body .lang-switch button::before {
+	content: "";
+	position: absolute;
+	inset: -6px 0;
+}
+
+body .lang-switch button:first-child {
+	border-radius: 999px 0 0 999px;
+}
+
+body .lang-switch button:last-child {
+	border-radius: 0 999px 999px 0;
 }
 
 /* ---------- layout ---------- */
