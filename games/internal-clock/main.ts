@@ -98,17 +98,38 @@ hold.addEventListener("pointerup", (e) => finish(e.timeStamp));
 hold.addEventListener("pointercancel", () => abandon(t("touchInterrupted")));
 hold.addEventListener("contextmenu", (e) => e.preventDefault());
 
-hold.addEventListener("keydown", (e) => {
-	if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+// Space holds from anywhere on the page, so nobody has to focus the button
+// first. It's left alone while another control has focus (the help or share
+// buttons, the language switch) or the help dialog is open, so space keeps
+// pressing those. Enter only holds when the button itself has focus.
+
+/** Whether this key press should drive the hold rather than its target. */
+function holdsWith(e: KeyboardEvent): boolean {
+	if (e.key === "Enter") return e.target === hold;
+	if (e.key !== " ") return false;
+	if (e.target === hold) return true;
+	if (help.open || $("play").hidden) return false;
+	const target = e.target as Element | null;
+	return !target?.closest(
+		"a, button, input, select, textarea, summary, [contenteditable], [tabindex]",
+	);
+}
+
+document.addEventListener("keydown", (e) => {
+	if (pressedAt !== null && (e.key === " " || e.key === "Enter")) {
+		// Auto-repeat while holding: keep it from scrolling the page.
 		e.preventDefault();
-		start(e.timeStamp);
+		return;
 	}
+	if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+	if (!holdsWith(e)) return;
+	e.preventDefault();
+	start(e.timeStamp);
 });
-hold.addEventListener("keyup", (e) => {
-	if (e.key === " " || e.key === "Enter") {
-		e.preventDefault();
-		finish(e.timeStamp);
-	}
+document.addEventListener("keyup", (e) => {
+	if (pressedAt === null || (e.key !== " " && e.key !== "Enter")) return;
+	e.preventDefault();
+	finish(e.timeStamp);
 });
 hold.addEventListener("blur", () => abandon(t("lostFocus")));
 document.addEventListener("visibilitychange", () => {
@@ -186,6 +207,12 @@ $("share").addEventListener("click", async () => {
 const help = $<HTMLDialogElement>("help");
 $("help-open").addEventListener("click", () => help.showModal());
 $("help-close").addEventListener("click", () => help.close());
+// Closing the dialog hands focus back to whatever opened it (the Play
+// button, or the help button), where space would press that again. Put it
+// on the hold button instead, so space goes straight to the game.
+help.addEventListener("close", () => {
+	if (!$("play").hidden) hold.focus();
+});
 if (!saved) help.showModal();
 
 const translate = () => translatePage((key) => t(key as Parameters<typeof t>[0]));

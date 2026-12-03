@@ -12,7 +12,7 @@ export const t = defineStrings({
 		share: "Share result",
 		helpHold: "Press and hold the button for exactly the time shown, then let go. There is no timer, so count however you like.",
 		helpOnce: "You get one try a day, and everyone gets the same target. A quick tap doesn't count, and neither does a hold you leave the page during.",
-		helpSpace: "You can also hold the space bar while the button is focused.",
+		helpSpace: "You can also hold the space bar instead.",
 		play: "Play",
 		// Set from the code.
 		holding: "Holding",
@@ -43,7 +43,7 @@ export const t = defineStrings({
 		share: "Compartilhar resultado",
 		helpHold: "Aperte e segure o botão pelo tempo exato mostrado, depois solte. Não há cronômetro, então conte como quiser.",
 		helpOnce: "Você tem uma tentativa por dia, e todo mundo tem o mesmo alvo. Um toque rápido não conta, nem segurar enquanto sai da página.",
-		helpSpace: "Você também pode segurar a barra de espaço com o botão em foco.",
+		helpSpace: "Você também pode segurar a barra de espaço.",
 		play: "Jogar",
 		holding: "Segurando",
 		tooShort: "Curto demais para contar. Segure, não toque.",
