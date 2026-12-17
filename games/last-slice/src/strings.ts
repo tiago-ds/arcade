@@ -1,0 +1,136 @@
+import { defineStrings, plural } from "../../../shared/i18n";
+
+// Who a sentence is about: an ant by its colour, you, or the computer.
+// Portuguese words them differently ("da Vermelha", "do computador", "sua").
+export type Who = { kind: "ant"; name: string } | { kind: "you" } | { kind: "computer" };
+
+export const t = defineStrings({
+	en: {
+		tagline: "One slice of pizza is left. Get there first, or block the other ant's way.",
+		modes: "Who's playing",
+		two: "Two players",
+		twoHint: "On one device, one turn each",
+		computer: "Against the computer",
+		computerHint: "You start the first round",
+		four: "Four players",
+		fourHint: "An ant in each corner",
+		rules: "Each turn, walk one tile or lay a stick. Walk onto an ant to jump over it. One round per player, and each starts one.",
+		play: "Play",
+
+		red: "Red",
+		black: "Black",
+		blue: "Blue",
+		purple: "Purple",
+		you: "You",
+		theComputer: "The computer",
+
+		round: (n: number, of: number) => `Round ${n} of ${of}`,
+		turnOf: (who: Who) => (who.kind === "you" ? "Your turn" : who.kind === "computer" ? "The computer's turn" : `${who.name}'s turn`),
+		waiting: "Waiting",
+		thinking: "Thinking…",
+		sticks: (n: number) => `${n} ${plural(n, { one: "stick", other: "sticks" })}`,
+		score: (n: number) => `${n} ${plural(n, { one: "round", other: "rounds" })} won`,
+
+		walk: "Walk",
+		stick: "Stick",
+		cancel: "Cancel",
+		rotate: "Turn",
+		place: "Lay it",
+		pass: "Pass",
+		walkHint: "Tap a circle to walk.",
+		stickHint: "Tap between the tiles to lay a stick there.",
+		noSticks: "No sticks left. Walk instead.",
+		boxedIn: "Nowhere to walk this turn.",
+		pathOf: (who: Who, from: number, to: number) =>
+			`${who.kind === "you" ? "Your" : who.kind === "computer" ? "The computer's" : `${who.name}'s`} way: ${from} → ${to} steps`,
+		nothingChanges: "That stick changes nobody's way.",
+		taken: "There's a stick there already.",
+		crosses: "It would cross another stick.",
+		blocks: "It would shut an ant out of the slice. Every ant needs a way through.",
+		laidStick: (who: Who) => (who.kind === "you" ? "You laid a stick." : who.kind === "computer" ? "The computer laid a stick." : `${who.name} laid a stick.`),
+		passed: (who: Who) => (who.kind === "you" ? "You had nowhere to go." : who.kind === "computer" ? "The computer had nowhere to go." : `${who.name} had nowhere to go.`),
+
+		board: "The picnic cloth",
+		tile: (label: string) => `Walk to ${label}`,
+		corner: (label: string) => `Lay a stick at corner ${label}`,
+		antAt: (name: string, label: string) => `${name} ant at ${label}`,
+
+		sliceTo: (who: Who) => (who.kind === "you" ? "The slice is yours!" : who.kind === "computer" ? "The computer got the slice" : `The slice goes to ${who.name}!`),
+		stepsAway: (who: Who, n: number) =>
+			`${who.kind === "you" ? "You were" : who.kind === "computer" ? "The computer was" : `${who.name} was`} ${n} ${plural(n, { one: "step", other: "steps" })} away.`,
+		nextStarts: (who: Who) => (who.kind === "you" ? "You start the next round." : who.kind === "computer" ? "The computer starts the next round." : `${who.name} starts the next round.`),
+		nextRound: "Next round",
+
+		matchTo: (who: Who) => (who.kind === "you" ? "You won the match!" : who.kind === "computer" ? "The computer won the match" : `${who.name} wins the match!`),
+		draw: "It's a draw!",
+		byTurns: (n: number) => `Level on rounds, so the fewest turns in the rounds won decides: ${n}.`,
+		drawNote: "Level on rounds, and on turns too.",
+		rematch: "Rematch",
+		changePlayers: "Change players",
+		quit: "End this game",
+	},
+	pt: {
+		tagline: "Sobrou uma fatia de pizza. Chegue antes, ou feche o caminho da outra formiga.",
+		modes: "Quem joga",
+		two: "Duas pessoas",
+		twoHint: "No mesmo aparelho, um turno de cada",
+		computer: "Contra o computador",
+		computerHint: "Você começa a primeira rodada",
+		four: "Quatro pessoas",
+		fourHint: "Uma formiga em cada canto",
+		rules: "A cada turno, ande um quadrado ou coloque um palito. Ao andar para cima de uma formiga, você pula por cima dela. Uma rodada por jogador, e cada um começa uma.",
+		play: "Jogar",
+
+		red: "Vermelha",
+		black: "Preta",
+		blue: "Azul",
+		purple: "Roxa",
+		you: "Você",
+		theComputer: "O computador",
+
+		round: (n: number, of: number) => `Rodada ${n} de ${of}`,
+		turnOf: (who: Who) => (who.kind === "you" ? "Sua vez" : who.kind === "computer" ? "Vez do computador" : `Vez da ${who.name}`),
+		waiting: "Esperando",
+		thinking: "Pensando…",
+		sticks: (n: number) => `${n} ${plural(n, { one: "palito", other: "palitos" })}`,
+		score: (n: number) => `${n} ${plural(n, { one: "rodada ganha", other: "rodadas ganhas" })}`,
+
+		walk: "Andar",
+		stick: "Palito",
+		cancel: "Cancelar",
+		rotate: "Girar",
+		place: "Colocar",
+		pass: "Passar",
+		walkHint: "Toque num círculo para andar.",
+		stickHint: "Toque entre os quadrados para colocar um palito ali.",
+		noSticks: "Acabaram os palitos. Ande.",
+		boxedIn: "Não há para onde andar neste turno.",
+		pathOf: (who: Who, from: number, to: number) =>
+			`${who.kind === "you" ? "Seu caminho" : who.kind === "computer" ? "Caminho do computador" : `Caminho da ${who.name}`}: de ${from} para ${to} passos`,
+		nothingChanges: "Esse palito não muda o caminho de ninguém.",
+		taken: "Já tem um palito aí.",
+		crosses: "Ele cruzaria outro palito.",
+		blocks: "Ele fecharia o caminho de uma formiga até a fatia. Toda formiga precisa de uma passagem.",
+		laidStick: (who: Who) => (who.kind === "you" ? "Você colocou um palito." : who.kind === "computer" ? "O computador colocou um palito." : `A ${who.name} colocou um palito.`),
+		passed: (who: Who) => (who.kind === "you" ? "Você não tinha para onde ir." : who.kind === "computer" ? "O computador não tinha para onde ir." : `A ${who.name} não tinha para onde ir.`),
+
+		board: "A toalha de piquenique",
+		tile: (label: string) => `Andar para ${label}`,
+		corner: (label: string) => `Colocar um palito no canto ${label}`,
+		antAt: (name: string, label: string) => `Formiga ${name.toLowerCase()} em ${label}`,
+
+		sliceTo: (who: Who) => (who.kind === "you" ? "A fatia é sua!" : who.kind === "computer" ? "A fatia é do computador" : `A fatia é da ${who.name}!`),
+		stepsAway: (who: Who, n: number) =>
+			`Faltavam ${n} ${plural(n, { one: "passo", other: "passos" })} ${who.kind === "you" ? "para você" : who.kind === "computer" ? "para o computador" : `para a ${who.name}`}.`,
+		nextStarts: (who: Who) => (who.kind === "you" ? "Você começa a próxima rodada." : who.kind === "computer" ? "O computador começa a próxima rodada." : `A ${who.name} começa a próxima rodada.`),
+		nextRound: "Próxima rodada",
+
+		matchTo: (who: Who) => (who.kind === "you" ? "Você ganhou a partida!" : who.kind === "computer" ? "O computador ganhou a partida" : `A ${who.name} ganhou a partida!`),
+		draw: "Empate!",
+		byTurns: (n: number) => `Empate em rodadas, então decide quem precisou de menos turnos nas rodadas que ganhou: ${n}.`,
+		drawNote: "Empate em rodadas e em turnos também.",
+		rematch: "Revanche",
+		changePlayers: "Mudar quem joga",
+		quit: "Encerrar este jogo",
+	},
+});

@@ -1,0 +1,788 @@
+// Last Slice: a red and white picnic cloth on the grass. The ants are
+// painted pawns, the walls are popsicle sticks, and the slice sits on a
+// plate in the middle.
+
+$grass: #a3d17c;
+$grass-dot: rgba(255, 255, 255, 0.25);
+$ink: #173314;
+$soft: #2f5428;
+$paper: #ffffff;
+$deep: #1f4a1c;
+$deep-shadow: #0f2a0d;
+$cloth: #fffaf3;
+$check: rgba(226, 92, 74, 0.42);
+$wood: #ecc68c;
+$wood-edge: #b9874a;
+$wrong: #b3261e;
+$font: "Grandstander", system-ui, sans-serif;
+
+$red: #d23a22;
+$black: #2e2724;
+$blue: #2f6fd0;
+$purple: #7c4bb0;
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: radial-gradient(circle at 20% 10%, $grass-dot 0 2px, transparent 3px) 0 0 / 23px 19px, $grass;
+	color: $ink;
+	font-family: $font;
+	-webkit-tap-highlight-color: transparent;
+}
+
+p,
+h1,
+h2,
+ul,
+fieldset {
+	margin: 0;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: default;
+}
+
+:focus-visible {
+	outline: 3px solid $ink;
+	outline-offset: 2px;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.back {
+	position: absolute;
+	top: 12px;
+	left: 16px;
+	color: $ink;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.lang-switch {
+	position: absolute;
+	top: 8px;
+	right: 16px;
+	--lang-ink: #{$ink};
+	--lang-on: #{$paper};
+	font-family: $font;
+}
+
+// ---------- Layout and type ----------
+
+.screen {
+	width: 100%;
+	max-width: 480px;
+	min-height: 100vh;
+	min-height: 100dvh;
+	margin: 0 auto;
+	padding: 48px 12px max(20px, env(safe-area-inset-bottom));
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	&--setup {
+		align-items: center;
+		text-align: center;
+		gap: 14px;
+	}
+
+	&--end {
+		align-items: center;
+		text-align: center;
+		gap: 16px;
+	}
+}
+
+.head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	padding: 0 4px;
+
+	&__title {
+		font-size: 28px;
+		font-weight: 800;
+		line-height: 1;
+	}
+
+	&__round {
+		font-size: 15px;
+		font-weight: 700;
+	}
+}
+
+.wordmark {
+	font-size: 54px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.lead {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+
+.big {
+	font-size: 36px;
+	font-weight: 800;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+// ---------- Buttons ----------
+
+.btn {
+	min-height: 54px;
+	padding: 0 16px;
+	border-radius: 18px;
+	font-size: 18px;
+	font-weight: 800;
+
+	&--main {
+		border: 3px solid $deep;
+		background: $deep;
+		color: $paper;
+		box-shadow: 0 4px 0 $deep-shadow;
+	}
+
+	&--plain {
+		border: 3px solid $deep;
+		background: $paper;
+		color: $ink;
+		box-shadow: 0 4px 0 rgba(23, 51, 20, 0.3);
+	}
+
+	&:disabled {
+		opacity: 0.45;
+		box-shadow: none;
+	}
+
+	&:not(:disabled):active {
+		transform: translateY(3px);
+		box-shadow: 0 1px 0 rgba(23, 51, 20, 0.3);
+	}
+
+	&--wide {
+		width: 100%;
+		max-width: 420px;
+	}
+}
+
+.tools {
+	display: flex;
+	gap: 10px;
+	width: 100%;
+	padding-bottom: 4px;
+
+	.btn {
+		flex: 1;
+	}
+}
+
+.link {
+	min-height: 44px;
+	padding: 0 10px;
+	border: 0;
+	background: none;
+	color: $soft;
+	font-size: 16px;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px 16px;
+}
+
+// ---------- Pieces ----------
+
+.pawn {
+	display: inline-block;
+	flex: none;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	&--panel {
+		width: 42px;
+		height: 42px;
+		filter: drop-shadow(0 2px 1px rgba(40, 10, 0, 0.3));
+	}
+
+	&--icon {
+		width: 34px;
+		height: 34px;
+	}
+
+	&--tiny {
+		width: 24px;
+		height: 24px;
+	}
+
+	&--score {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+.plate {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: $paper;
+	box-shadow: 0 4px 0 rgba(23, 51, 20, 0.25), inset 0 0 0 5px #ece6db;
+
+	svg {
+		width: 72%;
+		height: 72%;
+	}
+}
+
+// ---------- The board ----------
+
+.board {
+	width: min(100%, 440px);
+	align-self: center;
+	padding: 2.6%;
+	border-radius: 10px;
+	background: $cloth;
+	box-shadow: 0 6px 0 rgba(23, 51, 20, 0.25), inset 0 0 0 2px #f1b3a7;
+
+	&__field {
+		position: relative;
+		aspect-ratio: 1;
+		// Gingham: stripes across and down, two tiles to a repeat; where
+		// they cross, the colour doubles up.
+		background:
+			repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+			linear-gradient(90deg, $check 50%, transparent 0) 0 0 / calc(200% / 9) 100%,
+			linear-gradient($check 50%, transparent 0) 0 0 / 100% calc(200% / 9),
+			$cloth;
+	}
+
+	.plate--board {
+		position: absolute;
+		z-index: 1;
+		left: calc(100% * 3.95 / 9);
+		top: calc(100% * 3.95 / 9);
+		width: calc(100% * 1.1 / 9);
+		height: calc(100% * 1.1 / 9);
+		box-shadow: 0 2px 0 rgba(40, 10, 0, 0.25), inset 0 0 0 3px #e8e2d8;
+
+		svg {
+			width: 76%;
+			height: 76%;
+		}
+	}
+}
+
+.stick {
+	position: absolute;
+	z-index: 2;
+	border: 1.5px solid $wood-edge;
+	border-radius: 999px;
+	box-shadow: 0 2px 0 rgba(80, 30, 10, 0.3);
+	pointer-events: none;
+
+	&--h {
+		height: 3.2%;
+		transform: translateY(-50%);
+		background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(150, 100, 40, 0.2) 9px 10px), $wood;
+	}
+
+	&--v {
+		width: 3.2%;
+		transform: translateX(-50%);
+		background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(150, 100, 40, 0.2) 9px 10px), $wood;
+	}
+
+	&--ghost {
+		z-index: 4;
+		opacity: 0.85;
+		outline: 3px dashed $ink;
+		outline-offset: 3px;
+	}
+
+	&--ghost.is-wrong {
+		filter: grayscale(1);
+		opacity: 0.6;
+		outline-color: $wrong;
+	}
+}
+
+.pawn--board {
+	position: absolute;
+	z-index: 3;
+	filter: drop-shadow(0 2px 1px rgba(40, 10, 0, 0.35));
+	pointer-events: none;
+
+	// The pawn fills its tile; the antennae may reach past it.
+	svg {
+		position: relative;
+		scale: 0.95;
+		translate: 0 -4%;
+	}
+
+	// The ant whose turn it is stands in a soft spot of light.
+	&.is-turn::before {
+		content: "";
+		position: absolute;
+		left: -4%;
+		right: -4%;
+		bottom: -8%;
+		height: 42%;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55) 60%, rgba(255, 255, 255, 0));
+	}
+}
+
+.target {
+	position: absolute;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+
+	&__ring {
+		width: 78%;
+		height: 78%;
+		border: 3px dashed currentColor;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.85);
+	}
+
+	&:hover .target__ring {
+		background: $paper;
+		border-style: solid;
+	}
+
+	&--red {
+		color: $red;
+	}
+
+	&--black {
+		color: $black;
+	}
+
+	&--blue {
+		color: $blue;
+	}
+
+	&--purple {
+		color: $purple;
+	}
+}
+
+.corners {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+}
+
+.corner {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+
+	&__dot {
+		width: 22%;
+		height: 22%;
+		border-radius: 50%;
+		background: rgba(23, 51, 20, 0.5);
+		transition: transform 0.1s;
+	}
+
+	&:hover &__dot,
+	&:focus-visible &__dot {
+		transform: scale(1.6);
+		background: $ink;
+	}
+}
+
+// ---------- Players ----------
+
+.players {
+	display: grid;
+	gap: 8px;
+
+	&--pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.player {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 62px;
+	padding: 8px 12px;
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.4);
+
+	&.is-active {
+		background: $paper;
+		box-shadow: 0 4px 0 rgba(23, 51, 20, 0.2);
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__name {
+		font-size: 19px;
+		font-weight: 800;
+		line-height: 1.2;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__status {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.3;
+	}
+
+	&__sticks {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 4px;
+	}
+
+	&__count,
+	&__mini {
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	&__mini {
+		display: none;
+	}
+
+	&__score {
+		min-width: 24px;
+		text-align: right;
+		font-size: 30px;
+		font-weight: 800;
+		line-height: 1;
+	}
+}
+
+.sticks {
+	display: flex;
+	gap: 3px;
+
+	&__one {
+		width: 7px;
+		height: 24px;
+		border: 1.5px solid $wood-edge;
+		border-radius: 4px;
+		background: $wood;
+
+		&.is-used {
+			border: 2px dashed rgba(23, 51, 20, 0.35);
+			background: transparent;
+		}
+	}
+}
+
+// Four players: two panels to a row, with the sticks as a number only.
+.players--pair .player {
+	gap: 8px;
+	padding: 8px 10px;
+
+	.pawn--panel {
+		width: 34px;
+		height: 34px;
+	}
+
+	.player__name {
+		font-size: 16px;
+	}
+
+	.player__status {
+		font-size: 13px;
+	}
+
+	.player__sticks {
+		display: none;
+	}
+
+	.player__mini {
+		display: block;
+		line-height: 1.3;
+	}
+
+	.player__score {
+		font-size: 24px;
+	}
+}
+
+.status {
+	min-height: 2.7em;
+	padding: 0 8px;
+	text-align: center;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+
+	&.is-wrong {
+		color: $wrong;
+	}
+}
+
+// ---------- Setup ----------
+
+.hero {
+	position: relative;
+	width: 250px;
+	height: 176px;
+	margin-top: 8px;
+
+	.plate--hero {
+		position: absolute;
+		left: 50px;
+		top: 0;
+		width: 150px;
+		height: 150px;
+	}
+
+	.pawn--hero {
+		position: absolute;
+		top: 98px;
+		width: 72px;
+		height: 72px;
+		filter: drop-shadow(0 3px 1px rgba(40, 10, 0, 0.3));
+	}
+
+	.pawn--left {
+		left: -6px;
+	}
+
+	.pawn--right {
+		left: 184px;
+	}
+}
+
+.setup {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	width: 100%;
+}
+
+.modes {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+}
+
+.mode {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 78px;
+	padding: 10px 16px;
+	border: 3px solid transparent;
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.55);
+	text-align: left;
+	cursor: pointer;
+
+	input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&:has(input:checked) {
+		border-color: $deep;
+		background: $paper;
+	}
+
+	&:has(input:focus-visible) {
+		outline: 3px solid $ink;
+		outline-offset: 3px;
+	}
+
+	&__icons {
+		display: flex;
+		flex: none;
+		width: 84px;
+		justify-content: center;
+	}
+
+	&__set {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	&__four {
+		display: grid;
+		grid-template-columns: repeat(2, 24px);
+		gap: 4px 8px;
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__title {
+		font-size: 18px;
+		font-weight: 800;
+		line-height: 1.25;
+	}
+
+	&__hint {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.3;
+	}
+}
+
+.pc {
+	display: inline-block;
+	width: 36px;
+	height: 36px;
+	color: $ink;
+
+	svg {
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.rules {
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+// ---------- Between rounds ----------
+
+.win-art {
+	position: relative;
+	width: 240px;
+	height: 220px;
+
+	.plate--win {
+		position: absolute;
+		left: 10px;
+		top: 0;
+		width: 200px;
+		height: 200px;
+	}
+
+	.pawn--win {
+		position: absolute;
+		left: 150px;
+		top: 110px;
+		width: 100px;
+		height: 100px;
+		filter: drop-shadow(0 4px 1px rgba(40, 10, 0, 0.3));
+	}
+}
+
+.scores {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+
+	&__one {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 14px;
+		border-radius: 18px;
+		background: $paper;
+		font-size: 32px;
+		font-weight: 800;
+		line-height: 1;
+	}
+}
+
+.screen--end > .btn--wide {
+	margin-top: auto;
+}
+
+// ---------- Motion ----------
+
+@media (prefers-reduced-motion: no-preference) {
+	.pawn--board {
+		transition:
+			left 0.28s ease-in-out,
+			top 0.28s ease-in-out;
+	}
+
+	.stick.is-new {
+		animation: drop 0.25s ease-out;
+	}
+
+	.pawn--win {
+		animation: hop 0.5s ease-out 0.1s;
+	}
+}
+
+@keyframes hop {
+	from {
+		transform: translateY(-30%) scale(1.08);
+	}
+}
+
+@keyframes drop {
+	from {
+		opacity: 0;
+		scale: 1.15;
+	}
+}

@@ -3,7 +3,7 @@
 	Link preview (Open Graph) images, 1200×630: what chat apps and social
 	sites show when someone shares a game. One page, one variant per game,
 	picked by the hash: #arcade, #daily-chord, #internal-clock, #hue-know,
-	#blink, #tune-in, #frankendoodle, #goldfish, #snooze. Party games with their own look restyle
+	#blink, #tune-in, #frankendoodle, #goldfish, #snooze, #last-slice. Party games with their own look restyle
 	the whole card.
 	Render with design/render-images.mjs (see its header).
 -->
@@ -11,7 +11,7 @@
 	<head>
 		<meta charset="utf-8" />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&family=Fredoka:wght@500;700&family=Lexend:wght@500;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@600;700&family=Tajawal:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono&family=Inter+Tight:wght@500;900&family=DM+Serif+Display&family=DM+Sans:wght@500;700&family=Shantell+Sans:wght@400;800&family=Fredoka:wght@500;700&family=Lexend:wght@500;800&family=Grandstander:wght@500;800&display=swap"
 			rel="stylesheet"
 		/>
 		<style>
@@ -459,6 +459,40 @@
 				width: 400px;
 				height: 400px;
 			}
+			/* ---------- Last Slice: a picnic cloth ---------- */
+
+			body[data-theme="last-slice"] {
+				background: #a3d17c;
+				color: #173314;
+				font-family: "Grandstander", sans-serif;
+			}
+
+			[data-theme="last-slice"] .card {
+				background: rgba(255, 255, 255, 0.55);
+			}
+
+			[data-theme="last-slice"] h1 {
+				font-family: "Grandstander", sans-serif;
+				font-weight: 800;
+				font-size: 92px;
+				letter-spacing: 0;
+				text-transform: none;
+			}
+
+			[data-theme="last-slice"] p {
+				color: #2f5428;
+			}
+
+			[data-theme="last-slice"] .url {
+				color: #173314;
+			}
+
+			.last-slice {
+				position: absolute;
+				inset: 0;
+				width: 400px;
+				height: 400px;
+			}
 		</style>
 	</head>
 	<body>
@@ -614,6 +648,24 @@
 				</svg>
 			</div>
 
+			<div class="art" data-variant="last-slice">
+				<svg class="last-slice" viewBox="0 0 400 400" aria-hidden="true">
+					<defs>
+						<pattern id="og-ls-x" width="88" height="400" patternUnits="userSpaceOnUse" x="2"><rect width="44" height="400" fill="rgba(226, 92, 74, 0.42)" /></pattern>
+						<pattern id="og-ls-y" width="400" height="88" patternUnits="userSpaceOnUse" y="2"><rect width="400" height="44" fill="rgba(226, 92, 74, 0.42)" /></pattern>
+					</defs>
+					<rect width="400" height="400" rx="16" fill="#fffaf3" />
+					<rect x="2" y="2" width="396" height="396" fill="url(#og-ls-x)" />
+					<rect x="2" y="2" width="396" height="396" fill="url(#og-ls-y)" />
+					<circle cx="200.0" cy="203.0" r="30" fill="rgba(23, 51, 20, 0.2)" />
+					<circle cx="200.0" cy="200.0" r="30" fill="#fff" stroke="#ece6db" stroke-width="4" />
+					<g transform="translate(178.0 178.0) scale(1.1)"><path d="M5 10Q20 2 35 10L21.5 37Q20 39.5 18.5 37Z" fill="#ffcf4a" /><path d="M4 10Q20 0 36 10" fill="none" stroke="#c77b33" stroke-width="6.5" stroke-linecap="round" /><g fill="#d23a22"><circle cx="15" cy="17" r="3.8" /><circle cx="25.5" cy="18.5" r="3.8" /><circle cx="20" cy="27.5" r="3.2" /></g></g>
+					<rect x="137" y="172" width="82" height="12" rx="6" fill="#ecc68c" stroke="#b9874a" stroke-width="2"/><rect x="216" y="181" width="12" height="82" rx="6" fill="#ecc68c" stroke="#b9874a" stroke-width="2"/><rect x="49" y="260" width="82" height="12" rx="6" fill="#ecc68c" stroke="#b9874a" stroke-width="2"/><rect x="304" y="49" width="12" height="82" rx="6" fill="#ecc68c" stroke="#b9874a" stroke-width="2"/>
+					<g transform="translate(90 266) scale(0.917)"><g fill="none" stroke="#7a1a0d" stroke-width="2.4" stroke-linecap="round"><path d="M20 8Q17 2 13 2M28 8Q31 2 35 2"/></g><circle cx="13" cy="2" r="2.2" fill="#7a1a0d"/><circle cx="35" cy="2" r="2.2" fill="#7a1a0d"/><path d="M13 42Q13 28 24 23Q35 28 35 42Z" fill="#d23a22"/><rect x="9" y="39" width="30" height="7" rx="3.5" fill="#7a1a0d"/><circle cx="24" cy="14" r="9.5" fill="#d23a22"/><circle cx="20.5" cy="14" r="2.9" fill="#fff"/><circle cx="27.5" cy="14" r="2.9" fill="#fff"/><circle cx="20.7" cy="14.5" r="1.5" fill="#1b1512"/><circle cx="27.7" cy="14.5" r="1.5" fill="#1b1512"/></g>
+					<g transform="translate(266 90) scale(0.917)"><g fill="none" stroke="#0f0c0b" stroke-width="2.4" stroke-linecap="round"><path d="M20 8Q17 2 13 2M28 8Q31 2 35 2"/></g><circle cx="13" cy="2" r="2.2" fill="#0f0c0b"/><circle cx="35" cy="2" r="2.2" fill="#0f0c0b"/><path d="M13 42Q13 28 24 23Q35 28 35 42Z" fill="#2e2724"/><rect x="9" y="39" width="30" height="7" rx="3.5" fill="#0f0c0b"/><circle cx="24" cy="14" r="9.5" fill="#2e2724"/><circle cx="20.5" cy="14" r="2.9" fill="#fff"/><circle cx="27.5" cy="14" r="2.9" fill="#fff"/><circle cx="20.7" cy="14.5" r="1.5" fill="#1b1512"/><circle cx="27.7" cy="14.5" r="1.5" fill="#1b1512"/></g>
+				</svg>
+			</div>
+
 			<div class="art" data-variant="blink">
 				<div class="signal">Now</div>
 			</div>
@@ -659,6 +711,11 @@ frankendoodle: {
 				goldfish: {
 					title: "Goldfish",
 					line: "Two teams, one bowl of words, three rounds.",
+					url: "tiago-campelo.dev/arcade",
+				},
+				"last-slice": {
+					title: "Last Slice",
+					line: "Race your ant to the last slice, or block the way with sticks.",
 					url: "tiago-campelo.dev/arcade",
 				},
 				"hue-know": {
