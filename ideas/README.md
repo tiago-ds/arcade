@@ -20,3 +20,4 @@ Ideas for the next games, grouped by who plays:
 | [Shape Up](groups.md#shape-up) | teams | map data |
 | [Dead Stop](solo.md#dead-stop) | 1 | none |
 | [Hand Shapes](solo.md#hand-shapes) | 1 | hand-tracking model |
+| [Last Slice](two-players.md#last-slice) | 2 or 4 | none |
